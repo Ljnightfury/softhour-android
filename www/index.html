@@ -1418,6 +1418,92 @@
       cursor: pointer;
     }
     .note-shuffle:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+    /* v11: Checkout add-ons shelf, occasion tags, store hours indicator */
+    .store-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      margin-bottom: 10px;
+    }
+    .store-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+    .store-dot.closed { background: var(--clay); }
+
+    .addons-box {
+      padding: 10px 0 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .addons-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .addon-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .addon-strip::-webkit-scrollbar { display: none; }
+    .addon-mini {
+      flex: 0 0 132px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .addon-mini-top { display: flex; align-items: center; gap: 7px; }
+    .addon-mini img { width: 32px; height: 32px; object-fit: cover; border-radius: 2px; border: 1px solid var(--line); flex-shrink: 0; }
+    .addon-mini strong { font-size: 11px; line-height: 1.2; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .addon-mini-bot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .addon-mini-bot span { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .addon-mini-bot button {
+      background: var(--paper);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .addon-mini-bot button.added {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    .occ-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .occ-chip {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 4px 9px;
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      cursor: pointer;
+    }
+    .occ-chip.selected {
+      background: var(--clay-wash);
+      border-color: var(--clay);
+      color: var(--clay-hover);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -1461,6 +1547,7 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
+          <div class="store-status" id="storeStatusLine"><span class="store-dot" id="storeDot"></span><span id="storeStatusText">Open now · Express dispatch till 11:30 PM IST</span></div>
           <div class="rating-line">
             <span class="rating-tag">4.8 ★</span>
             <span>1,420+ comfort boxes delivered this month</span>
@@ -1697,6 +1784,7 @@
                   <span>Note card message</span>
                   <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
                 </label>
+                <div class="occ-row" id="occRow" aria-label="Gift occasion"></div>
                 <div class="quick-notes" id="quickNotes"></div>
                 <textarea class="ctrl" id="noteInput" maxlength="220" placeholder="We'll print it on cotton card stock just as typed."></textarea>
               </div>
@@ -1798,6 +1886,7 @@
       </div>
       <div class="receipt" id="receiptEl"></div>
       <div class="rcp-actions">
+        <button type="button" class="btn-outline" id="waOrderBtn">Send slip via WhatsApp</button>
         <button type="button" class="btn-outline" id="shareBtn">Share update</button>
         <button type="button" class="btn-outline" id="printBtn">Print / PDF</button>
         <button type="button" class="btn-outline" id="copyBtn">Copy receipt</button>
@@ -2043,6 +2132,14 @@
         "z-scrunchie": { desc: "Gentle matte satin hair scrunchie that holds hair back without creasing or tugging.", tip: "Muted blush tone · Hand wash mild." },
         "z-sprig": { desc: "Small bundle of dried chamomile flowers tied with ribbon to tuck over her note card.", tip: "Decorative dried botanical — keep dry." }
       };
+      const OCCASIONS = [
+        { id: "period", label: "Period care", notes: ["Got you chocolate & heat patches.", "Heat patch first, everything else tomorrow.", "No cooking tonight.", "Eat first, reply later."] },
+        { id: "tough", label: "Tough week", notes: ["Zero plans tonight. Snacks & tea only.", "Take the evening off. Dinner is on me.", "Put your phone on silent and eat the cookies."] },
+        { id: "just", label: "Just because", notes: ["Saw these and thought of you.", "Leaving this at the door, rest up.", "Open when you want snacks."] },
+        { id: "distance", label: "Long distance", notes: ["Wish I could hand this to you myself.", "Sending tea & chocolate from afar.", "Open this and call me when you feel better."] },
+        { id: "sorry", label: "Peace offering", notes: ["Sorry about earlier. Snacks attached.", "My bad — please eat the chocolate first.", "Truce? Left something warm at your door."] }
+      ];
+      const CHECKOUT_ADDONS = ["r-patch1", "c-dark", "z-sprig", "z-scrunchie", "s-chips"];
       const PROMOS = {
         FIRST50: { type: "flat", amount: 50, min: 399, desc: "₹50 off orders ₹399+" },
         COMFORT75: { type: "flat", amount: 75, min: 599, desc: "₹75 off orders ₹599+" },
@@ -2119,6 +2216,8 @@
         vegOnly: false,
         customItems: { "c-dark": 1, "r-patch1": 1, "t-cham": 1 },
         customRequests: [],
+        boxAddons: {},
+        occasionId: "period",
         ribbonId: "oxblood",
         cardFontId: "serif",
         riderTip: 0,
@@ -2237,24 +2336,35 @@
       function getPricing() {
         if (state.mode === "preset") {
           const t = curTier();
+          const addonList = Object.entries(state.boxAddons || {})
+            .filter(([, q]) => q > 0)
+            .map(([id, qty]) => {
+              const it = CATALOG.find(c => c.id === id);
+              return it ? { ...it, qty, lineTotal: it.price * qty, mrpTotal: it.mrp * qty } : null;
+            }).filter(Boolean);
+          const addonSub = addonList.reduce((s, i) => s + i.lineTotal, 0);
+          const addonMrp = addonList.reduce((s, i) => s + i.mrpTotal, 0);
+          const addonCount = addonList.reduce((s, i) => s + i.qty, 0);
+          const sub = t.price + addonSub;
+          const mrpSum = t.mrp + addonMrp;
           const promo = state.promoCode ? PROMOS[state.promoCode] : null;
           const tip = Number(state.riderTip) || 0;
-          const promoDiscount = promo && promo.type === "flat" && t.price >= promo.min ? promo.amount : 0;
+          const promoDiscount = promo && promo.type === "flat" && sub >= promo.min ? promo.amount : 0;
           return {
             mode: "preset",
             title: t.name,
-            subtitle: t.label,
-            itemCount: t.items.length,
-            mrpSum: t.mrp,
-            savings: t.mrp - t.price,
-            subtotal: t.price,
+            subtitle: addonCount ? `${t.label} + ${addonCount} extra${addonCount>1?"s":""}` : t.label,
+            itemCount: t.items.length + addonCount,
+            mrpSum,
+            savings: mrpSum - sub,
+            subtotal: sub,
             boxFee: 0,
             tip,
             promoCode: promoDiscount > 0 ? state.promoCode : (promo && promo.type === "box" ? state.promoCode : ""),
             promoDiscount,
-            total: Math.max(0, t.price - promoDiscount) + tip,
+            total: Math.max(0, sub - promoDiscount) + tip,
             freeBox: true,
-            items: []
+            items: addonList
           };
         }
         const items = customList();
@@ -2465,8 +2575,10 @@
       }
 
       function renderNotes() {
+        const occ = OCCASIONS.find(o => o.id === state.occasionId) || OCCASIONS[0];
+        const list = occ.notes || NOTES;
         const el = document.getElementById("quickNotes");
-        el.innerHTML = NOTES.map(n => `<button type="button" class="q-note ${state.note.trim() === n ? "active" : ""}" data-q="${esc(n)}">${esc(n)}</button>`).join("");
+        el.innerHTML = list.map(n => `<button type="button" class="q-note ${state.note.trim() === n ? "active" : ""}" data-q="${esc(n)}">${esc(n)}</button>`).join("");
         el.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => {
           state.note = b.dataset.q; document.getElementById("noteInput").value = state.note; saveDraft(); renderNotes(); updateCard();
         }));
@@ -2519,11 +2631,18 @@
         const canOrder = p.mode === "preset" || p.itemCount >= 2;
         const thumb = p.mode === "preset" ? curTier().img : (p.items[0] ? p.items[0].img : TIERS[1].img);
 
-        const customBlock = p.mode === "custom"
-          ? (p.items.length
-              ? `<div class="sum-custom-list">${p.items.map(i => `<div class="sum-custom-line"><span>${i.qty}× ${esc(i.name)}</span><strong>₹${i.lineTotal}</strong></div>`).join("")}</div>`
-              : `<div class="sum-custom-list" style="color:var(--muted)">Add at least 2 items to build your combo.</div>`)
-          : "";
+        const customBlock = p.items.length
+          ? `<div class="sum-custom-list">${p.items.map(i => `<div class="sum-custom-line"><span>${i.qty}× ${esc(i.name)}</span><strong>₹${i.lineTotal}</strong></div>`).join("")}</div>`
+          : (p.mode === "custom" ? `<div class="sum-custom-list" style="color:var(--muted)">Add at least 2 items to build your combo.</div>` : "");
+
+        const addonCards = CHECKOUT_ADDONS.map(id => CATALOG.find(c => c.id === id)).filter(Boolean).map(it => {
+          const added = p.mode === "preset" ? !!(state.boxAddons && state.boxAddons[it.id]) : !!(state.customItems && state.customItems[it.id]);
+          return `<div class="addon-mini">
+            <div class="addon-mini-top"><img src="${it.img}" alt="${esc(it.name)}" /><strong>${esc(it.name)}</strong></div>
+            <div class="addon-mini-bot"><span>₹${it.price}</span><button type="button" class="${added ? "added" : ""}" data-quick-addon="${it.id}">${added ? "Added" : "+ Add"}</button></div>
+          </div>`;
+        }).join("");
+        const addonsBlock = `<div class="addons-box"><div class="addons-title">Quick add-ons</div><div class="addon-strip">${addonCards}</div></div>`;
 
         return `
           <div class="sum-heading">
@@ -2538,6 +2657,7 @@
             </div>
           </div>
           ${customBlock}
+          ${addonsBlock}
           <div class="promo-wrap">
             <div class="promo-form">
               <input type="text" placeholder="Promo code" value="${esc(state.promoCode || "")}" data-promo-input aria-label="Promo code" />
@@ -2595,6 +2715,19 @@
           applyPromo(inp ? inp.value : "");
         }));
         document.querySelectorAll("[data-promo-pick]").forEach(btn => btn.addEventListener("click", () => applyPromo(btn.dataset.promoPick)));
+        document.querySelectorAll("[data-quick-addon]").forEach(btn => btn.addEventListener("click", () => {
+          const id = btn.dataset.quickAddon;
+          if (state.mode === "preset") {
+            state.boxAddons = state.boxAddons || {};
+            if (state.boxAddons[id]) { delete state.boxAddons[id]; toast("Removed extra"); }
+            else { state.boxAddons[id] = 1; toast("Added to box"); }
+            saveDraft(); renderSummaries();
+          } else {
+            if (state.customItems[id]) { delete state.customItems[id]; toast("Removed item"); }
+            else { state.customItems[id] = 1; toast("Added to combo"); }
+            saveDraft(); renderCatalog(); renderSummaries();
+          }
+        }));
         document.querySelectorAll("[data-promo-clear]").forEach(btn => btn.addEventListener("click", () => {
           state.promoCode = ""; state.promoError = ""; saveDraft(); renderCatalog(); renderSummaries(); toast("Promo removed");
         }));
@@ -2605,7 +2738,7 @@
         if (!code) { state.promoCode = ""; state.promoError = "Enter a code like FIRST50."; renderSummaries(); return; }
         const promo = PROMOS[code];
         if (!promo) { state.promoCode = ""; state.promoError = `Code "${code}" isn't valid.`; renderSummaries(); return; }
-        const sub = state.mode === "preset" ? curTier().price : customList().reduce((s, i) => s + i.lineTotal, 0);
+        const sub = getPricing().subtotal;
         if (promo.min > 0 && sub < promo.min) {
           state.promoCode = ""; state.promoError = `${code} needs an order of ₹${promo.min}+ (add ₹${promo.min - sub} more).`;
           renderSummaries(); return;
@@ -2660,7 +2793,7 @@
           tierId: state.tierId,
           location: state.location,
           customSnapshot: p.mode === "custom" ? { ...state.customItems } : null,
-          itemLines: p.mode === "custom" ? p.items.map(i => `${i.qty}× ${i.name} (₹${i.lineTotal})`) : curTier().items.slice(),
+          itemLines: p.mode === "custom" ? p.items.map(i => `${i.qty}× ${i.name} (₹${i.lineTotal})`) : [...curTier().items, ...p.items.map(i => `Extra: ${i.qty}× ${i.name} (₹${i.lineTotal})`)],
           prefLabel: p.mode === "custom" ? curPackPref().name : curVibe().name,
           boxText: p.freeBox ? "Rigid gift box (free)" : p.boxFee ? `Rigid gift box (₹${p.boxFee})` : "Kraft sleeve (free)",
           rName: state.rName.trim(),
@@ -2676,6 +2809,7 @@
           promoDiscount: p.promoDiscount || 0,
           noCallHer: !!state.noCallHer,
           sPhone: state.sPhone.trim(),
+          occasionLabel: (OCCASIONS.find(o => o.id === state.occasionId) || OCCASIONS[0]).label,
           ribbonName: (RIBBONS.find(r => r.id === state.ribbonId) || RIBBONS[0]).name,
           cardFontId: state.cardFontId || "serif",
           ribbonId: state.ribbonId || "oxblood",
@@ -2757,6 +2891,7 @@
             <div class="rcp-row"><span>Payment</span><span>${esc(o.payMethod)}</span></div>
             <div class="rcp-row"><span>Outer bag</span><span>${o.discreet ? "Plain brown kraft" : "SoftHour bag"}</span></div>
             ${o.noCallHer ? `<div class="rcp-row"><span>Surprise call rule</span><span>Call sender${o.sPhone ? ` (+91 ${esc(o.sPhone)})` : ""}</span></div>` : ""}
+            ${o.occasionLabel ? `<div class="rcp-row"><span>Occasion</span><span>${esc(o.occasionLabel)}</span></div>` : ""}
             ${o.ribbonName ? `<div class="rcp-row"><span>Wrap</span><span>${esc(o.ribbonName)}</span></div>` : ""}
             ${o.riderTip > 0 ? `<div class="rcp-row"><span>Rider tip</span><span>₹${o.riderTip}</span></div>` : ""}
             ${o.promoDiscount > 0 ? `<div class="rcp-row"><span>Promo (${esc(o.promoCode)})</span><span style="color:var(--sage);font-weight:600;">−₹${o.promoDiscount}</span></div>` : ""}
@@ -3129,6 +3264,39 @@
         etaInterval = setInterval(tick, 1000);
       }
 
+      function renderOccasions() {
+        const row = document.getElementById("occRow");
+        if (!row) return;
+        row.innerHTML = OCCASIONS.map(o => `
+          <button type="button" class="occ-chip ${state.occasionId === o.id ? "selected" : ""}" data-occ="${o.id}">${esc(o.label)}</button>
+        `).join("");
+        row.querySelectorAll("[data-occ]").forEach(b => b.addEventListener("click", () => {
+          state.occasionId = b.dataset.occ;
+          const occ = OCCASIONS.find(o => o.id === state.occasionId) || OCCASIONS[0];
+          state.note = occ.notes[0];
+          document.getElementById("noteInput").value = state.note;
+          saveDraft(); renderOccasions(); renderNotes(); updateCard();
+        }));
+      }
+
+      function updateStoreStatus() {
+        const dot = document.getElementById("storeDot");
+        const txt = document.getElementById("storeStatusText");
+        if (!dot || !txt) return;
+        try {
+          const istHour = Number(new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", hour12: false }));
+          const istMin = Number(new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", minute: "numeric" }));
+          const mins = istHour * 60 + istMin;
+          const open = mins >= 7 * 60 && mins <= 23 * 60 + 30;
+          dot.classList.toggle("closed", !open);
+          txt.textContent = open
+            ? "Open now · Express dispatch until 11:30 PM IST"
+            : "Studio reopens at 7:00 AM IST · Schedule a morning box";
+        } catch {
+          txt.textContent = "Open daily 7:00 AM – 11:30 PM IST";
+        }
+      }
+
       function syncInputs() {
         document.getElementById("rName").value = state.rName;
         document.getElementById("rPhone").value = state.rPhone;
@@ -3265,6 +3433,24 @@
           toast(`Loaded ${o.orderId}`);
         });
 
+        document.getElementById("waOrderBtn").addEventListener("click", () => {
+          if (!currentOrder) return;
+          const o = currentOrder;
+          const lines = [
+            `*SoftHour Order ${o.orderId}*`,
+            `Box: ${o.title} (₹${o.price})`,
+            `Occasion: ${o.occasionLabel || "Period care"} | Wrap: ${o.ribbonName || "Oxblood ribbon"}`,
+            `To: ${o.rName} (${o.rPhone})`,
+            `Address: ${o.rAddr}`,
+            o.riderNote ? `Rider note: ${o.riderNote}` : "",
+            o.noCallHer ? `Surprise rule: Call sender${o.sPhone ? " +91 " + o.sPhone : ""}` : "",
+            `Delivery: ${o.timing} | Payment: ${o.payMethod}`,
+            `Card note: "${o.note}"`,
+            o.itemLines && o.itemLines.length ? `Items: ${o.itemLines.join(", ")}` : ""
+          ].filter(Boolean).join("\n");
+          window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, "_blank", "noopener");
+        });
+
         document.getElementById("shareBtn").addEventListener("click", () => {
           if (!currentOrder) return;
           const o = currentOrder;
@@ -3359,7 +3545,9 @@
       renderStyleChoices();
       renderSavedRecipients();
       updateOfflineBar();
+      renderOccasions();
       renderNotes();
+      updateStoreStatus();
       renderSchedule();
       renderPayMethods();
       updateCard();
