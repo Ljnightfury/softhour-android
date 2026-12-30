@@ -1,0 +1,79 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Android project with Capacitor
+        run: |
+          rm -rf android
+          npx cap add android
+          bash scripts/apply-android-branding.sh
+          npx cap sync android
+
+      - name: Build installable Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/SoftHour.apk
+          ls -lh dist/SoftHour.apk
+
+      - name: Upload APK as GitHub Actions Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoftHour-Android-APK
+          path: dist/SoftHour.apk
+          retention-days: 90
+
+      - name: Publish APK to GitHub Release (latest)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: SoftHour Android App (Latest APK)
+          body: |
+            Download **SoftHour.apk** below to install on any Android phone (Android 7.0+).
+
+            **How to install on Android:**
+            1. Tap **SoftHour.apk** below to download.
+            2. Open the downloaded file from your notifications or Files app.
+            3. If prompted, allow **Install unknown apps** for your browser/Files app.
+            4. Tap **Install** and open **SoftHour**!
+          files: dist/SoftHour.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

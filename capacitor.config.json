@@ -1,0 +1,19 @@
+{
+  "appId": "com.softhour.carebox",
+  "appName": "SoftHour",
+  "webDir": "www",
+  "backgroundColor": "#FAF7F2",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#FAF7F2"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#FAF7F2",
+      "launchShowDuration": 600,
+      "showSpinner": false
+    }
+  }
+}
