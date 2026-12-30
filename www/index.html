@@ -1064,9 +1064,317 @@
     }
     .faq-a { display: none; padding: 0 0 12px; font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
     .faq-item.open .faq-a { display: block; }
+
+    /* v8: Blinkit external links, custom requests, saved recipients, wrap/card styles, rider tips */
+    .ext-hub {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+    }
+    .ext-hub-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ext-hub-head strong { font-size: 13.5px; color: var(--ink); }
+    .ext-hub-head span { font-size: 11.5px; color: var(--muted); }
+    .blinkit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 620px) { .blinkit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .blinkit-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      background: var(--bg);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: border-color 0.13s ease, background 0.13s ease;
+    }
+    .blinkit-link:hover { border-color: var(--ink); background: var(--paper); }
+    .blinkit-link small { color: var(--clay); font-weight: 700; font-size: 11px; flex-shrink: 0; }
+
+    .req-form {
+      border-top: 1px dashed var(--line-dark);
+      padding-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 620px) {
+      .req-form { grid-template-columns: minmax(0, 1.8fr) 110px 84px auto; align-items: end; }
+    }
+    .req-form label { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .req-form input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .req-form button {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: var(--r);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 36px;
+      white-space: nowrap;
+    }
+    .req-form button:hover { background: var(--clay); border-color: var(--clay); }
+    .req-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .req-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--clay-wash);
+      border: 1px solid #DFC5C8;
+      border-radius: var(--r);
+      font-size: 12.5px;
+    }
+    .req-item strong { color: var(--ink); }
+    .req-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clay);
+      background: var(--paper);
+      border: 1px solid #DFC5C8;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .ext-disclaimer { margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+
+    .saved-rec-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+    }
+    .saved-rec-bar.visible { display: flex; }
+    .saved-rec-bar .rec-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 2px; }
+    .rec-chip {
+      background: var(--bg);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .rec-chip:hover { border-color: var(--ink); }
+    .rec-chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+    .style-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .style-chip {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      color: var(--ink-mid);
+      cursor: pointer;
+    }
+    .style-chip.selected { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+
+    .card-mock.font-sans .card-mock-to,
+    .card-mock.font-sans .card-mock-body,
+    .card-mock.font-sans .card-mock-from { font-family: var(--sans); font-style: normal; }
+    .card-mock.font-sans .card-mock-body { font-size: 16px; font-weight: 500; }
+    .card-mock.font-hand .card-mock-body { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 20px; letter-spacing: 0.01em; }
+    .card-mock.ribbon-oxblood { border-top: 3px solid var(--clay); }
+    .card-mock.ribbon-charcoal { border-top: 3px solid var(--ink); }
+    .card-mock.ribbon-twine { border-top: 3px solid #9A8A76; }
+
+    .tip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .tip-btn {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      color: var(--ink-mid);
+    }
+    .tip-btn.selected { background: var(--sage); border-color: var(--sage); color: #FFFFFF; }
+    .tip-btn small { display: block; font-size: 10px; font-weight: 400; opacity: 0.85; margin-top: 1px; }
+
+    .date-inline { margin-top: 8px; display: none; }
+    .date-inline.open { display: block; }
+    .date-inline input { max-width: 210px; }
+
+    .offline-bar {
+      display: none;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 12px;
+      text-align: center;
+      padding: 6px 14px;
+    }
+    .offline-bar.visible { display: block; }
+
+    .rec-manage-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+    .rec-manage-row strong { display: block; font-size: 13px; color: var(--ink); }
+    .rec-manage-row span { color: var(--muted); font-size: 11.5px; }
+
+    /* v9: Sort/Veg filter, Favourites, Quick-view, Reminder, Cancel, Print */
+    .faq-item.open .faq-q span { transform: rotate(45deg); display: inline-block; }
+    .faq-q span { transition: transform 0.16s ease; font-size: 16px; line-height: 1; display: inline-block; }
+
+    .sort-select {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .veg-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--ink-mid);
+    }
+    .veg-toggle.active { border-color: var(--sage); background: var(--sage-wash); color: #124C2B; }
+
+    .fav-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: var(--clay-wash);
+      border: 1px solid #DFC5C8;
+      border-radius: var(--r);
+      font-size: 12px;
+    }
+    .fav-bar.visible { display: flex; }
+    .fav-bar strong { color: var(--clay); margin-right: 2px; }
+    .fav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper);
+      border: 1px solid #D9B7BC;
+      border-radius: var(--r);
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    .fav-pill button { background: none; border: none; padding: 0; cursor: pointer; color: var(--ink); font-weight: 600; font-size: 12px; }
+    .fav-pill .fav-del { color: var(--muted); font-weight: 400; font-size: 13px; line-height: 1; }
+
+    .save-fav-inline { display: none; gap: 6px; margin-top: 8px; }
+    .save-fav-inline.open { display: flex; }
+    .save-fav-inline input {
+      flex: 1;
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 6px 9px;
+      font-size: 12.5px;
+    }
+    .save-fav-inline button {
+      background: var(--clay);
+      color: #fff;
+      border: 1px solid var(--clay);
+      border-radius: var(--r);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .item-click { cursor: pointer; }
+    .qv-wrap { display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 520px) { .qv-wrap { flex-direction: row; align-items: flex-start; } }
+    .qv-img { width: 100%; max-width: 180px; aspect-ratio: 1; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); background: var(--paper-tint); }
+    .qv-info { flex: 1; min-width: 0; }
+    .qv-title { font-family: var(--serif); font-size: 21px; font-weight: 500; margin: 4px 0; }
+    .qv-desc { font-size: 13px; color: var(--ink-mid); line-height: 1.5; margin: 8px 0; }
+    .qv-tip { font-size: 12px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink-mid); margin-bottom: 12px; }
+
+    .remind-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+    }
+    .remind-box strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .remind-box p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .remind-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .remind-controls select {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 7px 9px;
+      font-size: 12.5px;
+    }
+
+    .cancel-bar { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-dark); font-size: 12.5px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .cancelled-badge { display: inline-block; background: #FDF1F1; color: var(--err); border: 1px solid #E5B9B7; border-radius: 3px; padding: 3px 8px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    @media print {
+      .site-head, .mob-dock, .rcp-actions, .site-foot, .track button, .cancel-bar, .remind-box, .offline-bar, .toast { display: none !important; }
+      body { background: #fff !important; }
+      .receipt { border: 1px solid #000 !important; box-shadow: none !important; max-width: 100% !important; }
+      .confirm-page { padding: 0 !important; display: block !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="offline-bar" id="offlineBar">You’re offline. Browsing cached catalog; orders still save on this device.</div>
   <header class="site-head">
     <div class="wrap head-row">
       <div class="head-left">
@@ -1167,6 +1475,21 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                   <input type="search" id="itemSearch" placeholder="Search chocolate, chips, heat patch, tea..." aria-label="Search custom box items" />
                 </div>
+                <select class="sort-select" id="itemSort" aria-label="Sort items">
+                  <option value="default">Sort: Recommended</option>
+                  <option value="low">Price: Low to high</option>
+                  <option value="high">Price: High to low</option>
+                  <option value="save">Biggest savings</option>
+                </select>
+                <button type="button" class="veg-toggle" id="vegOnlyBtn" aria-pressed="false">
+                  <span class="veg-mark" aria-hidden="true"></span>
+                  Veg only
+                </button>
+              </div>
+
+              <div class="fav-bar" id="favBar">
+                <strong>Saved combos:</strong>
+                <div id="favPills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
               </div>
 
               <div class="preset-row" style="justify-content:space-between;">
@@ -1176,8 +1499,10 @@
                   <button type="button" class="preset-btn" data-starter="cramps">Period relief</button>
                   <button type="button" class="preset-btn" data-starter="snacks">Just snacks</button>
                 </div>
-                <button type="button" class="text-btn muted" id="clearCustomBtn">Clear combo</button>
+                <div style="display:flex;gap:12px;align-items:center;"><button type="button" class="text-btn" id="openSaveFavBtn">Save combo</button><button type="button" class="text-btn muted" id="clearCustomBtn">Clear combo</button></div>
               </div>
+
+              <div class="save-fav-inline" id="saveFavInline"><input type="text" id="favNameInput" maxlength="32" placeholder="Name this combo (e.g. Her Day 1 Box)" /><button type="button" id="confirmSaveFavBtn">Save</button></div>
 
               <div class="helper-bar">
                 <strong>Not sure what to pick?</strong>
@@ -1197,6 +1522,31 @@
 
               <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Categories"></div>
               <div class="catalog-grid" id="catalogGrid"></div>
+
+              <div class="ext-hub" id="blinkitHub">
+                <div class="ext-hub-head">
+                  <strong>Explore on Blinkit &amp; add to your box</strong>
+                  <span>Open a category, then add any item you want below</span>
+                </div>
+                <div class="blinkit-grid" id="blinkitLinks"></div>
+                <div class="req-form">
+                  <div>
+                    <label for="reqName">Item name / brand</label>
+                    <input id="reqName" type="text" placeholder="e.g. Cadbury Dairy Milk Silk Oreo 130g" maxlength="80" />
+                  </div>
+                  <div>
+                    <label for="reqPrice">Approx ₹</label>
+                    <input id="reqPrice" type="number" inputmode="numeric" min="10" max="3000" placeholder="120" />
+                  </div>
+                  <div>
+                    <label for="reqQty">Qty</label>
+                    <input id="reqQty" type="number" inputmode="numeric" min="1" max="10" value="1" />
+                  </div>
+                  <button type="button" id="addReqBtn">+ Add item</button>
+                </div>
+                <div class="req-list" id="reqList"></div>
+                <p class="ext-disclaimer">Category links open Blinkit externally in your app or browser. Custom items are packed as personal-shopper requests at actual MRP.</p>
+              </div>
 
               <div class="byo-footer-note">
                 <span>Minimum 2 items for custom combos.</span>
@@ -1225,6 +1575,8 @@
               <h2 class="step-h2">Note &amp; delivery</h2>
               <span class="step-idx">03 / 03</span>
             </div>
+
+            <div class="saved-rec-bar" id="savedRecBar"><span class="rec-lbl">Saved:</span><div id="savedRecChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div></div>
 
             <form id="orderForm" novalidate>
               <div class="form-grid cols-2">
@@ -1271,13 +1623,19 @@
               <div class="schedule-panel" id="schedPanel">
                 <span class="sub-label">Day</span>
                 <div class="slot-wrap" id="dayWrap"></div>
-                <span class="sub-label">Window</span>
+                <div class="date-inline" id="dateInlineWrap"><input class="ctrl tabular" type="date" id="customDateInput" aria-label="Pick delivery date" /></div>
+                <span class="sub-label" style="margin-top:10px;">Window</span>
                 <div class="slot-wrap" id="slotWrap"></div>
               </div>
 
               <div class="field">
                 <span class="field-heading">Payment method</span>
                 <div class="pay-row" id="payRow"></div>
+              </div>
+
+              <div class="field">
+                <span class="field-heading">Tip your rider <small>100% goes to delivery partner</small></span>
+                <div class="tip-row" id="tipRow"></div>
               </div>
 
               <div class="field" style="margin-top:16px">
@@ -1289,7 +1647,18 @@
                 <textarea class="ctrl" id="noteInput" maxlength="220" placeholder="We'll print it on cotton card stock just as typed."></textarea>
               </div>
 
-              <div class="card-mock" aria-live="polite">
+              <div class="form-grid cols-2" style="margin-top:12px;">
+                <div class="field" style="margin-bottom:0;">
+                  <span class="field-heading">Ribbon finish <small>Free</small></span>
+                  <div class="style-row" id="ribbonRow"></div>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <span class="field-heading">Card style <small>350gsm cotton</small></span>
+                  <div class="style-row" id="cardFontRow"></div>
+                </div>
+              </div>
+
+              <div class="card-mock" id="liveCardMock" aria-live="polite">
                 <div class="card-mock-head">
                   <span>Note card preview</span>
                   <span>Cotton 350gsm</span>
@@ -1320,6 +1689,14 @@
                   <input class="ctrl tabular" id="sPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Your number" />
                 </div>
               </div>
+
+              <label class="discreet-opt" style="margin-top:12px;padding-top:12px;">
+                <input type="checkbox" id="saveRecipientBox" checked />
+                <span>
+                  <strong>Save her details on this device</strong>
+                  <span>Makes next month’s reorder a single tap (stored locally only).</span>
+                </span>
+              </label>
             </form>
           </section>
         </div>
@@ -1368,6 +1745,7 @@
       <div class="receipt" id="receiptEl"></div>
       <div class="rcp-actions">
         <button type="button" class="btn-outline" id="shareBtn">Share update</button>
+        <button type="button" class="btn-outline" id="printBtn">Print / PDF</button>
         <button type="button" class="btn-outline" id="copyBtn">Copy receipt</button>
         <button type="button" class="btn-solid" id="againBtn">Send another box</button>
       </div>
@@ -1412,6 +1790,7 @@
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Saved orders">
       <div class="sum-heading"><h3>Saved orders</h3><button type="button" class="text-btn" id="closeHistBtn">Close</button></div>
       <div id="histBody"></div>
+      <div id="recManageWrap" style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
     </div>
   </div>
 
@@ -1423,6 +1802,13 @@
         <input class="ctrl" id="customLocInput" type="text" placeholder="Or enter area / 6-digit pincode" />
         <button type="button" class="btn-solid" id="saveCustomLocBtn" style="padding:10px 16px;white-space:nowrap;">Save</button>
       </div>
+    </div>
+  </div>
+
+  <div class="sheet-bg" id="qvBg" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Item details">
+      <div class="sum-heading"><h3>Item details</h3><button type="button" class="text-btn" id="closeQvBtn">Close</button></div>
+      <div id="qvBody"></div>
     </div>
   </div>
 
@@ -1465,8 +1851,10 @@
     (function () {
       "use strict";
 
-      const DRAFT_KEY = "softhour_draft_v7";
-      const ORDERS_KEY = "softhour_orders_v7";
+      const DRAFT_KEY = "softhour_draft_v8";
+      const ORDERS_KEY = "softhour_orders_v8";
+      const RECIPS_KEY = "softhour_recipients_v1";
+      const FAVS_KEY = "softhour_favs_v1";
       const FREE_BOX_THRESHOLD = 399;
       const RIGID_BOX_FEE = 40;
 
@@ -1556,6 +1944,50 @@
         { id: "z-sprig", cat: "Cozy", veg: false, name: "Dried chamomile sprig", detail: "Tied on box ribbon", price: 45, mrp: 55, img: "./assets/items/z-sprig.jpg" }
       ];
 
+      const BLINKIT_CATS = [
+        { label: "Chocolates & Silk", q: "dark chocolate dairy milk silk" },
+        { label: "Chips & Crisps", q: "lays kettle chips doritos" },
+        { label: "Pads & Period Care", q: "sanitary pads organic cotton" },
+        { label: "Heat Patches & Balm", q: "period cramp heat patch" },
+        { label: "Herbal Tea & Cocoa", q: "chamomile tea hot chocolate" },
+        { label: "Ice Cream & Desserts", q: "ice cream brownie dessert" }
+      ];
+      const RIBBONS = [
+        { id: "oxblood", name: "Oxblood ribbon" },
+        { id: "charcoal", name: "Charcoal band" },
+        { id: "twine", name: "Natural twine" }
+      ];
+      const CARD_FONTS = [
+        { id: "serif", name: "Serif" },
+        { id: "sans", name: "Clean sans" },
+        { id: "hand", name: "Italic script" }
+      ];
+      const TIPS = [
+        { amt: 0, label: "No tip", sub: "Optional" },
+        { amt: 20, label: "₹20", sub: "Kind" },
+        { amt: 30, label: "₹30", sub: "Popular" },
+        { amt: 50, label: "₹50", sub: "Generous" }
+      ];
+      const ITEM_NOTES = {
+        "c-dark": { desc: "Small-batch 70% single-origin dark chocolate with gentle roasted cocoa notes.", tip: "Store cool. Pair with ginger-honey or chamomile tea." },
+        "c-almond": { desc: "Chewy cocoa bar made with whole roasted almonds and dates, no refined sugar.", tip: "Vegetarian · Contains almonds." },
+        "c-praline": { desc: "Smooth milk chocolate bar folded with toasted hazelnut praline.", tip: "Vegetarian · Contains milk & hazelnuts." },
+        "c-cookie": { desc: "Two bakery-style soft-centred dark chocolate-chip cookies tied in parchment twine.", tip: "100% eggless · Best warmed for 10 seconds." },
+        "s-chips": { desc: "Thick-cut kettle-cooked potato chips dusted lightly with flaky sea salt.", tip: "Vegetarian · Sealed nitrogen pack." },
+        "s-chilli": { desc: "Slow-roasted California almonds tossed with Kashmiri chilli and lime zest.", tip: "Vegetarian · Contains tree nuts · Mild-medium spice." },
+        "s-mix": { desc: "Balanced sweet-and-salty jar pouch of roasted cashews, seeds, and dark chocolate bits.", tip: "Vegetarian · Contains nuts." },
+        "s-biscuit": { desc: "Crisp classic butter biscuits wrapped in parchment, great with evening tea.", tip: "100% eggless · Contains dairy & wheat." },
+        "r-patch1": { desc: "Single air-activated cramp relief heat patch delivering steady warmth for ~8 hours.", tip: "Stick onto the outside of clothing — never directly on bare skin." },
+        "r-patch2": { desc: "Value twin pack of air-activated warming patches for two tough days or day+night.", tip: "Discard in regular waste after cooling." },
+        "r-bottle": { desc: "Compact 500ml hot water bottle wrapped in a washable soft oatmeal knit cotton sleeve.", tip: "Fill 2/3 full with warm (not boiling) water and burp air before sealing." },
+        "r-pads": { desc: "Six ultra-soft unscented cotton-feel overnight pads in minimalist discreet wrapping.", tip: "Dermatologically tested · Chlorine-free top sheet." },
+        "t-cham": { desc: "Four caffeine-free whole-flower chamomile tea bags for winding down before sleep.", tip: "Steep 3–4 mins in hot water; add honey if liked." },
+        "t-ginger": { desc: "Four warming ginger-honey herbal infusion bags, soothing on heavy cramp days.", tip: "Naturally caffeine-free · Steep 4 mins." },
+        "t-tin": { desc: "Reusable speckled tin packed with loose-leaf hibiscus & peppermint herbal blend.", tip: "Good hot or over ice · ~12 cups per tin." },
+        "z-socks": { desc: "Plush ribbed oatmeal crew socks made from breathable combed cotton blend.", tip: "Free size (UK 4–8) · Machine wash cold." },
+        "z-scrunchie": { desc: "Gentle matte satin hair scrunchie that holds hair back without creasing or tugging.", tip: "Muted blush tone · Hand wash mild." },
+        "z-sprig": { desc: "Small bundle of dried chamomile flowers tied with ribbon to tuck over her note card.", tip: "Decorative dried botanical — keep dry." }
+      };
       const PROMOS = {
         FIRST50: { type: "flat", amount: 50, min: 399, desc: "₹50 off orders ₹399+" },
         COMFORT75: { type: "flat", amount: 75, min: 599, desc: "₹75 off orders ₹599+" },
@@ -1602,7 +2034,7 @@
         "Leaving this at the door, rest up."
       ];
 
-      const DAYS = ["Today", "Tomorrow"];
+      const DAYS = ["Today", "Tomorrow", "Pick date"];
       const SLOTS = ["10–12 PM", "12–2 PM", "3–5 PM", "6–8 PM", "8–10 PM"];
       const PAY_METHODS = [
         { label: "UPI on delivery", sub: "GPay · PhonePe · Paytm" },
@@ -1623,7 +2055,15 @@
         tierId: "tier-499",
         activeCat: "All",
         searchQuery: "",
+        sortBy: "default",
+        vegOnly: false,
         customItems: { "c-dark": 1, "r-patch1": 1, "t-cham": 1 },
+        customRequests: [],
+        ribbonId: "oxblood",
+        cardFontId: "serif",
+        riderTip: 0,
+        customDate: "",
+        saveRecipient: true,
         upgradeBox: false,
         vibeId: "surprise",
         packPrefId: "none",
@@ -1649,6 +2089,10 @@
         ? { ...defaults, ...readJSON(DRAFT_KEY), openPeeks: {}, searchQuery: "" }
         : { ...defaults };
       let orders = readJSON(ORDERS_KEY) || [];
+      let recipients = readJSON(RECIPS_KEY) || [];
+      let favCombos = readJSON(FAVS_KEY) || [];
+      let cancelConfirming = false;
+      let remindDays = 28;
       let currentOrder = orders[0] || null;
       let stageIdx = 1;
 
@@ -1659,7 +2103,13 @@
       function curTier() { return TIERS.find(t => t.id === state.tierId) || TIERS[1]; }
       function curVibe() { return VIBES.find(v => v.id === state.vibeId) || VIBES[0]; }
       function curPackPref() { return PACK_PREFS.find(p => p.id === state.packPrefId) || PACK_PREFS[0]; }
-      function timingLabel() { return state.timing === "asap" ? `ASAP (${state.etaMins} mins)` : `${state.day}, ${state.slot}`; }
+      function timingLabel() {
+        if (state.timing === "asap") return `ASAP (${state.etaMins} mins)`;
+        const dayStr = state.day === "Pick date" && state.customDate
+          ? new Date(state.customDate + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" })
+          : state.day;
+        return `${dayStr}, ${state.slot}`;
+      }
 
       function etaClockText() {
         const dt = new Date(Date.now() + state.etaMins * 60000);
@@ -1695,19 +2145,33 @@
       }
 
       function customList() {
-        return Object.entries(state.customItems || {})
+        const std = Object.entries(state.customItems || {})
           .filter(([, q]) => q > 0)
           .map(([id, qty]) => {
             const item = CATALOG.find(c => c.id === id);
-            return item ? { ...item, qty, lineTotal: item.price * qty, mrpTotal: item.mrp * qty } : null;
+            return item ? { ...item, qty, lineTotal: item.price * qty, mrpTotal: item.mrp * qty, isReq: false } : null;
           })
           .filter(Boolean);
+        const reqs = (state.customRequests || []).map(r => ({
+          id: r.id,
+          cat: "Request",
+          name: r.name,
+          price: r.price,
+          mrp: r.price,
+          qty: r.qty,
+          lineTotal: r.price * r.qty,
+          mrpTotal: r.price * r.qty,
+          img: TIERS[1].img,
+          isReq: true
+        }));
+        return [...std, ...reqs];
       }
 
       function getPricing() {
         if (state.mode === "preset") {
           const t = curTier();
           const promo = state.promoCode ? PROMOS[state.promoCode] : null;
+          const tip = Number(state.riderTip) || 0;
           const promoDiscount = promo && promo.type === "flat" && t.price >= promo.min ? promo.amount : 0;
           return {
             mode: "preset",
@@ -1718,9 +2182,10 @@
             savings: t.mrp - t.price,
             subtotal: t.price,
             boxFee: 0,
+            tip,
             promoCode: promoDiscount > 0 ? state.promoCode : (promo && promo.type === "box" ? state.promoCode : ""),
             promoDiscount,
-            total: t.price - promoDiscount,
+            total: Math.max(0, t.price - promoDiscount) + tip,
             freeBox: true,
             items: []
           };
@@ -1733,6 +2198,7 @@
         const promoBoxFree = !!(promo && promo.type === "box");
         const freeBox = subtotal >= FREE_BOX_THRESHOLD || promoBoxFree;
         const boxFee = !freeBox && state.upgradeBox ? RIGID_BOX_FEE : 0;
+        const tip = Number(state.riderTip) || 0;
         const baseTotal = subtotal + boxFee;
         const promoDiscount = promo && promo.type === "flat" && baseTotal >= promo.min ? promo.amount : 0;
         return {
@@ -1744,9 +2210,10 @@
           savings: Math.max(0, mrpSum - subtotal),
           subtotal,
           boxFee,
+          tip,
           promoCode: (promoDiscount > 0 || promoBoxFree) ? state.promoCode : "",
           promoDiscount,
-          total: Math.max(0, baseTotal - promoDiscount),
+          total: Math.max(0, baseTotal - promoDiscount) + tip,
           freeBox,
           items
         };
@@ -1847,11 +2314,20 @@
         }));
 
         const q = (state.searchQuery || "").trim().toLowerCase();
-        const visible = CATALOG.filter(i => {
+        let visible = CATALOG.filter(i => {
           const catOk = state.activeCat === "All" || i.cat === state.activeCat;
+          const vegOk = !state.vegOnly || i.veg;
           const qOk = !q || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q) || i.detail.toLowerCase().includes(q);
-          return catOk && qOk;
+          return catOk && vegOk && qOk;
         });
+        if (state.sortBy === "low") visible = [...visible].sort((a, b) => a.price - b.price);
+        else if (state.sortBy === "high") visible = [...visible].sort((a, b) => b.price - a.price);
+        else if (state.sortBy === "save") visible = [...visible].sort((a, b) => (b.mrp - b.price) - (a.mrp - a.price));
+
+        const vegBtn = document.getElementById("vegOnlyBtn");
+        if (vegBtn) { vegBtn.classList.toggle("active", !!state.vegOnly); vegBtn.setAttribute("aria-pressed", String(!!state.vegOnly)); }
+        const sortSel = document.getElementById("itemSort");
+        if (sortSel) sortSel.value = state.sortBy || "default";
 
         const grid = document.getElementById("catalogGrid");
         if (!visible.length) {
@@ -1862,13 +2338,13 @@
           const qty = state.customItems[item.id] || 0;
           return `
             <div class="item-card ${qty > 0 ? "has-qty" : ""}">
-              <img class="item-thumb" src="${item.img}" alt="${esc(item.name)}" />
+              <img class="item-thumb item-click" data-qv="${item.id}" src="${item.img}" alt="${esc(item.name)}" />
               <div class="item-mid">
                 <div class="item-top-meta">
                   ${item.veg ? `<span class="veg-mark" title="Vegetarian"></span>` : ""}
                   <span class="item-cat-tag">${esc(item.cat)}</span>
                 </div>
-                <div class="item-name">${esc(item.name)}</div>
+                <div class="item-name item-click" data-qv="${item.id}">${esc(item.name)}</div>
                 <div class="item-detail">${esc(item.detail)}</div>
                 <div class="item-bottom">
                   <span class="item-price">₹${item.price}<span class="item-mrp">₹${item.mrp}</span></span>
@@ -1888,6 +2364,7 @@
 
         grid.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.inc, 1)));
         grid.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.dec, -1)));
+        grid.querySelectorAll("[data-qv]").forEach(el => el.addEventListener("click", () => openQuickView(el.dataset.qv)));
       }
 
       function changeQty(id, delta) {
@@ -1947,6 +2424,8 @@
         document.getElementById("btnAsap").classList.toggle("active", !isSched);
         document.getElementById("btnSched").classList.toggle("active", isSched);
         document.getElementById("schedPanel").classList.toggle("open", isSched);
+        const dateWrap = document.getElementById("dateInlineWrap");
+        if (dateWrap) dateWrap.classList.toggle("open", isSched && state.day === "Pick date");
       }
 
       function updateCard() {
@@ -1955,6 +2434,10 @@
         document.getElementById("cardBody").textContent = body || "Your note will print here.";
         document.getElementById("cardFrom").textContent = from ? `— ${from}` : "— From me";
         document.getElementById("charCount").textContent = `${state.note.length} / 220`;
+        const mock = document.getElementById("liveCardMock");
+        if (mock) {
+          mock.className = `card-mock ribbon-${state.ribbonId || "oxblood"} font-${state.cardFontId || "serif"}`;
+        }
       }
 
       function summaryHtml(isSheet) {
@@ -2005,6 +2488,7 @@
             ${p.promoDiscount > 0 ? `<div class="sum-row"><span>Promo (${esc(p.promoCode)})</span><strong class="save">−₹${p.promoDiscount}</strong></div>` : ""}
             <div class="sum-row"><span>Gift box &amp; card</span><strong>${p.boxFee ? `₹${p.boxFee}` : `<span class="save">FREE</span>`}</strong></div>
             <div class="sum-row"><span>Delivery partner fee</span><strong><s>₹35</s><span class="save">FREE</span></strong></div>
+            ${p.tip > 0 ? `<div class="sum-row"><span>Rider tip</span><strong>₹${p.tip}</strong></div>` : ""}
             <div class="sum-row"><span>Taxes &amp; GST</span><strong>Inclusive</strong></div>
           </div>
           <div class="sum-total">
@@ -2119,13 +2603,25 @@
           promoDiscount: p.promoDiscount || 0,
           noCallHer: !!state.noCallHer,
           sPhone: state.sPhone.trim(),
+          ribbonName: (RIBBONS.find(r => r.id === state.ribbonId) || RIBBONS[0]).name,
+          cardFontId: state.cardFontId || "serif",
+          ribbonId: state.ribbonId || "oxblood",
+          riderTip: p.tip || 0,
           discreet: !!state.discreet
         };
 
+        if (state.saveRecipient) {
+          const cleanP = state.rPhone.replace(/\D/g, "");
+          const tag = (state.location || "").split(",")[0].trim();
+          const entry = { name: order.rName, phone: state.rPhone, addr: order.rAddr, sName: order.sName, riderNote: order.riderNote, tag };
+          recipients = [entry, ...recipients.filter(r => r.phone.replace(/\D/g, "") !== cleanP)].slice(0, 6);
+          writeJSON(RECIPS_KEY, recipients);
+          renderSavedRecipients();
+        }
         orders = [order, ...orders].slice(0, 5);
         currentOrder = order;
         writeJSON(ORDERS_KEY, orders);
-        stageIdx = 1;
+        stageIdx = 1; cancelConfirming = false;
         showReceipt(order);
       }
 
@@ -2188,18 +2684,74 @@
             <div class="rcp-row"><span>Payment</span><span>${esc(o.payMethod)}</span></div>
             <div class="rcp-row"><span>Outer bag</span><span>${o.discreet ? "Plain brown kraft" : "SoftHour bag"}</span></div>
             ${o.noCallHer ? `<div class="rcp-row"><span>Surprise call rule</span><span>Call sender${o.sPhone ? ` (+91 ${esc(o.sPhone)})` : ""}</span></div>` : ""}
+            ${o.ribbonName ? `<div class="rcp-row"><span>Wrap</span><span>${esc(o.ribbonName)}</span></div>` : ""}
+            ${o.riderTip > 0 ? `<div class="rcp-row"><span>Rider tip</span><span>₹${o.riderTip}</span></div>` : ""}
             ${o.promoDiscount > 0 ? `<div class="rcp-row"><span>Promo (${esc(o.promoCode)})</span><span style="color:var(--sage);font-weight:600;">−₹${o.promoDiscount}</span></div>` : ""}
           </div>
           ${lines.length ? `<div class="rcp-items-list"><strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Items packed</strong>${lines.map(l => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
           <div class="rcp-total"><span>Total (incl. taxes)</span><span>₹${o.price}</span></div>
-          <div class="card-mock" style="margin-top:0">
+          <div class="card-mock ribbon-${esc(o.ribbonId || "oxblood")} font-${esc(o.cardFontId || "serif")}" style="margin-top:0">
             <div class="card-mock-head"><span>Card enclosed</span><span>Printed</span></div>
             <div class="card-mock-to">For ${esc(o.rName)},</div>
             <p class="card-mock-body" style="font-size:17px">${esc(o.note)}</p>
             <div class="card-mock-from">${o.sName ? `— ${esc(o.sName)}` : "— From me"}</div>
           </div>
+
+          <div class="remind-box">
+            <strong>Set a quiet monthly reminder</strong>
+            <p>Saves a private calendar nudge so you never forget next month for ${esc(o.rName)}.</p>
+            <div class="remind-controls">
+              <select id="remindCycleSel" aria-label="Cycle interval">
+                <option value="28" ${remindDays===28?"selected":""}>In 28 days</option>
+                <option value="29" ${remindDays===29?"selected":""}>In 29 days</option>
+                <option value="30" ${remindDays===30?"selected":""}>In 30 days</option>
+              </select>
+              <button type="button" class="btn-outline" id="downloadIcsBtn" style="padding:7px 12px;font-size:12px;">Download .ics</button>
+              <button type="button" class="btn-outline" id="openGcalBtn" style="padding:7px 12px;font-size:12px;">Google Calendar</button>
+            </div>
+          </div>
+
+          ${o.cancelled
+            ? `<div class="cancel-bar"><span class="cancelled-badge">Order cancelled</span><span style="color:var(--muted);">No charges apply.</span></div>`
+            : (stageIdx <= 1
+                ? `<div class="cancel-bar">
+                     <span style="color:var(--muted);">${cancelConfirming ? "Cancel this order now?" : "Need to change plans before dispatch?"}</span>
+                     ${cancelConfirming
+                       ? `<div style="display:flex;gap:10px;"><button type="button" class="text-btn muted" id="keepOrderBtn">Keep</button><button type="button" class="text-btn" id="confirmCancelBtn">Yes, cancel</button></div>`
+                       : `<button type="button" class="text-btn muted" id="askCancelBtn">Cancel order</button>`}
+                   </div>`
+                : "")}
         `;
-        document.getElementById("stepTrackBtn").addEventListener("click", () => { stageIdx = stageIdx < 3 ? stageIdx + 1 : 0; drawReceipt(o); });
+        if (o.cancelled) {
+          document.getElementById("confTitle").textContent = `Order cancelled for ${o.rName}.`;
+          document.getElementById("confSub").textContent = `${o.orderId} was stopped before dispatch.`;
+        }
+        const stBtn = document.getElementById("stepTrackBtn");
+        if (stBtn) stBtn.addEventListener("click", () => { cancelConfirming = false; stageIdx = stageIdx < 3 ? stageIdx + 1 : 0; drawReceipt(o); });
+        const rSel = document.getElementById("remindCycleSel");
+        if (rSel) rSel.addEventListener("change", e => { remindDays = Number(e.target.value); });
+        const icsBtn = document.getElementById("downloadIcsBtn");
+        if (icsBtn) icsBtn.addEventListener("click", () => downloadReminderIcs(o, remindDays));
+        const gBtn = document.getElementById("openGcalBtn");
+        if (gBtn) gBtn.addEventListener("click", () => {
+          const { start, end } = buildReminderDates(remindDays);
+          const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Send SoftHour box to " + o.rName)}&dates=${start}/${end}&details=${encodeURIComponent("Monthly care box reminder. Last box: " + o.title)}`;
+          window.open(url, "_blank", "noopener");
+        });
+        const askC = document.getElementById("askCancelBtn");
+        if (askC) askC.addEventListener("click", () => { cancelConfirming = true; drawReceipt(o); });
+        const keepC = document.getElementById("keepOrderBtn");
+        if (keepC) keepC.addEventListener("click", () => { cancelConfirming = false; drawReceipt(o); });
+        const confC = document.getElementById("confirmCancelBtn");
+        if (confC) confC.addEventListener("click", () => {
+          o.cancelled = true;
+          cancelConfirming = false;
+          const idx = orders.findIndex(x => x.orderId === o.orderId);
+          if (idx >= 0) orders[idx].cancelled = true;
+          writeJSON(ORDERS_KEY, orders);
+          drawReceipt(o);
+          toast("Order cancelled");
+        });
       }
 
       function renderHistory() {
@@ -2207,7 +2759,7 @@
         if (!orders.length) { el.innerHTML = `<p style="color:var(--muted);font-size:13.5px;">No orders placed on this device yet.</p>`; return; }
         el.innerHTML = orders.map((o, idx) => `
           <div class="hist-item">
-            <div><strong>${esc(o.title)} · ₹${o.price}</strong><span>${esc(o.orderId)} · ${esc(o.rName)} · ${esc(o.at)}</span></div>
+            <div><strong>${esc(o.title)} · ₹${o.price}${o.cancelled ? ` <span class="cancelled-badge" style="font-size:9.5px;padding:1px 5px;margin-left:4px;">Cancelled</span>` : ""}</strong><span>${esc(o.orderId)} · ${esc(o.rName)} · ${esc(o.at)}</span></div>
             <div class="hist-btns">
               <button type="button" class="text-btn muted" data-view-hist="${idx}">Receipt</button>
               <button type="button" class="text-btn" data-reorder="${idx}">Reorder</button>
@@ -2241,7 +2793,7 @@
 
       function openSheet() { document.getElementById("sheetBg").classList.add("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "false"); }
       function closeSheet() { document.getElementById("sheetBg").classList.remove("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "true"); }
-      function openHist() { renderHistory(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); }
+      function openHist() { renderHistory(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); }
       function closeHist() { document.getElementById("histBg").classList.remove("open"); document.getElementById("histBg").setAttribute("aria-hidden", "true"); }
       function openLoc() { renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); }
       function closeLoc() { document.getElementById("locBg").classList.remove("open"); document.getElementById("locBg").setAttribute("aria-hidden", "true"); }
@@ -2257,6 +2809,209 @@
         if (shouldScroll) { showShop(); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 60); }
       }
 
+      function renderBlinkitHub() {
+        const linksEl = document.getElementById("blinkitLinks");
+        linksEl.innerHTML = BLINKIT_CATS.map(c => `
+          <a class="blinkit-link" href="https://blinkit.com/s/?q=${encodeURIComponent(c.q)}" target="_blank" rel="noopener noreferrer">
+            <span>${esc(c.label)}</span>
+            <small>↗</small>
+          </a>
+        `).join("");
+        const listEl = document.getElementById("reqList");
+        const reqs = state.customRequests || [];
+        listEl.innerHTML = reqs.map((r, idx) => `
+          <div class="req-item">
+            <div><span class="req-tag">Blinkit / Custom</span><strong>${r.qty}× ${esc(r.name)}</strong> · ₹${r.price * r.qty}</div>
+            <button type="button" class="text-btn muted" data-del-req="${idx}" style="font-size:11.5px;">Remove</button>
+          </div>
+        `).join("");
+        listEl.querySelectorAll("[data-del-req]").forEach(b => b.addEventListener("click", () => {
+          state.customRequests.splice(Number(b.dataset.delReq), 1);
+          saveDraft(); renderBlinkitHub(); renderCatalog(); renderSummaries();
+        }));
+      }
+
+      function renderTips() {
+        const row = document.getElementById("tipRow");
+        row.innerHTML = TIPS.map(t => `
+          <button type="button" class="tip-btn ${Number(state.riderTip) === t.amt ? "selected" : ""}" data-tip="${t.amt}">
+            ${esc(t.label)}<small>${esc(t.sub)}</small>
+          </button>
+        `).join("");
+        row.querySelectorAll("[data-tip]").forEach(b => b.addEventListener("click", () => {
+          state.riderTip = Number(b.dataset.tip);
+          saveDraft(); renderTips(); renderSummaries();
+        }));
+      }
+
+      function renderStyleChoices() {
+        const rRow = document.getElementById("ribbonRow");
+        rRow.innerHTML = RIBBONS.map(r => `
+          <button type="button" class="style-chip ${state.ribbonId === r.id ? "selected" : ""}" data-rib="${r.id}">${esc(r.name)}</button>
+        `).join("");
+        rRow.querySelectorAll("[data-rib]").forEach(b => b.addEventListener("click", () => {
+          state.ribbonId = b.dataset.rib; saveDraft(); renderStyleChoices(); updateCard();
+        }));
+
+        const fRow = document.getElementById("cardFontRow");
+        fRow.innerHTML = CARD_FONTS.map(f => `
+          <button type="button" class="style-chip ${state.cardFontId === f.id ? "selected" : ""}" data-font="${f.id}">${esc(f.name)}</button>
+        `).join("");
+        fRow.querySelectorAll("[data-font]").forEach(b => b.addEventListener("click", () => {
+          state.cardFontId = b.dataset.font; saveDraft(); renderStyleChoices(); updateCard();
+        }));
+      }
+
+      function renderSavedRecipients() {
+        const bar = document.getElementById("savedRecBar");
+        const chips = document.getElementById("savedRecChips");
+        if (!recipients.length) { bar.classList.remove("visible"); }
+        else {
+          bar.classList.add("visible");
+          chips.innerHTML = recipients.map((r, i) => `
+            <button type="button" class="rec-chip ${state.rPhone.replace(/\D/g,'') === r.phone.replace(/\D/g,'') && state.rName === r.name ? "active" : ""}" data-rec-idx="${i}">
+              ${esc(r.name)}${r.tag ? ` · ${esc(r.tag)}` : ""}
+            </button>
+          `).join("");
+          chips.querySelectorAll("[data-rec-idx]").forEach(b => b.addEventListener("click", () => {
+            const r = recipients[Number(b.dataset.recIdx)];
+            state.rName = r.name; state.rPhone = r.phone; state.rAddr = r.addr;
+            state.sName = r.sName || state.sName; state.riderNote = r.riderNote || "";
+            saveDraft(); syncInputs(); renderSavedRecipients(); updateCard();
+            markErr("rName", false); markErr("rPhone", false); markErr("rAddr", false);
+            toast(`Filled details for ${r.name}`);
+          }));
+        }
+
+        const manage = document.getElementById("recManageWrap");
+        if (manage) {
+          manage.innerHTML = recipients.length
+            ? `<div class="bill-title">Saved recipients</div>` + recipients.map((r, i) => `
+                <div class="rec-manage-row">
+                  <div><strong>${esc(r.name)}</strong><span>+91 ${esc(r.phone)} · ${esc(r.addr)}</span></div>
+                  <button type="button" class="text-btn muted" data-del-rec="${i}" style="font-size:11.5px;">Remove</button>
+                </div>`).join("")
+            : `<div style="font-size:12px;color:var(--muted);">No saved recipients yet. Tick “Save her details” at checkout for 1-tap gifting later.</div>`;
+          manage.querySelectorAll("[data-del-rec]").forEach(b => b.addEventListener("click", () => {
+            recipients.splice(Number(b.dataset.delRec), 1);
+            writeJSON(RECIPS_KEY, recipients);
+            renderSavedRecipients();
+            toast("Removed saved recipient");
+          }));
+        }
+      }
+
+      function updateOfflineBar() {
+        const bar = document.getElementById("offlineBar");
+        if (bar) bar.classList.toggle("visible", !navigator.onLine);
+      }
+
+      function openQuickView(id) {
+        const item = CATALOG.find(c => c.id === id);
+        if (!item) return;
+        const meta = ITEM_NOTES[id] || { desc: item.detail, tip: "Packed fresh from our local dark store." };
+        const qty = state.customItems[id] || 0;
+        const save = item.mrp - item.price;
+        document.getElementById("qvBody").innerHTML = `
+          <div class="qv-wrap">
+            <img class="qv-img" src="${item.img}" alt="${esc(item.name)}" />
+            <div class="qv-info">
+              <div class="item-top-meta">
+                ${item.veg ? `<span class="veg-mark" title="Vegetarian"></span>` : ""}
+                <span class="item-cat-tag">${esc(item.cat)} · ${esc(item.detail)}</span>
+              </div>
+              <h4 class="qv-title">${esc(item.name)}</h4>
+              <div class="tier-price-row">
+                <span class="tier-price">₹${item.price}</span>
+                <span class="tier-mrp">₹${item.mrp}</span>
+                <span class="tier-save">Save ₹${save}</span>
+              </div>
+              <p class="qv-desc">${esc(meta.desc)}</p>
+              <div class="qv-tip">${esc(meta.tip)}</div>
+              <div id="qvAction">
+                ${qty === 0
+                  ? `<button type="button" class="btn-solid" data-qv-inc="${id}" style="width:100%;">Add to combo · ₹${item.price}</button>`
+                  : `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                       <div class="qty-box" style="min-height:36px;"><button type="button" data-qv-dec="${id}" style="width:36px;height:36px;">−</button><span class="qty-val" style="min-width:28px;">${qty}</span><button type="button" data-qv-inc="${id}" style="width:36px;height:36px;">+</button></div>
+                       <strong class="tabular">₹${item.price * qty} in combo</strong>
+                     </div>`}
+              </div>
+            </div>
+          </div>
+        `;
+        const body = document.getElementById("qvBody");
+        body.querySelectorAll("[data-qv-inc]").forEach(b => b.addEventListener("click", () => { changeQty(id, 1); openQuickView(id); }));
+        body.querySelectorAll("[data-qv-dec]").forEach(b => b.addEventListener("click", () => { changeQty(id, -1); openQuickView(id); }));
+        document.getElementById("qvBg").classList.add("open");
+        document.getElementById("qvBg").setAttribute("aria-hidden", "false");
+      }
+
+      function closeQuickView() {
+        document.getElementById("qvBg").classList.remove("open");
+        document.getElementById("qvBg").setAttribute("aria-hidden", "true");
+      }
+
+      function renderFavs() {
+        const bar = document.getElementById("favBar");
+        const pills = document.getElementById("favPills");
+        if (!favCombos.length) { bar.classList.remove("visible"); return; }
+        bar.classList.add("visible");
+        pills.innerHTML = favCombos.map((f, i) => `
+          <span class="fav-pill">
+            <button type="button" data-load-fav="${i}">${esc(f.name)}</button>
+            <button type="button" class="fav-del" data-del-fav="${i}" aria-label="Delete ${esc(f.name)}">×</button>
+          </span>
+        `).join("");
+        pills.querySelectorAll("[data-load-fav]").forEach(b => b.addEventListener("click", () => {
+          const f = favCombos[Number(b.dataset.loadFav)];
+          state.customItems = { ...f.items };
+          state.customRequests = f.reqs ? f.reqs.map(r => ({ ...r })) : [];
+          saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries();
+          toast(`Loaded "${f.name}"`);
+        }));
+        pills.querySelectorAll("[data-del-fav]").forEach(b => b.addEventListener("click", () => {
+          favCombos.splice(Number(b.dataset.delFav), 1);
+          writeJSON(FAVS_KEY, favCombos);
+          renderFavs();
+        }));
+      }
+
+      function buildReminderDates(daysAhead) {
+        const start = new Date(Date.now() + daysAhead * 86400000);
+        start.setHours(18, 0, 0, 0);
+        const end = new Date(start.getTime() + 30 * 60000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        return { start: fmt(start), end: fmt(end), label: start.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) };
+      }
+
+      function downloadReminderIcs(order, daysAhead) {
+        const { start, end } = buildReminderDates(daysAhead);
+        const title = `Send SoftHour box to ${order.rName}`;
+        const desc = `Monthly care reminder for ${order.rName}. Previous order: ${order.title} (Rs ${order.price}).`;
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//SoftHour//Care Reminder//EN",
+          "BEGIN:VEVENT",
+          `UID:softhour-${order.orderId}@softhour`,
+          `DTSTAMP:${start}`,
+          `DTSTART:${start}`,
+          `DTEND:${end}`,
+          `SUMMARY:${title}`,
+          `DESCRIPTION:${desc}`,
+          "RRULE:FREQ=MONTHLY",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `softhour-reminder-${order.rName.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.ics`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("Calendar reminder downloaded");
+      }
+
       function syncInputs() {
         document.getElementById("rName").value = state.rName;
         document.getElementById("rPhone").value = state.rPhone;
@@ -2267,6 +3022,15 @@
         document.getElementById("discreetBox").checked = !!state.discreet;
         document.getElementById("noCallHerBox").checked = !!state.noCallHer;
         document.getElementById("sPhone").value = state.sPhone || "";
+        document.getElementById("saveRecipientBox").checked = !!state.saveRecipient;
+        const dtEl = document.getElementById("customDateInput");
+        if (dtEl) {
+          const now = new Date();
+          const minD = now.toISOString().split("T")[0];
+          const maxD = new Date(now.getTime() + 14*86400000).toISOString().split("T")[0];
+          dtEl.min = minD; dtEl.max = maxD;
+          dtEl.value = state.customDate || minD;
+        }
         document.getElementById("surprisePhoneWrap").classList.toggle("open", !!state.noCallHer);
       }
 
@@ -2290,7 +3054,7 @@
           toast(`Loaded ${b.textContent.toLowerCase()}`);
         }));
         document.getElementById("clearCustomBtn").addEventListener("click", () => {
-          state.customItems = {}; saveDraft(); renderCatalog(); renderSummaries(); toast("Cleared custom items");
+          state.customItems = {}; state.customRequests = []; saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries(); toast("Cleared custom combo");
         });
         document.getElementById("upgradeBoxCheck").addEventListener("change", e => {
           state.upgradeBox = e.target.checked; saveDraft(); renderSummaries();
@@ -2395,9 +3159,56 @@
           }
         });
 
-        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); } });
+        document.getElementById("addReqBtn").addEventListener("click", () => {
+          const nameEl = document.getElementById("reqName");
+          const priceEl = document.getElementById("reqPrice");
+          const qtyEl = document.getElementById("reqQty");
+          const name = nameEl.value.trim();
+          const price = Math.round(Number(priceEl.value));
+          const qty = Math.max(1, Math.min(10, Math.round(Number(qtyEl.value) || 1)));
+          if (name.length < 2) { toast("Enter an item name first"); nameEl.focus(); return; }
+          if (!price || price < 10 || price > 3000) { toast("Enter approx. price (₹10–₹3000)"); priceEl.focus(); return; }
+          state.customRequests = [...(state.customRequests || []), { id: "req-" + Date.now(), name, price, qty }];
+          nameEl.value = ""; priceEl.value = ""; qtyEl.value = "1";
+          saveDraft(); renderBlinkitHub(); renderCatalog(); renderSummaries();
+          toast(`Added ${name}`);
+        });
+
+        document.getElementById("saveRecipientBox").addEventListener("change", e => {
+          state.saveRecipient = e.target.checked; saveDraft();
+        });
+        document.getElementById("customDateInput").addEventListener("change", e => {
+          state.customDate = e.target.value; saveDraft(); renderSummaries();
+        });
+        window.addEventListener("online", updateOfflineBar);
+        window.addEventListener("offline", updateOfflineBar);
+
+        document.getElementById("itemSort").addEventListener("change", e => { state.sortBy = e.target.value; renderCatalog(); });
+        document.getElementById("vegOnlyBtn").addEventListener("click", () => { state.vegOnly = !state.vegOnly; renderCatalog(); });
+        document.getElementById("openSaveFavBtn").addEventListener("click", () => {
+          if (getPricing().itemCount < 2) { toast("Pick at least 2 items to save a combo"); return; }
+          const box = document.getElementById("saveFavInline");
+          box.classList.toggle("open");
+          if (box.classList.contains("open")) document.getElementById("favNameInput").focus();
+        });
+        document.getElementById("confirmSaveFavBtn").addEventListener("click", () => {
+          const inp = document.getElementById("favNameInput");
+          const name = inp.value.trim() || `Saved combo ${favCombos.length + 1}`;
+          favCombos = [{ name, items: { ...state.customItems }, reqs: (state.customRequests || []).map(r => ({ ...r })) }, ...favCombos].slice(0, 6);
+          writeJSON(FAVS_KEY, favCombos);
+          inp.value = "";
+          document.getElementById("saveFavInline").classList.remove("open");
+          renderFavs();
+          toast(`Saved "${name}"`);
+        });
+        document.getElementById("closeQvBtn").addEventListener("click", closeQuickView);
+        document.getElementById("qvBg").addEventListener("click", e => { if (e.target.id === "qvBg") closeQuickView(); });
+        document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
+
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); } });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); }
+          if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
+          else if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); }
           else if (document.getElementById("locBg").classList.contains("open")) closeLoc();
           else if (document.getElementById("sheetBg").classList.contains("open")) closeSheet();
           else if (document.getElementById("histBg").classList.contains("open")) closeHist();
@@ -2410,7 +3221,13 @@
       renderMode();
       renderTiers();
       renderCatalog();
+      renderBlinkitHub();
+      renderFavs();
       renderVibes();
+      renderTips();
+      renderStyleChoices();
+      renderSavedRecipients();
+      updateOfflineBar();
       renderNotes();
       renderSchedule();
       renderPayMethods();
