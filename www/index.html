@@ -945,6 +945,125 @@
     }
     @media (min-width: 1024px) { .toast { bottom: 24px; } }
     .toast.show { opacity: 1; }
+
+    /* v7: Promo code, cycle helper, surprise mode, rider card & FAQ */
+    .helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: -4px 0 12px;
+      padding: 8px 10px;
+      background: var(--paper-tint);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      font-size: 12px;
+    }
+    .helper-bar strong { color: var(--ink); margin-right: 2px; }
+    .helper-btn {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 3px 9px;
+      font-size: 11.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .helper-btn:hover { border-color: var(--clay); color: var(--clay); }
+    .helper-note { width: 100%; font-size: 11.5px; color: var(--ink-mid); margin-top: 2px; display: none; }
+    .helper-note.show { display: block; }
+
+    .promo-wrap {
+      padding: 10px 0 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .promo-form { display: flex; gap: 6px; }
+    .promo-form input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 7px 9px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-family: var(--mono);
+      letter-spacing: 0.04em;
+    }
+    .promo-form button {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      border-radius: var(--r);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .promo-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .promo-chip {
+      background: none;
+      border: 1px dashed var(--line-dark);
+      border-radius: 3px;
+      padding: 2px 7px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-mid);
+      cursor: pointer;
+    }
+    .promo-chip:hover { border-color: var(--clay); color: var(--clay); }
+    .promo-msg { font-size: 11.5px; margin-top: 6px; display: none; }
+    .promo-msg.ok { display: flex; justify-content: space-between; align-items: center; color: var(--sage); font-weight: 600; }
+    .promo-msg.err { display: block; color: var(--err); }
+
+    .rider-card {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--sage-wash);
+      border: 1px solid #C8E2D2;
+      border-radius: var(--r);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .rider-card strong { display: block; color: #124C2B; font-size: 13px; }
+    .rider-card span { color: #1C5E37; font-size: 11.5px; }
+    .rider-plate {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--paper);
+      border: 1px solid #B6D4C2;
+      color: #124C2B;
+      padding: 3px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .surprise-phone { display: none; margin: 10px 0 0 25px; }
+    .surprise-phone.open { display: block; }
+
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 12px 0;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 0 12px; font-size: 13px; color: var(--ink-mid); line-height: 1.5; }
+    .faq-item.open .faq-a { display: block; }
   </style>
 </head>
 <body>
@@ -962,6 +1081,7 @@
         <button type="button" class="nav-link" data-mode-jump="preset">Ready boxes</button>
         <button type="button" class="nav-link" data-mode-jump="custom">Build your own</button>
         <button type="button" class="nav-link" id="headOrdersBtn">Orders</button>
+        <button type="button" class="nav-link" id="headHelpBtn">Help</button>
         <button type="button" class="install-link" id="installAppBtn">Install app</button>
         <button type="button" class="bag-btn" id="bagBtn">
           <span>Bag</span>
@@ -974,6 +1094,7 @@
       <div class="wrap saved-strip-inner">
         <span id="savedStripText"></span>
         <div class="strip-actions">
+          <button type="button" class="text-btn muted" id="quickReorderBtn">Reorder</button>
           <button type="button" class="text-btn muted" id="openHistoryBtn">All orders</button>
           <button type="button" class="text-btn dark" id="openSavedBtn">Track latest</button>
         </div>
@@ -1005,7 +1126,7 @@
         </div>
 
         <figure class="hero-figure">
-          <img src="./assets/hero.jpg" alt="Cream gift box tied with a muted terracotta ribbon next to a warm mug of herbal tea" />
+          <img src="./assets/hero.jpg" alt="Cream gift box tied with a deep rose ribbon next to a warm mug of herbal tea" />
           <figcaption>
             <span>Packed fresh to order from our local dark store</span>
             <span>100% vegetarian edibles</span>
@@ -1058,9 +1179,17 @@
                 <button type="button" class="text-btn muted" id="clearCustomBtn">Clear combo</button>
               </div>
 
+              <div class="helper-bar">
+                <strong>Not sure what to pick?</strong>
+                <button type="button" class="helper-btn" data-helper="d1">Day 1–2 (cramps)</button>
+                <button type="button" class="helper-btn" data-helper="d3">Day 3–4 (cravings)</button>
+                <button type="button" class="helper-btn" data-helper="pms">PMS week</button>
+                <span class="helper-note" id="helperNote"></span>
+              </div>
+
               <div class="box-meter">
                 <div class="box-meter-row">
-                  <strong id="meterLabel">Add ₹399 to unlock the free rigid cream box</strong>
+                  <strong id="meterLabel">Add ₹399 to unlock the free rigid gift box</strong>
                   <span id="meterCount">0 items · ₹0</span>
                 </div>
                 <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
@@ -1073,7 +1202,7 @@
                 <span>Minimum 2 items for custom combos.</span>
                 <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);">
                   <input type="checkbox" id="upgradeBoxCheck" style="accent-color:var(--ink)" />
-                  <span id="upgradeBoxText">Add rigid cream box (+₹40)</span>
+                  <span id="upgradeBoxText">Add rigid gift box (+₹40)</span>
                 </label>
               </div>
             </div>
@@ -1177,6 +1306,20 @@
                   <span>Arrives in an unbranded brown kraft carry bag with no period-care text outside.</span>
                 </span>
               </label>
+
+              <label class="discreet-opt" style="margin-top:12px;padding-top:12px;">
+                <input type="checkbox" id="noCallHerBox" />
+                <span>
+                  <strong>Don’t call her on arrival (keep it a surprise)</strong>
+                  <span>Our rider calls your number instead if directions are needed.</span>
+                </span>
+              </label>
+              <div class="surprise-phone" id="surprisePhoneWrap">
+                <div class="phone-group" style="max-width:260px;">
+                  <span class="phone-code">+91</span>
+                  <input class="ctrl tabular" id="sPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Your number" />
+                </div>
+              </div>
             </form>
           </section>
         </div>
@@ -1224,6 +1367,7 @@
       </div>
       <div class="receipt" id="receiptEl"></div>
       <div class="rcp-actions">
+        <button type="button" class="btn-outline" id="shareBtn">Share update</button>
         <button type="button" class="btn-outline" id="copyBtn">Copy receipt</button>
         <button type="button" class="btn-solid" id="againBtn">Send another box</button>
       </div>
@@ -1282,12 +1426,38 @@
     </div>
   </div>
 
+  <div class="sheet-bg" id="faqBg" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Help and FAQs">
+      <div class="sum-heading"><h3>Help &amp; FAQs</h3><button type="button" class="text-btn" id="closeFaqBtn">Close</button></div>
+      <div class="faq-item open">
+        <button type="button" class="faq-q">How discreet is the packaging?<span>+</span></button>
+        <div class="faq-a">Every order leaves in a plain brown kraft bag with zero period-care branding or product names visible outside. The printed note card sits sealed inside the box.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">Are delivery hours flexible?<span>+</span></button>
+        <div class="faq-a">Dark stores dispatch daily from 7:00 AM to 11:30 PM. You can order ASAP (38–50 mins depending on area) or pick a 2-hour scheduled window today or tomorrow.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">How do the heat patches work?<span>+</span></button>
+        <div class="faq-a">They are air-activated single-use warming pads that stick to the outside of clothing (never directly on skin) and stay comfortably warm for up to 8 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">Are all chocolates and snacks vegetarian?<span>+</span></button>
+        <div class="faq-a">Yes. Every edible item carries a green vegetarian mark. Pick “Eggless only” or “No nuts” in Step 02 if she has specific dietary preferences.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q">What if something arrives damaged?<span>+</span></button>
+        <div class="faq-a">Send a quick photo from your receipt within 24 hours for an instant replacement or full refund.</div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer class="site-foot">
     <div class="wrap foot-row">
       <span><strong class="serif" style="color:var(--ink);font-weight:500;">SoftHour</strong> · Indiranagar, Bandra &amp; Hauz Khas dispatch</span>
-      <span>Simulated checkout — no payment is charged. Orders are stored locally on your device.</span>
+      <span><button type="button" class="text-btn muted" id="footHelpBtn" style="margin-right:12px;">Help &amp; FAQs</button>Simulated checkout — no payment is charged.</span>
     </div>
   </footer>
 
@@ -1295,8 +1465,8 @@
     (function () {
       "use strict";
 
-      const DRAFT_KEY = "softhour_draft_v4";
-      const ORDERS_KEY = "softhour_orders_v4";
+      const DRAFT_KEY = "softhour_draft_v7";
+      const ORDERS_KEY = "softhour_orders_v7";
       const FREE_BOX_THRESHOLD = 399;
       const RIGID_BOX_FEE = 40;
 
@@ -1340,7 +1510,7 @@
             "1 self-heating patch (~8 hrs)",
             "Chamomile tea tin & sachets",
             "Printed cotton note card",
-            "Rigid cream box & tissue wrap"
+            "Rigid gift box & tissue wrap"
           ]
         },
         {
@@ -1386,6 +1556,23 @@
         { id: "z-sprig", cat: "Cozy", veg: false, name: "Dried chamomile sprig", detail: "Tied on box ribbon", price: 45, mrp: 55, img: "./assets/items/z-sprig.jpg" }
       ];
 
+      const PROMOS = {
+        FIRST50: { type: "flat", amount: 50, min: 399, desc: "₹50 off orders ₹399+" },
+        COMFORT75: { type: "flat", amount: 75, min: 599, desc: "₹75 off orders ₹599+" },
+        FREEBOX: { type: "box", amount: 0, min: 0, desc: "Free rigid gift box" }
+      };
+      const HELPERS = {
+        d1: { items: { "r-patch2": 1, "t-ginger": 1, "c-dark": 1, "z-socks": 1 }, note: "Day 1–2 focus: twin heat patches, warming ginger tea, dark chocolate & cozy socks." },
+        d3: { items: { "c-praline": 1, "c-cookie": 1, "s-chips": 1, "t-cham": 1 }, note: "Day 3–4 focus: sweet & salty cravings covered with milk praline, cookies & kettle chips." },
+        pms: { items: { "c-almond": 1, "s-mix": 1, "r-patch1": 1, "z-scrunchie": 1, "t-tin": 1 }, note: "PMS week focus: light snacks, one standby heat patch, loose-leaf tea & satin scrunchie." }
+      };
+      const CITY_RIDERS = {
+        "Indiranagar, Bengaluru": { name: "Rohan S.", plate: "KA-01-EQ-4821" },
+        "Koramangala, Bengaluru": { name: "Karthik N.", plate: "KA-05-JM-3094" },
+        "Bandra West, Mumbai": { name: "Sameer K.", plate: "MH-02-DZ-7142" },
+        "Hauz Khas, New Delhi": { name: "Vikram P.", plate: "DL-03-SC-6619" },
+        "Jubilee Hills, Hyderabad": { name: "Imran A.", plate: "TS-09-UB-5218" }
+      };
       const CATS = ["All", "Chocolate", "Snacks", "Relief", "Tea", "Cozy"];
       const STARTERS = {
         classic: { "c-dark": 1, "s-mix": 1, "r-patch1": 1, "t-cham": 1 },
@@ -1451,6 +1638,10 @@
         slot: "6–8 PM",
         payMethod: "UPI on delivery",
         note: "Got you chocolate & heat patches.",
+        promoCode: "",
+        promoError: "",
+        noCallHer: false,
+        sPhone: "",
         discreet: true
       };
 
@@ -1516,6 +1707,8 @@
       function getPricing() {
         if (state.mode === "preset") {
           const t = curTier();
+          const promo = state.promoCode ? PROMOS[state.promoCode] : null;
+          const promoDiscount = promo && promo.type === "flat" && t.price >= promo.min ? promo.amount : 0;
           return {
             mode: "preset",
             title: t.name,
@@ -1525,7 +1718,9 @@
             savings: t.mrp - t.price,
             subtotal: t.price,
             boxFee: 0,
-            total: t.price,
+            promoCode: promoDiscount > 0 ? state.promoCode : (promo && promo.type === "box" ? state.promoCode : ""),
+            promoDiscount,
+            total: t.price - promoDiscount,
             freeBox: true,
             items: []
           };
@@ -1534,8 +1729,12 @@
         const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
         const mrpSum = items.reduce((s, i) => s + i.mrpTotal, 0);
         const itemCount = items.reduce((s, i) => s + i.qty, 0);
-        const freeBox = subtotal >= FREE_BOX_THRESHOLD;
+        const promo = state.promoCode ? PROMOS[state.promoCode] : null;
+        const promoBoxFree = !!(promo && promo.type === "box");
+        const freeBox = subtotal >= FREE_BOX_THRESHOLD || promoBoxFree;
         const boxFee = !freeBox && state.upgradeBox ? RIGID_BOX_FEE : 0;
+        const baseTotal = subtotal + boxFee;
+        const promoDiscount = promo && promo.type === "flat" && baseTotal >= promo.min ? promo.amount : 0;
         return {
           mode: "custom",
           title: "Custom Combo",
@@ -1545,7 +1744,9 @@
           savings: Math.max(0, mrpSum - subtotal),
           subtotal,
           boxFee,
-          total: subtotal + boxFee,
+          promoCode: (promoDiscount > 0 || promoBoxFree) ? state.promoCode : "",
+          promoDiscount,
+          total: Math.max(0, baseTotal - promoDiscount),
           freeBox,
           items
         };
@@ -1627,15 +1828,15 @@
         const rem = Math.max(0, FREE_BOX_THRESHOLD - p.subtotal);
         const pct = Math.min(100, Math.round((p.subtotal / FREE_BOX_THRESHOLD) * 100));
         document.getElementById("meterLabel").textContent = p.freeBox
-          ? "Free rigid cream box unlocked"
-          : `Add ₹${rem} more for a free rigid cream box`;
+          ? "Free rigid gift box unlocked"
+          : `Add ₹${rem} more for a free rigid gift box`;
         document.getElementById("meterCount").textContent = `${p.itemCount} item${p.itemCount === 1 ? "" : "s"} · ₹${p.subtotal}`;
         document.getElementById("meterFill").style.width = `${pct}%`;
 
         const up = document.getElementById("upgradeBoxCheck");
         const ut = document.getElementById("upgradeBoxText");
-        if (p.freeBox) { up.checked = true; up.disabled = true; ut.textContent = "Rigid cream box (free)"; }
-        else { up.disabled = false; up.checked = !!state.upgradeBox; ut.textContent = `Add rigid cream box (+₹${RIGID_BOX_FEE})`; }
+        if (p.freeBox) { up.checked = true; up.disabled = true; ut.textContent = "Rigid gift box (free)"; }
+        else { up.disabled = false; up.checked = !!state.upgradeBox; ut.textContent = `Add rigid gift box (+₹${RIGID_BOX_FEE})`; }
 
         const catTabs = document.getElementById("catTabs");
         catTabs.innerHTML = CATS.map(c => `
@@ -1781,10 +1982,27 @@
             </div>
           </div>
           ${customBlock}
+          <div class="promo-wrap">
+            <div class="promo-form">
+              <input type="text" placeholder="Promo code" value="${esc(state.promoCode || "")}" data-promo-input aria-label="Promo code" />
+              <button type="button" data-promo-apply>Apply</button>
+            </div>
+            <div class="promo-chips">
+              <button type="button" class="promo-chip" data-promo-pick="FIRST50">FIRST50</button>
+              <button type="button" class="promo-chip" data-promo-pick="COMFORT75">COMFORT75</button>
+              <button type="button" class="promo-chip" data-promo-pick="FREEBOX">FREEBOX</button>
+            </div>
+            ${state.promoError
+              ? `<div class="promo-msg err">${esc(state.promoError)}</div>`
+              : p.promoCode
+                ? `<div class="promo-msg ok"><span>Applied ${esc(p.promoCode)} (${esc(PROMOS[p.promoCode].desc)})</span><button type="button" class="text-btn muted" data-promo-clear style="font-size:11px;">Remove</button></div>`
+                : ""}
+          </div>
           <div class="bill-title">Summary</div>
           <div class="sum-rows">
             <div class="sum-row"><span>Item total (MRP)</span><strong>₹${p.mrpSum}</strong></div>
             ${p.savings > 0 ? `<div class="sum-row"><span>Box savings</span><strong class="save">−₹${p.savings}</strong></div>` : ""}
+            ${p.promoDiscount > 0 ? `<div class="sum-row"><span>Promo (${esc(p.promoCode)})</span><strong class="save">−₹${p.promoDiscount}</strong></div>` : ""}
             <div class="sum-row"><span>Gift box &amp; card</span><strong>${p.boxFee ? `₹${p.boxFee}` : `<span class="save">FREE</span>`}</strong></div>
             <div class="sum-row"><span>Delivery partner fee</span><strong><s>₹35</s><span class="save">FREE</span></strong></div>
             <div class="sum-row"><span>Taxes &amp; GST</span><strong>Inclusive</strong></div>
@@ -1815,6 +2033,28 @@
         const cb = document.getElementById("closeSheet");
         if (cb) cb.addEventListener("click", closeSheet);
         document.querySelectorAll("[data-place]").forEach(btn => btn.addEventListener("click", () => { closeSheet(); submitOrder(); }));
+        document.querySelectorAll("[data-promo-apply]").forEach(btn => btn.addEventListener("click", () => {
+          const inp = btn.parentElement.querySelector("[data-promo-input]");
+          applyPromo(inp ? inp.value : "");
+        }));
+        document.querySelectorAll("[data-promo-pick]").forEach(btn => btn.addEventListener("click", () => applyPromo(btn.dataset.promoPick)));
+        document.querySelectorAll("[data-promo-clear]").forEach(btn => btn.addEventListener("click", () => {
+          state.promoCode = ""; state.promoError = ""; saveDraft(); renderCatalog(); renderSummaries(); toast("Promo removed");
+        }));
+      }
+
+      function applyPromo(raw) {
+        const code = String(raw || "").trim().toUpperCase();
+        if (!code) { state.promoCode = ""; state.promoError = "Enter a code like FIRST50."; renderSummaries(); return; }
+        const promo = PROMOS[code];
+        if (!promo) { state.promoCode = ""; state.promoError = `Code "${code}" isn't valid.`; renderSummaries(); return; }
+        const sub = state.mode === "preset" ? curTier().price : customList().reduce((s, i) => s + i.lineTotal, 0);
+        if (promo.min > 0 && sub < promo.min) {
+          state.promoCode = ""; state.promoError = `${code} needs an order of ₹${promo.min}+ (add ₹${promo.min - sub} more).`;
+          renderSummaries(); return;
+        }
+        state.promoCode = code; state.promoError = ""; saveDraft(); renderCatalog(); renderSummaries();
+        toast(`Applied ${code}`);
       }
 
       function renderSavedStrip() {
@@ -1865,7 +2105,7 @@
           customSnapshot: p.mode === "custom" ? { ...state.customItems } : null,
           itemLines: p.mode === "custom" ? p.items.map(i => `${i.qty}× ${i.name} (₹${i.lineTotal})`) : curTier().items.slice(),
           prefLabel: p.mode === "custom" ? curPackPref().name : curVibe().name,
-          boxText: p.freeBox ? "Rigid cream box (free)" : p.boxFee ? `Rigid cream box (₹${p.boxFee})` : "Kraft sleeve (free)",
+          boxText: p.freeBox ? "Rigid gift box (free)" : p.boxFee ? `Rigid gift box (₹${p.boxFee})` : "Kraft sleeve (free)",
           rName: state.rName.trim(),
           rPhone: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`,
           rAddr: state.rAddr.trim(),
@@ -1875,6 +2115,10 @@
           timing: timingLabel(),
           etaClock: etaClockText(),
           note: state.note.trim() || "Got you chocolate & heat patches.",
+          promoCode: p.promoCode || "",
+          promoDiscount: p.promoDiscount || 0,
+          noCallHer: !!state.noCallHer,
+          sPhone: state.sPhone.trim(),
           discreet: !!state.discreet
         };
 
@@ -1928,17 +2172,23 @@
               <div class="track-rail"><div class="track-fill" style="width:${pct}%"></div></div>
               ${STAGES.map((s, i) => `<div class="track-node ${i < stageIdx ? "done" : i === stageIdx ? "now" : ""}"><div class="track-dot"></div>${esc(s.name)}</div>`).join("")}
             </div>
+            ${stageIdx === 2 ? (() => {
+              const r = CITY_RIDERS[o.location] || { name: "Rohan S.", plate: "KA-01-EQ-4821" };
+              return `<div class="rider-card"><div><strong>${esc(r.name)} · Verified partner</strong><span>${o.noCallHer ? "Will call you instead of recipient" : "On the way to delivery address"}</span></div><span class="rider-plate">${esc(r.plate)}</span></div>`;
+            })() : ""}
           </div>
           <div class="rcp-rows">
             <div class="rcp-row"><span>Order</span><span>${esc(o.title)}</span></div>
             <div class="rcp-row"><span>Preference</span><span>${esc(o.prefLabel)}</span></div>
-            <div class="rcp-row"><span>Box</span><span>${esc(o.boxText || "Rigid cream box")}</span></div>
+            <div class="rcp-row"><span>Box</span><span>${esc(o.boxText || "Rigid gift box")}</span></div>
             <div class="rcp-row"><span>Recipient</span><span>${esc(o.rName)} · ${esc(o.rPhone)}</span></div>
             <div class="rcp-row"><span>Address</span><span>${esc(o.rAddr)}</span></div>
             ${o.riderNote ? `<div class="rcp-row"><span>Rider note</span><span>${esc(o.riderNote)}</span></div>` : ""}
             <div class="rcp-row"><span>Delivery</span><span>${esc(o.timing)}</span></div>
             <div class="rcp-row"><span>Payment</span><span>${esc(o.payMethod)}</span></div>
             <div class="rcp-row"><span>Outer bag</span><span>${o.discreet ? "Plain brown kraft" : "SoftHour bag"}</span></div>
+            ${o.noCallHer ? `<div class="rcp-row"><span>Surprise call rule</span><span>Call sender${o.sPhone ? ` (+91 ${esc(o.sPhone)})` : ""}</span></div>` : ""}
+            ${o.promoDiscount > 0 ? `<div class="rcp-row"><span>Promo (${esc(o.promoCode)})</span><span style="color:var(--sage);font-weight:600;">−₹${o.promoDiscount}</span></div>` : ""}
           </div>
           ${lines.length ? `<div class="rcp-items-list"><strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Items packed</strong>${lines.map(l => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
           <div class="rcp-total"><span>Total (incl. taxes)</span><span>₹${o.price}</span></div>
@@ -2015,6 +2265,9 @@
         document.getElementById("riderNote").value = state.riderNote || "";
         document.getElementById("noteInput").value = state.note;
         document.getElementById("discreetBox").checked = !!state.discreet;
+        document.getElementById("noCallHerBox").checked = !!state.noCallHer;
+        document.getElementById("sPhone").value = state.sPhone || "";
+        document.getElementById("surprisePhoneWrap").classList.toggle("open", !!state.noCallHer);
       }
 
       function bind() {
@@ -2091,9 +2344,61 @@
           else toast(`Order ${o.orderId}`);
         });
 
-        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); } });
+        document.querySelectorAll("[data-helper]").forEach(b => b.addEventListener("click", () => {
+          const h = HELPERS[b.dataset.helper];
+          state.customItems = { ...h.items };
+          saveDraft(); renderCatalog(); renderSummaries();
+          const hn = document.getElementById("helperNote");
+          hn.textContent = h.note; hn.classList.add("show");
+          toast("Suggested mix loaded");
+        }));
+
+        document.getElementById("noCallHerBox").addEventListener("change", e => {
+          state.noCallHer = e.target.checked;
+          document.getElementById("surprisePhoneWrap").classList.toggle("open", state.noCallHer);
+          saveDraft();
+        });
+        document.getElementById("sPhone").addEventListener("input", e => {
+          const d = e.target.value.replace(/\D/g, "").slice(0, 10);
+          const f = d.length > 5 ? `${d.slice(0,5)} ${d.slice(5)}` : d;
+          e.target.value = f; state.sPhone = f; saveDraft();
+        });
+
+        const openFaq = () => { document.getElementById("faqBg").classList.add("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "false"); };
+        const closeFaq = () => { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); };
+        document.getElementById("headHelpBtn").addEventListener("click", openFaq);
+        document.getElementById("footHelpBtn").addEventListener("click", openFaq);
+        document.getElementById("closeFaqBtn").addEventListener("click", closeFaq);
+        document.getElementById("faqBg").addEventListener("click", e => { if (e.target.id === "faqBg") closeFaq(); });
+        document.querySelectorAll(".faq-q").forEach(q => q.addEventListener("click", () => q.parentElement.classList.toggle("open")));
+
+        document.getElementById("quickReorderBtn").addEventListener("click", () => {
+          const o = orders[0]; if (!o) return;
+          state.mode = o.mode || "preset";
+          if (o.mode === "custom" && o.customSnapshot) state.customItems = { ...o.customSnapshot };
+          else if (o.tierId) state.tierId = o.tierId;
+          state.rName = o.rName || ""; state.rPhone = (o.rPhone || "").replace(/^\+91\s*/, "");
+          state.rAddr = o.rAddr || ""; state.sName = o.sName || ""; state.riderNote = o.riderNote || ""; state.note = o.note || "";
+          saveDraft(); syncInputs(); renderMode(); renderTiers(); renderCatalog(); renderVibes(); renderNotes(); updateCard(); renderSummaries();
+          showShop(); setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80);
+          toast(`Loaded ${o.orderId}`);
+        });
+
+        document.getElementById("shareBtn").addEventListener("click", () => {
+          if (!currentOrder) return;
+          const o = currentOrder;
+          const msg = `Sent you a small comfort box (${o.orderId}), arriving around ${o.etaClock || o.timing}.`;
+          if (navigator.share) {
+            navigator.share({ title: "SoftHour order update", text: msg }).catch(() => {});
+          } else {
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+          }
+        });
+
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); } });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("locBg").classList.contains("open")) closeLoc();
+          if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); }
+          else if (document.getElementById("locBg").classList.contains("open")) closeLoc();
           else if (document.getElementById("sheetBg").classList.contains("open")) closeSheet();
           else if (document.getElementById("histBg").classList.contains("open")) closeHist();
           else if (document.getElementById("confirmPage").classList.contains("visible")) showShop();
