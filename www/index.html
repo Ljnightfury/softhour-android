@@ -1046,14 +1046,16 @@
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                   <input type="search" id="itemSearch" placeholder="Search chocolate, chips, heat patch, tea..." aria-label="Search custom box items" />
                 </div>
-                <button type="button" class="text-btn muted" id="clearCustomBtn">Clear</button>
               </div>
 
-              <div class="preset-row">
-                <span class="preset-label">Start from:</span>
-                <button type="button" class="preset-btn" data-starter="classic">Classic mix</button>
-                <button type="button" class="preset-btn" data-starter="cramps">Period relief</button>
-                <button type="button" class="preset-btn" data-starter="snacks">Just snacks</button>
+              <div class="preset-row" style="justify-content:space-between;">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                  <span class="preset-label">Start from:</span>
+                  <button type="button" class="preset-btn" data-starter="classic">Classic mix</button>
+                  <button type="button" class="preset-btn" data-starter="cramps">Period relief</button>
+                  <button type="button" class="preset-btn" data-starter="snacks">Just snacks</button>
+                </div>
+                <button type="button" class="text-btn muted" id="clearCustomBtn">Clear combo</button>
               </div>
 
               <div class="box-meter">
