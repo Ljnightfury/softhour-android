@@ -1504,6 +1504,72 @@
       color: var(--clay-hover);
       font-weight: 600;
     }
+
+    /* v12: Help-me-choose quiz, Ready box qty, order search & stats */
+    .quiz-box {
+      display: none;
+      margin: -4px 0 18px;
+      padding: 14px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: var(--r);
+    }
+    .quiz-box.open { display: block; }
+    .quiz-q { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 7px; }
+    .quiz-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .quiz-opt {
+      background: var(--bg);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .quiz-opt.selected { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+    .quiz-result {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--sage-wash);
+      border: 1px solid #C8E2D2;
+      border-radius: var(--r);
+      font-size: 12.5px;
+      color: #124C2B;
+    }
+    .quiz-result strong { color: #0E3B21; }
+
+    .tier-photo { cursor: zoom-in; }
+    .tier-qty-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hist-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hist-stats strong { display: block; font-size: 14.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .hist-tools { display: flex; gap: 8px; margin-bottom: 12px; }
+    .hist-tools input { flex: 1; min-width: 0; padding: 7px 10px; font-size: 12.5px; background: var(--bg); border: 1px solid var(--line-dark); border-radius: var(--r); }
+    .hist-tools button { background: var(--paper); border: 1px solid var(--line-dark); border-radius: var(--r); padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .qv-tier-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); border: 1px solid var(--line); margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -1584,7 +1650,26 @@
           <section class="step-block" id="step-1">
             <div class="step-head">
               <h2 class="step-h2">Choose how to pack</h2>
-              <span class="step-idx">01 / 03</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <button type="button" class="text-btn" id="toggleQuizBtn">Help me choose</button>
+                <span class="step-idx">01 / 03</span>
+              </div>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+              <div class="quiz-q">1. How tough is her day?</div>
+              <div class="quiz-row" id="quizDayRow">
+                <button type="button" class="quiz-opt selected" data-qday="mild">Mild / just starting</button>
+                <button type="button" class="quiz-opt" data-qday="mod">Moderate cramps</button>
+                <button type="button" class="quiz-opt" data-qday="rough">Rough day (needs the works)</button>
+              </div>
+              <div class="quiz-q">2. What cheers her up fastest?</div>
+              <div class="quiz-row" id="quizVibeRow">
+                <button type="button" class="quiz-opt selected" data-qvibe="chocolate">Chocolate</button>
+                <button type="button" class="quiz-opt" data-qvibe="salty">Salty snacks</button>
+                <button type="button" class="quiz-opt" data-qvibe="tea">Warm tea &amp; rest</button>
+              </div>
+              <div class="quiz-result" id="quizResult"></div>
             </div>
 
             <div class="mode-switch" role="tablist" aria-label="Box mode">
@@ -1839,6 +1924,7 @@
                   <span>Makes next month’s reorder a single tap (stored locally only).</span>
                 </span>
               </label>
+              <div style="margin-top:16px;text-align:right;"><button type="button" class="text-btn muted" id="resetDraftBtn" style="font-size:12px;">Reset form</button></div>
             </form>
           </section>
         </div>
@@ -1932,6 +2018,11 @@
   <div class="sheet-bg" id="histBg" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Saved orders">
       <div class="sum-heading"><h3>Saved orders</h3><button type="button" class="text-btn" id="closeHistBtn">Close</button></div>
+      <div class="hist-stats" id="histStats"></div>
+      <div class="hist-tools">
+        <input type="search" id="histSearch" placeholder="Search by name or Order ID..." aria-label="Search saved orders" />
+        <button type="button" id="exportCsvBtn">Export CSV</button>
+      </div>
       <div id="histBody"></div>
       <div id="favManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
       <div id="recManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
@@ -2210,6 +2301,7 @@
         etaMins: LOCATIONS[0].mins,
         mode: "preset",
         tierId: "tier-499",
+        boxQty: 1,
         activeCat: "All",
         searchQuery: "",
         sortBy: "default",
@@ -2254,6 +2346,9 @@
       let remindDays = 28;
       let etaInterval = null;
       let noteCursor = 0;
+      let quizDay = "mild";
+      let quizVibe = "chocolate";
+      let histQuery = "";
       const BUDGET_MIXES = {
         400: { "c-dark": 1, "r-patch1": 1, "t-cham": 1, "s-chips": 1 },
         500: { "c-dark": 1, "s-mix": 1, "r-patch2": 1, "t-ginger": 1 },
@@ -2345,16 +2440,17 @@
           const addonSub = addonList.reduce((s, i) => s + i.lineTotal, 0);
           const addonMrp = addonList.reduce((s, i) => s + i.mrpTotal, 0);
           const addonCount = addonList.reduce((s, i) => s + i.qty, 0);
-          const sub = t.price + addonSub;
-          const mrpSum = t.mrp + addonMrp;
+          const bQty = Math.max(1, Math.min(5, Number(state.boxQty) || 1));
+          const sub = t.price * bQty + addonSub;
+          const mrpSum = t.mrp * bQty + addonMrp;
           const promo = state.promoCode ? PROMOS[state.promoCode] : null;
           const tip = Number(state.riderTip) || 0;
           const promoDiscount = promo && promo.type === "flat" && sub >= promo.min ? promo.amount : 0;
           return {
             mode: "preset",
-            title: t.name,
-            subtitle: addonCount ? `${t.label} + ${addonCount} extra${addonCount>1?"s":""}` : t.label,
-            itemCount: t.items.length + addonCount,
+            title: bQty > 1 ? `${bQty}× ${t.name}` : t.name,
+            subtitle: addonCount ? `${bQty > 1 ? `${bQty} boxes · ` : ""}${t.label} + ${addonCount} extra${addonCount>1?"s":""}` : (bQty > 1 ? `${bQty} boxes · ${t.items.length * bQty} items` : t.label),
+            itemCount: t.items.length * bQty + addonCount,
             mrpSum,
             savings: mrpSum - sub,
             subtotal: sub,
@@ -2422,7 +2518,7 @@
           const save = t.mrp - t.price;
           return `
             <article class="tier ${sel ? "selected" : ""}" data-tier="${t.id}" role="radio" aria-checked="${sel}" tabindex="0">
-              <div class="tier-photo"><img src="${t.img}" alt="${esc(t.name)}" /></div>
+              <div class="tier-photo" data-tier-qv="${t.id}" title="View box details"><img src="${t.img}" alt="${esc(t.name)}" /></div>
               <div class="tier-content">
                 <div class="tier-meta">
                   <span>${esc(t.label)}</span>
@@ -2439,6 +2535,7 @@
                   <button type="button" class="tier-pick" data-pick="${t.id}">${sel ? "SELECTED" : "ADD"}</button>
                   <button type="button" class="peek-btn" data-peek="${t.id}" aria-expanded="${open}">${open ? "Hide items" : "View items"}</button>
                 </div>
+                ${sel ? `<div class="tier-qty-row" data-no-select><span>Boxes:</span><div class="qty-box" style="min-height:26px;"><button type="button" data-bqty="-1" aria-label="Fewer boxes" style="width:26px;height:26px;">−</button><span class="qty-val">${Math.max(1, Number(state.boxQty)||1)}</span><button type="button" data-bqty="1" aria-label="More boxes" style="width:26px;height:26px;">+</button></div></div>` : ""}
                 <div class="peek-body ${open ? "open" : ""}" id="peek-${t.id}">
                   <ul>${t.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
                   <p class="peek-swap-note">${esc(vibe.swap)}</p>
@@ -2451,7 +2548,7 @@
         el.querySelectorAll(".tier").forEach(card => {
           const id = card.dataset.tier;
           card.addEventListener("click", (e) => {
-            if (e.target.closest("[data-peek]")) return;
+            if (e.target.closest("[data-peek]") || e.target.closest("[data-no-select]") || e.target.closest("[data-tier-qv]")) return;
             state.tierId = id; saveDraft(); renderTiers(); renderSummaries();
           });
         });
@@ -2465,6 +2562,15 @@
             document.getElementById(`peek-${id}`).classList.toggle("open", state.openPeeks[id]);
           });
         });
+        el.querySelectorAll("[data-tier-qv]").forEach(ph => ph.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openTierQuickView(ph.dataset.tierQv);
+        }));
+        el.querySelectorAll("[data-bqty]").forEach(btn => btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.boxQty = Math.max(1, Math.min(5, (Number(state.boxQty)||1) + Number(btn.dataset.bqty)));
+          saveDraft(); renderTiers(); renderSummaries();
+        }));
       }
 
       function renderCatalog() {
@@ -2713,6 +2819,9 @@
         document.querySelectorAll("[data-promo-apply]").forEach(btn => btn.addEventListener("click", () => {
           const inp = btn.parentElement.querySelector("[data-promo-input]");
           applyPromo(inp ? inp.value : "");
+        }));
+        document.querySelectorAll("[data-promo-input]").forEach(inp => inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); applyPromo(inp.value); }
         }));
         document.querySelectorAll("[data-promo-pick]").forEach(btn => btn.addEventListener("click", () => applyPromo(btn.dataset.promoPick)));
         document.querySelectorAll("[data-quick-addon]").forEach(btn => btn.addEventListener("click", () => {
@@ -2965,8 +3074,17 @@
 
       function renderHistory() {
         const el = document.getElementById("histBody");
-        if (!orders.length) { el.innerHTML = `<p style="color:var(--muted);font-size:13.5px;">No orders placed on this device yet.</p>`; return; }
-        el.innerHTML = orders.map((o, idx) => `
+        const stats = document.getElementById("histStats");
+        const active = orders.filter(o => !o.cancelled);
+        const spent = active.reduce((s, o) => s + (Number(o.price) || 0), 0);
+        const saved = active.reduce((s, o) => s + (Number(o.savings) || 0) + (Number(o.promoDiscount) || 0), 0);
+        if (stats) stats.innerHTML = `<div><strong>${orders.length}</strong>Orders</div><div><strong>₹${spent}</strong>Spent</div><div><strong>₹${saved}</strong>Saved</div>`;
+        const q = (histQuery || "").trim().toLowerCase();
+        const filtered = orders.map((o, idx) => ({ o, idx })).filter(({ o }) =>
+          !q || o.rName.toLowerCase().includes(q) || o.orderId.toLowerCase().includes(q) || o.title.toLowerCase().includes(q)
+        );
+        if (!filtered.length) { el.innerHTML = `<p style="color:var(--muted);font-size:13.5px;">${orders.length ? "No matching orders." : "No orders placed on this device yet."}</p>`; return; }
+        el.innerHTML = filtered.map(({ o, idx }) => `
           <div class="hist-item">
             <div><strong>${esc(o.title)} · ₹${o.price}${o.cancelled ? ` <span class="cancelled-badge" style="font-size:9.5px;padding:1px 5px;margin-left:4px;">Cancelled</span>` : ""}</strong><span>${esc(o.orderId)} · ${esc(o.rName)} · ${esc(o.at)}</span></div>
             <div class="hist-btns">
@@ -3297,6 +3415,69 @@
         }
       }
 
+      function openTierQuickView(tierId) {
+        const t = TIERS.find(x => x.id === tierId);
+        if (!t) return;
+        const save = t.mrp - t.price;
+        document.getElementById("qvBody").innerHTML = `
+          <div>
+            <img class="qv-tier-img" src="${t.img}" alt="${esc(t.name)}" />
+            <div class="item-cat-tag">${esc(t.label)}${t.popular ? " · Most ordered" : ""}</div>
+            <h4 class="qv-title">${esc(t.name)}</h4>
+            <div class="tier-price-row">
+              <span class="tier-price">₹${t.price}</span>
+              <span class="tier-mrp">₹${t.mrp}</span>
+              <span class="tier-save">Save ₹${save}</span>
+            </div>
+            <p class="qv-desc">${esc(t.short)}</p>
+            <div class="qv-tip"><strong>Inside the box:</strong><ul style="margin:6px 0 0;padding-left:16px;">${t.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+            <button type="button" class="btn-solid" id="qvPickTierBtn" style="width:100%;">Select ${esc(t.name)} · ₹${t.price}</button>
+          </div>
+        `;
+        document.getElementById("qvPickTierBtn").addEventListener("click", () => {
+          state.tierId = t.id; state.mode = "preset"; saveDraft(); renderMode(); renderTiers(); renderSummaries(); closeQuickView();
+          toast(`Selected ${t.name}`);
+        });
+        document.getElementById("qvBg").classList.add("open");
+        document.getElementById("qvBg").setAttribute("aria-hidden", "false");
+      }
+
+      function renderQuiz() {
+        document.querySelectorAll("[data-qday]").forEach(b => b.classList.toggle("selected", b.dataset.qday === quizDay));
+        document.querySelectorAll("[data-qvibe]").forEach(b => b.classList.toggle("selected", b.dataset.qvibe === quizVibe));
+        let recTier = "tier-499", recName = "Care Classic (₹499)", why = "Balanced chocolate, snacks & one heat patch.";
+        if (quizDay === "mild") { recTier = "tier-399"; recName = "Sweet Pick-Me-Up (₹399)"; why = "Light, sweet & easy pick for early day."; }
+        else if (quizDay === "rough") { recTier = "tier-699"; recName = "Ultimate Hug (₹699)"; why = "2 heat patches, cozy socks, cookies & tea."; }
+        document.getElementById("quizResult").innerHTML = `
+          <div><strong>Best match: ${recName}</strong><br />${why} · Vibe: ${quizVibe}</div>
+          <button type="button" class="btn-solid" id="applyQuizBtn" style="padding:8px 14px;font-size:12.5px;">Apply pick</button>
+        `;
+        document.getElementById("applyQuizBtn").addEventListener("click", () => {
+          state.mode = "preset"; state.tierId = recTier; state.vibeId = quizVibe;
+          saveDraft(); renderMode(); renderTiers(); renderVibes(); renderSummaries();
+          document.getElementById("quizBox").classList.remove("open");
+          toast(`Applied ${recName}`);
+        });
+      }
+
+      function exportOrdersCsv() {
+        if (!orders.length) { toast("No orders to export"); return; }
+        const header = ["OrderID", "Date", "Status", "Box", "Recipient", "Phone", "Address", "TotalINR", "Payment", "Occasion"];
+        const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const rows = orders.map(o => [
+          o.orderId, o.at, o.cancelled ? "Cancelled" : "Active", o.title,
+          o.rName, o.rPhone, o.rAddr, o.price, o.payMethod, o.occasionLabel || ""
+        ].map(escCsv).join(","));
+        const csv = [header.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "softhour-orders.csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast("Orders exported as CSV");
+      }
+
       function syncInputs() {
         document.getElementById("rName").value = state.rName;
         document.getElementById("rPhone").value = state.rPhone;
@@ -3520,6 +3701,21 @@
         });
         document.getElementById("closeQvBtn").addEventListener("click", closeQuickView);
         document.getElementById("qvBg").addEventListener("click", e => { if (e.target.id === "qvBg") closeQuickView(); });
+        document.getElementById("toggleQuizBtn").addEventListener("click", () => {
+          const qb = document.getElementById("quizBox");
+          qb.classList.toggle("open");
+          if (qb.classList.contains("open")) renderQuiz();
+        });
+        document.querySelectorAll("[data-qday]").forEach(b => b.addEventListener("click", () => { quizDay = b.dataset.qday; renderQuiz(); }));
+        document.querySelectorAll("[data-qvibe]").forEach(b => b.addEventListener("click", () => { quizVibe = b.dataset.qvibe; renderQuiz(); }));
+        document.getElementById("histSearch").addEventListener("input", e => { histQuery = e.target.value; renderHistory(); });
+        document.getElementById("exportCsvBtn").addEventListener("click", exportOrdersCsv);
+        document.getElementById("resetDraftBtn").addEventListener("click", () => {
+          state = { ...defaults, location: state.location, etaMins: state.etaMins };
+          saveDraft(); syncInputs(); renderMode(); renderTiers(); renderCatalog(); renderBlinkitHub(); renderVibes(); renderOccasions(); renderNotes(); renderSchedule(); renderPayMethods(); renderTips(); renderStyleChoices(); updateCard(); renderSummaries();
+          toast("Form reset");
+        });
+
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
         document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); } });
