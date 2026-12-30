@@ -1570,6 +1570,27 @@
       .receipt { border: 1px solid #000 !important; box-shadow: none !important; max-width: 100% !important; }
       .confirm-page { padding: 0 !important; display: block !important; }
     }
+
+    /* v13.1 mobile grid overflow guard & single-row style chips */
+    body { overflow-x: clip; }
+    .builder-grid > *,
+    .step-block,
+    .byo-wrap,
+    .summary-box,
+    .cat-tabs,
+    .story-strip,
+    .addon-strip { min-width: 0; max-width: 100%; }
+    .cat-tabs, .story-strip, .addon-strip { width: 100%; }
+    .style-chip { padding: 5px 10px; font-size: 11.5px; }
+    .byo-toolbar .search-box { flex: 1 1 100%; }
+    @media (min-width: 620px) { .byo-toolbar .search-box { flex: 1 1 200px; } }
+    @media (max-width: 400px) {
+      .item-thumb { width: 70px; height: 70px; }
+      .step-block { padding: 16px 14px; }
+      .hero-copy { padding: 20px 16px; }
+      .loc-btn { padding: 4px 8px; }
+      .loc-area { max-width: 118px; }
+    }
   </style>
 </head>
 <body>
