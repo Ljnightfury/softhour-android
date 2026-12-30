@@ -584,6 +584,8 @@
       border: 1px solid var(--line);
       padding: 3px 8px;
       border-radius: var(--r-pill);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .step-sub { margin: -8px 0 16px; font-size: 13.5px; color: var(--muted); }
 
@@ -1723,9 +1725,8 @@
 
     .combo-offers-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
       margin: -4px 0 14px;
       padding-bottom: 2px;
       min-width: 0;
@@ -1972,7 +1973,7 @@
             <div class="mode-switch" role="tablist" aria-label="Box mode">
               <button type="button" class="mode-btn active" id="modePresetBtn" role="tab" aria-selected="true">
                 Ready boxes
-                <small>₹399 · ₹499 · ₹699</small>
+                <small>₹299 – ₹999 · 6 combos</small>
               </button>
               <button type="button" class="mode-btn" id="modeCustomBtn" role="tab" aria-selected="false">
                 Build your own
@@ -2689,6 +2690,34 @@
         "Cozy": ["All", "Wear", "Accessories", "Gift finish", "Skincare"]
       };
 
+const BLINKIT_CATS = [
+        { label: "Chocolates & Silk", q: "dark chocolate dairy milk silk" },
+        { label: "Cookies & Brownies", q: "chocolate cookies brownie cake" },
+        { label: "Chips & Crisps", q: "lays kettle chips doritos pringles" },
+        { label: "Nuts & Trail Mix", q: "roasted almonds cashews makhana" },
+        { label: "Instant Noodles & Soup", q: "maggi ramen instant soup pasta" },
+        { label: "Pads & Period Care", q: "sanitary pads organic cotton tampons" },
+        { label: "Heat Patches & Balm", q: "period cramp heat patch hot water bag" },
+        { label: "Herbal Tea & Cocoa", q: "chamomile tea hot chocolate green tea" },
+        { label: "Ice Cream & Desserts", q: "ice cream brownie dessert tub" },
+        { label: "Cozy & Self-Care", q: "scrunchie fuzzy socks sheet mask lip balm" }
+      ];
+      const RIBBONS = [
+        { id: "navy", name: "Navy ribbon" },
+        { id: "charcoal", name: "Charcoal band" },
+        { id: "twine", name: "Gold cord" }
+      ];
+      const CARD_FONTS = [
+        { id: "serif", name: "Serif" },
+        { id: "sans", name: "Clean sans" },
+        { id: "hand", name: "Italic script" }
+      ];
+      const TIPS = [
+        { amt: 0, label: "No tip", sub: "Optional" },
+        { amt: 20, label: "₹20", sub: "Kind" },
+        { amt: 30, label: "₹30", sub: "Popular" },
+        { amt: 50, label: "₹50", sub: "Generous" }
+      ];
       const ITEM_NOTES = {
         "c-dark": { desc: "Small-batch 70% single-origin dark chocolate with gentle roasted cocoa notes.", tip: "Store cool. Pair with ginger-honey or chamomile tea." },
         "c-almond": { desc: "Chewy cocoa bar made with whole roasted almonds and dates, no refined sugar.", tip: "Vegetarian · Contains almonds." },
