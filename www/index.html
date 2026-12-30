@@ -1371,6 +1371,53 @@
       .receipt { border: 1px solid #000 !important; box-shadow: none !important; max-width: 100% !important; }
       .confirm-page { padding: 0 !important; display: block !important; }
     }
+
+    /* v10: Live ETA countdown, budget autofill, shuffle note */
+    .eta-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-wash);
+      border: 1px solid #C8E2D2;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .budget-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 12px;
+      font-size: 12px;
+    }
+    .budget-row span { color: var(--muted); }
+    .budget-btn {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .budget-btn:hover { border-color: var(--clay); color: var(--clay); }
+    .note-shuffle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--clay);
+      cursor: pointer;
+    }
+    .note-shuffle:hover { text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1500,6 +1547,13 @@
                   <button type="button" class="preset-btn" data-starter="snacks">Just snacks</button>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;"><button type="button" class="text-btn" id="openSaveFavBtn">Save combo</button><button type="button" class="text-btn muted" id="clearCustomBtn">Clear combo</button></div>
+              </div>
+
+              <div class="budget-row">
+                <span>Build to budget:</span>
+                <button type="button" class="budget-btn" data-budget="400">Under ₹400</button>
+                <button type="button" class="budget-btn" data-budget="500">Under ₹500</button>
+                <button type="button" class="budget-btn" data-budget="700">Under ₹700</button>
               </div>
 
               <div class="save-fav-inline" id="saveFavInline"><input type="text" id="favNameInput" maxlength="32" placeholder="Name this combo (e.g. Her Day 1 Box)" /><button type="button" id="confirmSaveFavBtn">Save</button></div>
@@ -1641,7 +1695,7 @@
               <div class="field" style="margin-top:16px">
                 <label for="noteInput">
                   <span>Note card message</span>
-                  <small class="tabular" id="charCount">0 / 220</small>
+                  <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
                 </label>
                 <div class="quick-notes" id="quickNotes"></div>
                 <textarea class="ctrl" id="noteInput" maxlength="220" placeholder="We'll print it on cotton card stock just as typed."></textarea>
@@ -1790,7 +1844,8 @@
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Saved orders">
       <div class="sum-heading"><h3>Saved orders</h3><button type="button" class="text-btn" id="closeHistBtn">Close</button></div>
       <div id="histBody"></div>
-      <div id="recManageWrap" style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
+      <div id="favManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
+      <div id="recManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
     </div>
   </div>
 
@@ -2031,7 +2086,12 @@
         "Eat first, reply later.",
         "No cooking tonight.",
         "Open when you want snacks.",
-        "Leaving this at the door, rest up."
+        "Leaving this at the door, rest up.",
+        "Zero plans tonight. Snacks & tea only.",
+        "Heat patch first, everything else tomorrow.",
+        "Saw these and thought of you.",
+        "Take the evening off. Dinner is on me.",
+        "Put your phone on silent and eat the cookies."
       ];
 
       const DAYS = ["Today", "Tomorrow", "Pick date"];
@@ -2093,6 +2153,13 @@
       let favCombos = readJSON(FAVS_KEY) || [];
       let cancelConfirming = false;
       let remindDays = 28;
+      let etaInterval = null;
+      let noteCursor = 0;
+      const BUDGET_MIXES = {
+        400: { "c-dark": 1, "r-patch1": 1, "t-cham": 1, "s-chips": 1 },
+        500: { "c-dark": 1, "s-mix": 1, "r-patch2": 1, "t-ginger": 1 },
+        700: { "c-dark": 1, "c-cookie": 1, "s-mix": 1, "r-patch2": 1, "z-socks": 1 }
+      };
       let currentOrder = orders[0] || null;
       let stageIdx = 1;
 
@@ -2331,7 +2398,13 @@
 
         const grid = document.getElementById("catalogGrid");
         if (!visible.length) {
-          grid.innerHTML = `<p style="color:var(--muted);font-size:13.5px;grid-column:1/-1;margin:8px 0;">No items match "${esc(state.searchQuery)}".</p>`;
+          grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;grid-column:1/-1;margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><span>No items match your current filter.</span><button type="button" class="text-btn" id="resetFiltersBtn">Reset filters</button></div>`;
+          const rf = document.getElementById("resetFiltersBtn");
+          if (rf) rf.addEventListener("click", () => {
+            state.searchQuery = ""; state.activeCat = "All"; state.vegOnly = false;
+            document.getElementById("itemSearch").value = "";
+            renderCatalog();
+          });
           return;
         }
         grid.innerHTML = visible.map(item => {
@@ -2661,7 +2734,7 @@
           </div>
           <div class="track">
             <div class="track-head">
-              <strong>${esc(st.note)}</strong>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><strong>${esc(st.note)}</strong>${(!o.cancelled && (stageIdx === 1 || stageIdx === 2)) ? `<span class="eta-countdown" id="liveCountdown">--:--</span>` : ""}</div>
               <button type="button" class="text-btn" id="stepTrackBtn">${stageIdx < 3 ? "Next status" : "Reset status"}</button>
             </div>
             <div class="track-line">
@@ -2742,6 +2815,7 @@
         if (askC) askC.addEventListener("click", () => { cancelConfirming = true; drawReceipt(o); });
         const keepC = document.getElementById("keepOrderBtn");
         if (keepC) keepC.addEventListener("click", () => { cancelConfirming = false; drawReceipt(o); });
+        startCountdown(o);
         const confC = document.getElementById("confirmCancelBtn");
         if (confC) confC.addEventListener("click", () => {
           o.cancelled = true;
@@ -2781,6 +2855,7 @@
       }
 
       function showShop() {
+        if (etaInterval) { clearInterval(etaInterval); etaInterval = null; }
         document.getElementById("confirmPage").classList.remove("visible");
         document.getElementById("shopView").classList.remove("hidden");
         document.getElementById("mobCheckoutBar").classList.remove("hidden");
@@ -2793,7 +2868,7 @@
 
       function openSheet() { document.getElementById("sheetBg").classList.add("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "false"); }
       function closeSheet() { document.getElementById("sheetBg").classList.remove("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "true"); }
-      function openHist() { renderHistory(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); }
+      function openHist() { renderHistory(); renderFavsSheet(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); }
       function closeHist() { document.getElementById("histBg").classList.remove("open"); document.getElementById("histBg").setAttribute("aria-hidden", "true"); }
       function openLoc() { renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); }
       function closeLoc() { document.getElementById("locBg").classList.remove("open"); document.getElementById("locBg").setAttribute("aria-hidden", "true"); }
@@ -2973,6 +3048,30 @@
           favCombos.splice(Number(b.dataset.delFav), 1);
           writeJSON(FAVS_KEY, favCombos);
           renderFavs();
+          renderFavsSheet();
+        }));
+      }
+      function renderFavsSheet() {
+        const w = document.getElementById("favManageWrap");
+        if (!w) return;
+        w.innerHTML = favCombos.length
+          ? `<div class="bill-title">Saved combos</div>` + favCombos.map((f, i) => `
+              <div class="rec-manage-row">
+                <div><strong>${esc(f.name)}</strong><span>${Object.values(f.items || {}).reduce((a,b)=>a+b,0) + (f.reqs ? f.reqs.reduce((a,r)=>a+r.qty,0) : 0)} items</span></div>
+                <div style="display:flex;gap:10px;"><button type="button" class="text-btn" data-sheet-fav="${i}" style="font-size:11.5px;">Load</button><button type="button" class="text-btn muted" data-sheet-del-fav="${i}" style="font-size:11.5px;">Delete</button></div>
+              </div>`).join("")
+          : "";
+        w.querySelectorAll("[data-sheet-fav]").forEach(b => b.addEventListener("click", () => {
+          const f = favCombos[Number(b.dataset.sheetFav)];
+          state.mode = "custom"; state.customItems = { ...f.items };
+          state.customRequests = f.reqs ? f.reqs.map(r => ({ ...r })) : [];
+          saveDraft(); renderMode(); renderVibes(); renderCatalog(); renderBlinkitHub(); renderSummaries();
+          closeHist(); showShop(); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 80);
+          toast(`Loaded "${f.name}"`);
+        }));
+        w.querySelectorAll("[data-sheet-del-fav]").forEach(b => b.addEventListener("click", () => {
+          favCombos.splice(Number(b.dataset.sheetDelFav), 1); writeJSON(FAVS_KEY, favCombos);
+          renderFavs(); renderFavsSheet();
         }));
       }
 
@@ -3010,6 +3109,24 @@
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         toast("Calendar reminder downloaded");
+      }
+
+      function startCountdown(order) {
+        if (etaInterval) { clearInterval(etaInterval); etaInterval = null; }
+        const el = document.getElementById("liveCountdown");
+        if (!el || order.cancelled || (stageIdx !== 1 && stageIdx !== 2)) return;
+        const baseSecs = stageIdx === 1 ? 34 * 60 : 14 * 60;
+        let rem = baseSecs;
+        const tick = () => {
+          const cur = document.getElementById("liveCountdown");
+          if (!cur) { clearInterval(etaInterval); etaInterval = null; return; }
+          const m = String(Math.floor(rem / 60)).padStart(2, "0");
+          const s = String(rem % 60).padStart(2, "0");
+          cur.textContent = `ETA ${m}:${s}`;
+          if (rem > 0) rem--;
+        };
+        tick();
+        etaInterval = setInterval(tick, 1000);
       }
 
       function syncInputs() {
@@ -3182,6 +3299,20 @@
         });
         window.addEventListener("online", updateOfflineBar);
         window.addEventListener("offline", updateOfflineBar);
+
+        document.querySelectorAll("[data-budget]").forEach(b => b.addEventListener("click", () => {
+          const lim = Number(b.dataset.budget);
+          state.customItems = { ...BUDGET_MIXES[lim] };
+          state.customRequests = [];
+          saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries();
+          toast(`Built combo under ₹${lim}`);
+        }));
+        document.getElementById("shuffleNoteBtn").addEventListener("click", () => {
+          noteCursor = (noteCursor + 1) % NOTES.length;
+          state.note = NOTES[noteCursor];
+          document.getElementById("noteInput").value = state.note;
+          saveDraft(); renderNotes(); updateCard();
+        });
 
         document.getElementById("itemSort").addEventListener("change", e => { state.sortBy = e.target.value; renderCatalog(); });
         document.getElementById("vegOnlyBtn").addEventListener("click", () => { state.vegOnly = !state.vegOnly; renderCatalog(); });
