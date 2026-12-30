@@ -18,21 +18,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF7F2;
+      --bg: #F6F6F4;
       --paper: #FFFFFF;
-      --paper-tint: #F3EEE6;
-      --line: #E2D9CE;
-      --line-dark: #C8BBA9;
-      --clay: #B85D4B;
-      --clay-hover: #9E4C3C;
-      --clay-wash: #F5ECE9;
-      --sage: #4D6B55;
-      --sage-wash: #ECF2ED;
-      --veg: #1D7A43;
-      --ink: #221B17;
-      --ink-mid: #4F423B;
-      --muted: #72645B;
-      --err: #A6362E;
+      --paper-tint: #EFEFED;
+      --line: #DFDFDA;
+      --line-dark: #C2C2BC;
+      --clay: #6E1F2A;
+      --clay-hover: #53161E;
+      --clay-wash: #F6ECED;
+      --sage: #186A3B;
+      --sage-wash: #ECF5EF;
+      --veg: #186A3B;
+      --ink: #141413;
+      --ink-mid: #40403C;
+      --muted: #666660;
+      --err: #B02622;
       --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -205,7 +205,7 @@
     .saved-strip {
       display: none;
       background: var(--sage-wash);
-      border-bottom: 1px solid #D3DFD6;
+      border-bottom: 1px solid #C8E2D2;
       font-size: 12.5px;
     }
     .saved-strip.visible { display: block; }
@@ -216,7 +216,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 7px 0;
-      color: #2E4234;
+      color: #124C2B;
     }
     .strip-actions { display: flex; gap: 14px; }
     .text-btn {
@@ -230,7 +230,7 @@
       text-underline-offset: 3px;
       cursor: pointer;
     }
-    .text-btn.dark { color: #2E4234; }
+    .text-btn.dark { color: #124C2B; }
     .text-btn.muted { color: var(--ink-mid); }
 
     /* Hero */
@@ -466,7 +466,7 @@
     .peek-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-mid); }
     .peek-body.open { display: block; }
     .peek-body ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
-    .peek-swap-note { margin: 8px 0 0; padding: 6px 8px; background: var(--sage-wash); color: #2E4234; border-radius: 2px; font-size: 11.5px; }
+    .peek-swap-note { margin: 8px 0 0; padding: 6px 8px; background: var(--sage-wash); color: #124C2B; border-radius: 2px; font-size: 11.5px; }
 
     /* Build Your Own Studio — Realistic Storefront Shelf */
     .byo-wrap { display: none; }
@@ -514,15 +514,15 @@
 
     .box-meter {
       background: var(--sage-wash);
-      border: 1px solid #D1DDD4;
+      border: 1px solid #C8E2D2;
       border-radius: var(--r);
       padding: 10px 13px;
       margin-bottom: 14px;
     }
     .box-meter-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; margin-bottom: 6px; }
-    .box-meter-row strong { color: #24382A; }
-    .box-meter-row span { color: #486150; font-variant-numeric: tabular-nums; font-size: 12px; }
-    .meter-track { height: 4px; background: rgba(77, 107, 85, 0.16); border-radius: 2px; overflow: hidden; }
+    .box-meter-row strong { color: #124C2B; }
+    .box-meter-row span { color: #1C5E37; font-variant-numeric: tabular-nums; font-size: 12px; }
+    .meter-track { height: 4px; background: rgba(24, 106, 59, 0.16); border-radius: 2px; overflow: hidden; }
     .meter-fill { height: 100%; background: var(--sage); width: 0%; transition: width 0.25s ease; }
 
     .cat-tabs {
@@ -568,7 +568,7 @@
       transition: border-color 0.13s ease;
     }
     .item-card:hover { border-color: var(--line-dark); }
-    .item-card.has-qty { border-color: var(--sage); background: #FCFEFC; }
+    .item-card.has-qty { border-color: var(--sage); background: #F8FCF9; }
     .item-thumb {
       width: 72px;
       height: 72px;
@@ -655,7 +655,7 @@
     .vibe-btn.selected { background: var(--ink); border-color: var(--ink); color: var(--bg); }
     .vibe-name { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 2px; }
     .vibe-desc { display: block; font-size: 11.5px; color: var(--muted); }
-    .vibe-btn.selected .vibe-desc { color: #D2C7BC; }
+    .vibe-btn.selected .vibe-desc { color: #D4D4CF; }
     .vibe-detail { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-mid); padding-left: 10px; border-left: 2px solid var(--sage); }
 
     /* Step 3 Form */
@@ -673,7 +673,7 @@
       font-size: 14px;
     }
     .ctrl:focus { outline: none; border-color: var(--ink); }
-    .ctrl.invalid { border-color: var(--err); background: #FCF2F1; }
+    .ctrl.invalid { border-color: var(--err); background: #FDF1F1; }
     textarea.ctrl { min-height: 78px; resize: vertical; }
     .phone-group { display: flex; }
     .phone-code {
@@ -723,13 +723,13 @@
     }
     .pay-opt small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
     .pay-opt.selected { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
-    .pay-opt.selected small { color: #CFC4B8; }
+    .pay-opt.selected small { color: #D0D0CB; }
 
     .quick-notes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
     .q-note { background: var(--paper); border: 1px solid var(--line-dark); border-radius: var(--r); padding: 5px 10px; font-size: 12px; color: var(--ink-mid); cursor: pointer; }
     .q-note.active { background: var(--clay-wash); border-color: var(--clay); color: var(--clay-hover); font-weight: 500; }
 
-    .card-mock { margin-top: 12px; background: #FCF9F2; border: 1px solid var(--line-dark); border-radius: 2px; padding: 18px 20px; }
+    .card-mock { margin-top: 12px; background: #FAFAFA; border: 1px solid var(--line-dark); border-radius: 2px; padding: 18px 20px; }
     .card-mock-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: 9px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
     .card-mock-to { font-family: var(--serif); font-size: 14px; color: var(--muted); margin-bottom: 5px; }
     .card-mock-body { font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.45; margin: 0 0 12px; word-break: break-word; }
@@ -857,7 +857,7 @@
       position: fixed;
       inset: 0;
       z-index: 55;
-      background: rgba(34, 27, 23, 0.44);
+      background: rgba(20, 20, 19, 0.48);
       align-items: flex-end;
       justify-content: center;
     }

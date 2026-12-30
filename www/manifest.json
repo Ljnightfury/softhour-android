@@ -1,15 +1,19 @@
 {
-  "name": "SoftHour — Period Care & Comfort",
+  "name": "SoftHour \u2014 Period Care & Comfort",
   "short_name": "SoftHour",
-  "description": "Thoughtfully curated period care and comfort gift combos (₹399 / ₹499 / ₹699) delivered in 45–60 minutes.",
+  "description": "Thoughtfully curated period care and comfort gift combos (\u20b9399 / \u20b9499 / \u20b9699) delivered in 45\u201360 minutes.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#FAF7F2",
-  "theme_color": "#FAF7F2",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "lang": "en-IN",
-  "categories": ["shopping", "lifestyle", "gifts"],
+  "categories": [
+    "shopping",
+    "lifestyle",
+    "gifts"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",

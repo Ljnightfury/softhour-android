@@ -21,7 +21,7 @@ mkdir -p "$RES_DIR/values" "$RES_DIR/mipmap-anydpi-v26"
 cat > "$RES_DIR/values/ic_launcher_background.xml" << 'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FAF7F2</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
 </resources>
 EOF
 
@@ -48,10 +48,10 @@ rm -f "$RES_DIR/drawable/ic_launcher_foreground.xml" "$RES_DIR/drawable-v24/ic_l
 cat > "$RES_DIR/values/colors.xml" << 'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#C86D5B</color>
-    <color name="colorPrimaryDark">#FAF7F2</color>
-    <color name="colorAccent">#C86D5B</color>
-    <color name="splashBackground">#FAF7F2</color>
+    <color name="colorPrimary">#6E1F2A</color>
+    <color name="colorPrimaryDark">#FFFFFF</color>
+    <color name="colorAccent">#6E1F2A</color>
+    <color name="splashBackground">#FFFFFF</color>
 </resources>
 EOF
 
@@ -69,8 +69,8 @@ cat > "$RES_DIR/values/styles.xml" << 'EOF'
         <item name="windowNoTitle">true</item>
         <item name="android:background">@color/splashBackground</item>
         <item name="android:windowBackground">@color/splashBackground</item>
-        <item name="android:statusBarColor">#FAF7F2</item>
-        <item name="android:navigationBarColor">#FAF7F2</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
