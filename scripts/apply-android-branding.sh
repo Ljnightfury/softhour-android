@@ -21,7 +21,7 @@ mkdir -p "$RES_DIR/values" "$RES_DIR/mipmap-anydpi-v26"
 cat > "$RES_DIR/values/ic_launcher_background.xml" << 'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#1B2A4A</color>
 </resources>
 EOF
 
@@ -48,9 +48,9 @@ rm -f "$RES_DIR/drawable/ic_launcher_foreground.xml" "$RES_DIR/drawable-v24/ic_l
 cat > "$RES_DIR/values/colors.xml" << 'EOF'
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#6E1F2A</color>
+    <color name="colorPrimary">#1B2A4A</color>
     <color name="colorPrimaryDark">#FFFFFF</color>
-    <color name="colorAccent">#6E1F2A</color>
+    <color name="colorAccent">#1B2A4A</color>
     <color name="splashBackground">#FFFFFF</color>
 </resources>
 EOF

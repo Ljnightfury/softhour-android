@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SoftHour — Period Care &amp; Comfort Delivery</title>
-  <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹399, ₹499, or ₹699, or build your own with chocolates, snacks, tea, and heat patches." />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
+  <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -18,25 +18,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F4F4F1;
-      --bg-alt: #EFEFEB;
+      --bg: #F6F6F4;
+      --bg-alt: #ECECE8;
       --paper: #FFFFFF;
-      --paper-tint: #F7F7F5;
-      --line: #E6E6E1;
-      --line-dark: #CDCDC6;
-      --clay: #6E1F2A;
-      --clay-hover: #52141D;
-      --clay-wash: #F7ECEE;
-      --clay-border: #E2C5C9;
+      --paper-tint: #F7F8FA;
+      --line: #E2E4E8;
+      --line-dark: #C6CCD4;
+      --clay: #1B2A4A;
+      --clay-hover: #111C33;
+      --clay-wash: #EEF2F7;
+      --clay-border: #C4D0E2;
       --sage: #146C3B;
       --sage-hover: #0E542D;
       --sage-wash: #EBF5EF;
       --sage-border: #C3DFCE;
       --veg: #146C3B;
       --amber: #D99B00;
-      --ink: #121211;
-      --ink-mid: #3E3E3A;
-      --muted: #686862;
+      --ink: #181A1F;
+      --ink-mid: #404652;
+      --muted: #646B78;
       --err: #B42318;
       --serif: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -365,14 +365,14 @@
       font-weight: 600;
       letter-spacing: -0.005em;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(110, 31, 42, 0.2);
+      box-shadow: 0 2px 6px rgba(27, 42, 74, 0.2);
       transition: background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     }
     .btn-solid:hover {
       background: var(--clay-hover);
       border-color: var(--clay-hover);
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(110, 31, 42, 0.26);
+      box-shadow: 0 4px 12px rgba(27, 42, 74, 0.28);
     }
     .btn-solid:active { transform: scale(0.985); }
     .btn-solid:disabled {
@@ -990,92 +990,208 @@
       color: #FFFFFF;
     }
 
-    /* Studio Product Grid */
-    .catalog-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 620px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+    /* v14: Blinkit-wide vertical product shelf (2 cols mobile, 3 cols desktop) */
+    .sub-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 0 8px;
+      margin: -4px 0 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .sub-chips::-webkit-scrollbar { display: none; }
+    .sub-chips.empty { display: none; }
+    .sub-chip {
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-pill);
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.13s ease;
+    }
+    .sub-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .sub-chip.active { background: var(--clay-wash); border-color: var(--clay); color: var(--clay); }
+
+    .catalog-meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .catalog-meta-line strong { color: var(--ink); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    }
     .item-card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      padding: 10px;
+      padding: 9px;
       display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+      flex-direction: column;
+      min-width: 0;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .item-card:hover { border-color: var(--line-dark); box-shadow: var(--sh-sm); }
     .item-card.has-qty { border-color: var(--sage); background: #F7FCF9; }
-    .item-thumb-wrap { position: relative; flex-shrink: 0; }
-    .item-thumb {
-      width: 82px;
-      height: 82px;
+    .item-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: var(--r-sm);
-      background: #F2F2F0;
+      background: #F3F3F1;
       border: 1px solid var(--line);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .item-thumb {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       cursor: pointer;
+      transition: transform 0.3s var(--ease);
     }
+    .item-card:hover .item-thumb { transform: scale(1.04); }
     .item-off-tag {
       position: absolute;
-      top: 4px;
-      left: 4px;
+      top: 6px;
+      left: 6px;
       background: var(--ink);
       color: #FFFFFF;
       font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+      z-index: 2;
+    }
+    .item-veg-corner {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+    }
+    .item-cold-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(255,255,255,0.94);
+      color: #1B4B72;
+      border: 1px solid #C6DCEF;
+      font-size: 9px;
       font-weight: 700;
       padding: 1.5px 5px;
       border-radius: 4px;
-      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-    .item-mid { flex: 1; min-width: 0; }
-    .item-top-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-    .item-cat-tag { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .item-name { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.24; cursor: pointer; }
-    .item-name:hover { color: var(--clay); }
-    .item-detail { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .item-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
-    .item-price { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .item-mrp { font-size: 11.5px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 400; }
-
-    .add-btn {
-      background: #FFFFFF;
-      border: 1.5px solid var(--sage);
-      color: var(--sage);
-      border-radius: var(--r-xs);
-      padding: 5px 15px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      min-height: 31px;
-      box-shadow: var(--sh-xs);
-      transition: all 0.14s ease;
-    }
-    .add-btn:hover { background: var(--sage-wash); }
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      background: var(--sage);
-      color: #FFFFFF;
-      border-radius: var(--r-xs);
+    .item-mid { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .item-brand {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
       overflow: hidden;
-      min-height: 31px;
-      box-shadow: 0 2px 6px rgba(20, 108, 59, 0.22);
+      text-overflow: ellipsis;
     }
-    .qty-box button {
-      background: none;
-      border: none;
-      color: #FFFFFF;
-      width: 29px;
-      height: 31px;
-      font-size: 16px;
+    .item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+      cursor: pointer;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 32px;
+    }
+    .item-name:hover { color: var(--clay); }
+    .var-row { margin-top: 6px; }
+    .var-select {
+      width: 100%;
+      background: var(--paper-tint);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      cursor: pointer;
+    }
+    .var-static {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 3px 0;
+    }
+    .item-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 9px;
+    }
+    .price-stack { display: flex; flex-direction: column; line-height: 1.1; }
+    .item-price { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .item-mrp { font-size: 10.5px; color: var(--muted); text-decoration: line-through; margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .item-card .add-btn { padding: 4px 12px; font-size: 11.5px; min-height: 29px; }
+    .item-card .qty-box { min-height: 29px; }
+    .item-card .qty-box button { width: 25px; height: 29px; font-size: 15px; }
+    .item-card .qty-val { min-width: 18px; font-size: 12px; }
+
+    .load-more-wrap { text-align: center; margin-top: 14px; }
+    .qv-vars { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 12px; }
+    .qv-var-btn {
+      background: var(--paper-tint);
+      border: 1.5px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 7px 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      text-align: left;
+      min-width: 96px;
     }
-    .qty-box button:hover { background: rgba(255,255,255,0.14); }
-    .qty-val { min-width: 22px; text-align: center; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .qv-var-btn small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .qv-var-btn.selected { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .qv-var-btn.selected small { color: #CFCFC9; }
+
+    .in-combo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      background: var(--paper);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--ink-mid);
+    }
+    .in-combo-btn.active { border-color: var(--clay); background: var(--clay-wash); color: var(--clay); }
 
     /* Blinkit Explore Hub */
     .ext-hub {
@@ -1288,7 +1404,7 @@
       border: 1px solid rgba(18, 18, 17, 0.08);
       pointer-events: none;
     }
-    .card-mock.ribbon-oxblood { border-top: 5px solid var(--clay); }
+    .card-mock.ribbon-navy { border-top: 5px solid var(--clay); }
     .card-mock.ribbon-charcoal { border-top: 5px solid var(--ink); }
     .card-mock.ribbon-twine { border-top: 5px solid #96897A; }
     .card-mock-head {
@@ -1591,6 +1707,112 @@
       .loc-btn { padding: 4px 8px; }
       .loc-area { max-width: 118px; }
     }
+
+    /* v15: Classic Brass Gold accents, Bundle offers, Auto-combo perks, Compare table, Recently viewed */
+    :root { --gold: #9A7432; --gold-wash: #FAF5EB; --gold-border: #E4D4B4; }
+    .wordmark::before {
+      background: var(--clay);
+      background-image:
+        radial-gradient(circle at 68% 40%, #FFFFFF 34%, transparent 36%),
+        radial-gradient(circle at 70% 34%, #C9A96A 11%, transparent 13%);
+    }
+    .tier-pop-badge { background: var(--gold) !important; color: #FFFFFF !important; }
+    .card-mock.ribbon-navy { border-top: 5px solid #1B2A4A; }
+    .card-mock.ribbon-charcoal { border-top: 5px solid #181A1F; }
+    .card-mock.ribbon-twine { border-top: 5px solid #9A7432; }
+
+    .combo-offers-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: -4px 0 14px;
+      padding-bottom: 2px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .combo-offers-bar::-webkit-scrollbar { display: none; }
+    .offer-pill {
+      flex: 0 0 auto;
+      background: var(--gold-wash);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--r-sm);
+      padding: 7px 11px;
+      font-size: 11.5px;
+      color: #5B4318;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .offer-pill strong { font-family: var(--mono); color: #3D2D0E; background: #FFFFFF; border: 1px solid var(--gold-border); padding: 1px 5px; border-radius: 4px; font-size: 10.5px; }
+
+    .auto-combo-bar {
+      background: var(--gold-wash);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--r-sm);
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #4D3812;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .auto-combo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .auto-combo-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .ac-step {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 10.5px;
+      text-align: center;
+      font-weight: 600;
+      color: #6B5325;
+    }
+    .ac-step.unlocked {
+      background: var(--sage-wash);
+      border-color: var(--sage-border);
+      color: #104929;
+    }
+
+    .recent-viewed-wrap {
+      display: none;
+      margin: 0 0 12px;
+      padding: 9px 11px;
+      background: var(--paper-tint);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .recent-viewed-wrap.visible { display: block; }
+    .rv-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .rv-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .rv-strip::-webkit-scrollbar { display: none; }
+    .rv-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 4px 9px 4px 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rv-pill img { width: 26px; height: 26px; object-fit: cover; border-radius: 5px; }
+
+    .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px; }
+    .cmp-table th, .cmp-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .cmp-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--paper-tint); font-weight: 700; }
+    .cmp-table td.yes { color: var(--sage); font-weight: 700; }
+    .cmp-table td.no { color: var(--muted); }
+    .preset-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: -6px 0 12px; }
   </style>
 </head>
 <body>
@@ -1638,7 +1860,7 @@
             <div class="store-status" id="storeStatusLine"><span class="store-dot" id="storeDot"></span><span id="storeStatusText">Open now · Express dispatch till 11:30 PM IST</span></div>
             <h1 class="hero-h1">Send her something comforting.</h1>
             <p class="hero-lead">
-              Choose a ready box at ₹399, ₹499, or ₹699 — or mix her exact favourites item by item. Wrapped neatly with a printed cotton note card and dropped off fast.
+              Choose a ready box at ₹299 to ₹999 (6 curated combos) — or mix her exact favourites item by item. Wrapped neatly with a printed cotton note card and dropped off fast.
             </p>
             <div class="hero-cta-group">
               <button type="button" class="btn-solid" id="heroReadyCta">Shop ready boxes</button>
@@ -1686,11 +1908,23 @@
             <span class="story-img-box"><img src="./assets/items/c-dark.jpg" alt="" /></span>
             <span class="story-label">Chocolates</span>
           </button>
-          <button type="button" class="story-tile" data-story-cat="Snacks">
-            <span class="story-img-box"><img src="./assets/items/s-chilli.jpg" alt="" /></span>
-            <span class="story-label">Snacks</span>
+          <button type="button" class="story-tile" data-story-cat="Chips & Crisps">
+            <span class="story-img-box"><img src="./assets/items/s-chips.jpg" alt="" /></span>
+            <span class="story-label">Chips</span>
           </button>
-          <button type="button" class="story-tile" data-story-cat="Tea">
+          <button type="button" class="story-tile" data-story-cat="Pads & Care">
+            <span class="story-img-box"><img src="./assets/items/r-pads.jpg" alt="" /></span>
+            <span class="story-label">Pads &amp; care</span>
+          </button>
+          <button type="button" class="story-tile" data-story-cat="Instant Food">
+            <span class="story-img-box"><img src="./assets/items/t-ginger.jpg" alt="" /></span>
+            <span class="story-label">Instant food</span>
+          </button>
+          <button type="button" class="story-tile" data-story-cat="Ice Cream">
+            <span class="story-img-box"><img src="./assets/items/c-cookie.jpg" alt="" /></span>
+            <span class="story-label">Ice cream</span>
+          </button>
+          <button type="button" class="story-tile" data-story-cat="Tea & Drinks">
             <span class="story-img-box"><img src="./assets/items/t-cham.jpg" alt="" /></span>
             <span class="story-label">Herbal tea</span>
           </button>
@@ -1742,27 +1976,44 @@
               </button>
               <button type="button" class="mode-btn" id="modeCustomBtn" role="tab" aria-selected="false">
                 Build your own
-                <small>18 items with photos</small>
+                <small>80 products · 165+ options</small>
               </button>
             </div>
 
             <div id="presetSection">
-              <p class="step-sub">Every ready box ships free in a plain carry bag with a printed cotton note card.</p>
-              <div class="tiers" id="tiersEl" role="radiogroup" aria-label="Ready box tiers"></div>
+              <div class="preset-head-row">
+                <p class="step-sub" style="margin:0;">6 ready combos — free delivery &amp; cotton note card included.</p>
+                <button type="button" class="text-btn" id="openCompareBtn">Compare all 6</button>
+              </div>
+              <div class="combo-offers-bar" id="comboOffersBar">
+                <button type="button" class="offer-pill" data-offer-code="FIRST50"><strong>FIRST50</strong> ₹50 off ₹399+</button>
+                <button type="button" class="offer-pill" data-offer-code="COMFORT75"><strong>COMFORT75</strong> ₹75 off ₹599+</button>
+                <button type="button" class="offer-pill" data-offer-code="WELCOME100"><strong>WELCOME100</strong> ₹100 off ₹799+</button>
+                <button type="button" class="offer-pill" data-offer-code="COMBO2"><strong>COMBO2</strong> ₹100 off 2+ boxes</button>
+                <button type="button" class="offer-pill" data-offer-code="FREEBOX"><strong>FREEBOX</strong> Free rigid box</button>
+              </div>
+              <div class="tiers" id="tiersEl" role="radiogroup" aria-label="Ready box combos"></div>
             </div>
 
             <div class="byo-wrap" id="byoSection">
               <div class="byo-toolbar">
                 <div class="search-box">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                  <input type="search" id="itemSearch" placeholder="Search chocolate, chips, heat patch, tea..." aria-label="Search custom box items" />
+                  <input type="search" id="itemSearch" placeholder="Search Silk, Lay's, Whisper, Maggi, tea, ice cream..." aria-label="Search custom box items" />
                 </div>
+                <select class="sort-select" id="priceRangeSel" aria-label="Filter by price">
+                  <option value="all">All prices</option>
+                  <option value="u100">Under ₹100</option>
+                  <option value="100-200">₹100–₹200</option>
+                  <option value="200+">₹200+</option>
+                </select>
                 <select class="sort-select" id="itemSort" aria-label="Sort items">
                   <option value="default">Sort: Recommended</option>
                   <option value="low">Price: Low to high</option>
                   <option value="high">Price: High to low</option>
                   <option value="save">Biggest savings</option>
                 </select>
+                <button type="button" class="in-combo-btn" id="inComboBtn" aria-pressed="false">In combo (0)</button>
                 <button type="button" class="veg-toggle" id="vegOnlyBtn" aria-pressed="false">
                   <span class="veg-mark" aria-hidden="true"></span>
                   Veg only
@@ -1801,6 +2052,8 @@
                 <span class="helper-note" id="helperNote"></span>
               </div>
 
+              <div class="auto-combo-bar" id="autoComboBar"></div>
+              <div class="recent-viewed-wrap" id="recentViewedWrap"><div class="rv-title">Recently viewed</div><div class="rv-strip" id="recentViewedStrip"></div></div>
               <div class="box-meter">
                 <div class="box-meter-row">
                   <strong id="meterLabel">Add ₹399 to unlock the free rigid gift box</strong>
@@ -1810,11 +2063,14 @@
               </div>
 
               <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Categories"></div>
+              <div class="sub-chips empty" id="subChips"></div>
+              <div class="catalog-meta-line" id="catalogMeta"></div>
               <div class="catalog-grid" id="catalogGrid"></div>
+              <div class="load-more-wrap" id="loadMoreWrap"></div>
 
               <div class="ext-hub" id="blinkitHub">
                 <div class="ext-hub-head">
-                  <strong>Explore on Blinkit &amp; add to your box</strong>
+                  <strong>Didn’t find it among 80 items? Explore Blinkit &amp; add</strong>
                   <span>Open a category, then add any item you want below</span>
                 </div>
                 <div class="blinkit-grid" id="blinkitLinks"></div>
@@ -2004,7 +2260,7 @@
     <section class="how-sec">
       <div class="wrap">
         <div class="how-grid">
-          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹399, ₹499, or ₹699 — or hand-pick from 18 items and Blinkit requests.</p></div>
+          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹299 to ₹999 (6 curated combos) — or hand-pick from 80 products (165+ pack options) and Blinkit requests.</p></div>
           <div class="how-card"><span class="how-num">02</span><strong>Add her note &amp; preference</strong><p>Write a quick line for the 350gsm cotton card and pick eggless or surprise-call rules.</p></div>
           <div class="how-card"><span class="how-num">03</span><strong>Discreet drop-off in ~45 mins</strong><p>Arrives sealed inside an unbranded brown kraft carry bag with live status tracking.</p></div>
         </div>
@@ -2117,6 +2373,13 @@
     </div>
   </div>
 
+  <div class="sheet-bg" id="cmpBg" aria-hidden="true">
+    <div class="sheet" style="max-width:680px;" role="dialog" aria-modal="true" aria-label="Compare ready boxes">
+      <div class="sum-heading"><h3>Compare all 6 combos</h3><button type="button" class="text-btn" id="closeCmpBtn">Close</button></div>
+      <div class="cmp-scroll" id="cmpBody"></div>
+    </div>
+  </div>
+
   <div class="sheet-bg" id="qvBg" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Item details">
       <div class="sum-heading"><h3>Item details</h3><button type="button" class="text-btn" id="closeQvBtn">Close</button></div>
@@ -2180,15 +2443,36 @@
 
       const TIERS = [
         {
+          id: "tier-299",
+          price: 299,
+          mrp: 365,
+          name: "Mini Craving Fix",
+          label: "Pocket · 4 items",
+          popular: false,
+          badge: "",
+          short: "Quick late-night comfort: Dairy Milk Silk, Lay's Magic Masala, chamomile bag & note.",
+          img: "./assets/tier_399.jpg",
+          tags: ["Silk bar", "Lay's", "Chamomile", "Card"],
+          has: { heat: "—", pads: "—", tea: "Yes", cozy: "—" },
+          items: [
+            "Cadbury Dairy Milk Silk (60g)",
+            "Lay's India's Magic Masala (50g)",
+            "2x Chamomile Tea Sachets",
+            "Printed Mini Note Card"
+          ]
+        },
+        {
           id: "tier-399",
           price: 399,
           mrp: 449,
           name: "Sweet Pick-Me-Up",
           label: "Small · 4 items",
           popular: false,
+          badge: "",
           short: "70% dark chocolate, snack pouch, chamomile bags, mini note card.",
           img: "./assets/tier_399.jpg",
           tags: ["Dark choc", "Snack", "Chamomile", "Card"],
+          has: { heat: "—", pads: "—", tea: "Yes", cozy: "—" },
           items: [
             "70% dark chocolate bar (65g)",
             "Sweet & light roasted snack pouch",
@@ -2203,9 +2487,11 @@
           name: "Care Classic",
           label: "Regular · 6 items",
           popular: true,
+          badge: "Most ordered",
           short: "Two chocolate bars, roasted mix, heat patch, chamomile tin, cotton card.",
           img: "./assets/tier_499.jpg",
           tags: ["2x Choc", "Heat patch", "Roasted mix", "Tea tin"],
+          has: { heat: "1 patch", pads: "—", tea: "Tin + bags", cozy: "—" },
           items: [
             "2 chocolate bars (dark + milk praline)",
             "Sweet & salty roasted mix (90g)",
@@ -2222,9 +2508,11 @@
           name: "Ultimate Hug",
           label: "Large · 8 items",
           popular: false,
+          badge: "",
           short: "Dark bar, bakery cookies, chips, 2 heat patches, socks, scrunchie, tea.",
           img: "./assets/tier_699.jpg",
           tags: ["2x Patch", "Cookies", "Socks", "Scrunchie"],
+          has: { heat: "2 patches", pads: "—", tea: "Loose jar", cozy: "Socks + band" },
           items: [
             "Single-origin dark chocolate (85g)",
             "2 bakery chocolate-chip cookies",
@@ -2235,54 +2523,172 @@
             "Loose-leaf herbal tea jar",
             "Deckle-edge cotton note card"
           ]
+        },
+        {
+          id: "tier-899",
+          price: 899,
+          mrp: 1120,
+          name: "Period Survival Kit",
+          label: "Full Care · 8 items",
+          popular: false,
+          badge: "Best value",
+          short: "Complete heavy-day kit: Plush cotton pads, 2x heat patches, hot water bottle, tea & snacks.",
+          img: "./assets/tier_499.jpg",
+          tags: ["Cotton pads", "Hot bottle", "2x Patch", "Silk Oreo"],
+          has: { heat: "Bottle + 2", pads: "14 pads", tea: "Ginger tea", cozy: "Full relief" },
+          items: [
+            "Plush 100% Cotton Pads (14 mixed)",
+            "2x Self-Heating Cramp Patches",
+            "Mini Hot Water Bottle (knit sleeve)",
+            "Cadbury Dairy Milk Silk Oreo (60g)",
+            "Sea-Salt Kettle Chips (75g)",
+            "Ginger-Honey Herbal Tea (4 bags)",
+            "Classic Printed Cotton Card",
+            "Rigid Keepsake Box & Plain Tote"
+          ]
+        },
+        {
+          id: "tier-999",
+          price: 999,
+          mrp: 1290,
+          name: "Weekend Luxury Box",
+          label: "Deluxe · 9 items",
+          popular: false,
+          badge: "Luxury pick",
+          short: "Lindt 70%, Ferrero Rocher, Nutella, Biscoff, silk eye mask, soy candle, socks & tea.",
+          img: "./assets/tier_699.jpg",
+          tags: ["Lindt", "Ferrero", "Biscoff", "Soy candle"],
+          has: { heat: "1 patch", pads: "—", tea: "Hibiscus jar", cozy: "Mask + candle" },
+          items: [
+            "Lindt Excellence 70% Dark Bar (100g)",
+            "Ferrero Rocher (4 pcs gift box)",
+            "Nutella Hazelnut Spread Mini (180g)",
+            "Lotus Biscoff Biscuits (125g)",
+            "Scented Soy Mini Candle (Vanilla)",
+            "Sleeping Silk Eye Mask",
+            "Oatmeal Ribbed Cozy Socks",
+            "Hibiscus Mint Loose-Leaf Jar",
+            "Cotton Note Card & Gold Seal Finish"
+          ]
         }
       ];
 
       const CATALOG = [
-        { id: "c-dark", cat: "Chocolate", veg: true, name: "70% dark chocolate", detail: "65g · single origin", price: 140, mrp: 160, img: "./assets/items/c-dark.jpg" },
-        { id: "c-almond", cat: "Chocolate", veg: true, name: "Cocoa almond bar", detail: "52g · no added sugar", price: 85, mrp: 95, img: "./assets/items/c-almond.jpg" },
-        { id: "c-praline", cat: "Chocolate", veg: true, name: "Milk hazelnut praline", detail: "70g · creamy bar", price: 110, mrp: 125, img: "./assets/items/c-praline.jpg" },
-        { id: "c-cookie", cat: "Chocolate", veg: true, name: "Choc-chip cookies", detail: "2 pcs · eggless", price: 95, mrp: 110, img: "./assets/items/c-cookie.jpg" },
-        { id: "s-chips", cat: "Snacks", veg: true, name: "Sea-salt kettle chips", detail: "75g · crisp batch", price: 60, mrp: 70, img: "./assets/items/s-chips.jpg" },
-        { id: "s-chilli", cat: "Snacks", veg: true, name: "Chilli-lime almonds", detail: "90g · roasted", price: 120, mrp: 140, img: "./assets/items/s-chilli.jpg" },
-        { id: "s-mix", cat: "Snacks", veg: true, name: "Sweet & salty mix", detail: "90g · nuts & cocoa", price: 90, mrp: 105, img: "./assets/items/s-mix.jpg" },
-        { id: "s-biscuit", cat: "Snacks", veg: true, name: "Butter biscuits pack", detail: "Classic tea-time", price: 55, mrp: 65, img: "./assets/items/s-biscuit.jpg" },
-        { id: "r-patch1", cat: "Relief", veg: false, name: "Heat patch (1 pc)", detail: "~8 hrs steady warmth", price: 90, mrp: 110, img: "./assets/items/r-patch1.jpg" },
-        { id: "r-patch2", cat: "Relief", veg: false, name: "Heat patch duo", detail: "2 pcs · twin pack", price: 165, mrp: 220, img: "./assets/items/r-patch2.jpg" },
-        { id: "r-bottle", cat: "Relief", veg: false, name: "Mini hot water bottle", detail: "With cotton sleeve", price: 240, mrp: 299, img: "./assets/items/r-bottle.jpg" },
-        { id: "r-pads", cat: "Relief", veg: false, name: "Overnight cotton pads", detail: "6 pcs · unscented", price: 115, mrp: 130, img: "./assets/items/r-pads.jpg" },
-        { id: "t-cham", cat: "Tea", veg: true, name: "Chamomile sachets", detail: "4 bags · caffeine-free", price: 75, mrp: 90, img: "./assets/items/t-cham.jpg" },
-        { id: "t-ginger", cat: "Tea", veg: true, name: "Ginger-honey tea", detail: "4 bags · warming", price: 80, mrp: 95, img: "./assets/items/t-ginger.jpg" },
-        { id: "t-tin", cat: "Tea", veg: true, name: "Hibiscus mint jar", detail: "Loose-leaf ceramic tin", price: 150, mrp: 180, img: "./assets/items/t-tin.jpg" },
-        { id: "z-socks", cat: "Cozy", veg: false, name: "Oatmeal ribbed socks", detail: "Free size · soft knit", price: 180, mrp: 220, img: "./assets/items/z-socks.jpg" },
-        { id: "z-scrunchie", cat: "Cozy", veg: false, name: "Satin hair scrunchie", detail: "Blush tone", price: 75, mrp: 99, img: "./assets/items/z-scrunchie.jpg" },
-        { id: "z-sprig", cat: "Cozy", veg: false, name: "Dried chamomile sprig", detail: "Tied on box ribbon", price: 45, mrp: 55, img: "./assets/items/z-sprig.jpg" }
+        // --- Chocolate (12) ---
+        { id: "c-dark", brand: "SoftHour Kitchen", cat: "Chocolate", sub: "Dark", veg: true, name: "70% Single-Origin Dark Chocolate", detail: "65g · bar", price: 140, mrp: 160, img: "./assets/items/c-dark.jpg", vars: [{ label: "65g bar", price: 140, mrp: 160 }, { label: "130g twin", price: 265, mrp: 320 }] },
+        { id: "c-silk", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk", detail: "60g · bar", price: 85, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "60g bar", price: 85, mrp: 95 }, { label: "150g big", price: 195, mrp: 220 }] },
+        { id: "c-silk-oreo", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk Oreo", detail: "60g · crunch", price: 90, mrp: 100, img: "./assets/items/c-praline.jpg", vars: [{ label: "60g bar", price: 90, mrp: 100 }, { label: "130g big", price: 190, mrp: 215 }] },
+        { id: "c-silk-bubbly", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk Bubbly", detail: "50g · airy", price: 85, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "50g bar", price: 85, mrp: 95 }, { label: "120g big", price: 185, mrp: 210 }] },
+        { id: "c-amul-55", brand: "Amul", cat: "Chocolate", sub: "Dark", veg: true, name: "Amul Dark Chocolate 55%", detail: "150g · bar", price: 135, mrp: 150, img: "./assets/items/c-dark.jpg", vars: [{ label: "150g bar", price: 135, mrp: 150 }, { label: "2× 150g", price: 255, mrp: 300 }] },
+        { id: "c-amul-75", brand: "Amul", cat: "Chocolate", sub: "Dark", veg: true, name: "Amul Bitter Chocolate 75%", detail: "150g · intense", price: 155, mrp: 175, img: "./assets/items/c-dark.jpg", vars: [{ label: "150g bar", price: 155, mrp: 175 }, { label: "2× 150g", price: 295, mrp: 350 }] },
+        { id: "c-lindt", brand: "Lindt", cat: "Chocolate", sub: "Imported", veg: true, name: "Excellence 70% Cocoa Dark", detail: "100g · Swiss", price: 425, mrp: 495, img: "./assets/items/c-dark.jpg", vars: [{ label: "100g bar", price: 425, mrp: 495 }] },
+        { id: "c-bournville", brand: "Cadbury", cat: "Chocolate", sub: "Dark", veg: true, name: "Bournville Cranberry Dark", detail: "80g · fruit", price: 115, mrp: 130, img: "./assets/items/c-dark.jpg", vars: [{ label: "80g bar", price: 115, mrp: 130 }, { label: "Rich Cocoa 80g", price: 110, mrp: 125 }] },
+        { id: "c-kitkat", brand: "Nestlé", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "KitKat 4-Finger Wafer", detail: "38.5g · crisp", price: 35, mrp: 40, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 35, mrp: 40 }, { label: "Pack of 4", price: 135, mrp: 160 }, { label: "Share Bag 12", price: 210, mrp: 245 }] },
+        { id: "c-ferrero", brand: "Ferrero", cat: "Chocolate", sub: "Imported", veg: true, name: "Ferrero Rocher Hazelnut", detail: "4 pcs · gift box", price: 175, mrp: 199, img: "./assets/items/c-praline.jpg", vars: [{ label: "4 pcs", price: 175, mrp: 199 }, { label: "16 pcs box", price: 549, mrp: 625 }] },
+        { id: "c-praline", brand: "SoftHour Kitchen", cat: "Chocolate", sub: "Nuts", veg: true, name: "Milk Hazelnut Praline Bar", detail: "70g · smooth", price: 110, mrp: 125, img: "./assets/items/c-praline.jpg", vars: [{ label: "70g bar", price: 110, mrp: 125 }, { label: "140g twin", price: 210, mrp: 250 }] },
+        { id: "c-almond", brand: "The Whole Truth", cat: "Chocolate", sub: "Nuts", veg: true, name: "Cocoa Almond Date Bar", detail: "52g · no sugar", price: 85, mrp: 95, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar (52g)", price: 85, mrp: 95 }, { label: "Pack of 3", price: 235, mrp: 285 }] },
+
+        // --- Cookies & Sweet (7) ---
+        { id: "c-cookie", brand: "SoftHour Bakery", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Choc-Chip Bakery Cookies", detail: "2 pcs · eggless", price: 95, mrp: 110, img: "./assets/items/c-cookie.jpg", vars: [{ label: "2 pcs", price: 95, mrp: 110 }, { label: "4 pcs box", price: 175, mrp: 220 }] },
+        { id: "ck-biscoff", brand: "Lotus", cat: "Cookies & Sweet", sub: "Imported", veg: true, name: "Lotus Biscoff Caramelised Biscuits", detail: "125g · pack", price: 195, mrp: 235, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "125g pack", price: 195, mrp: 235 }, { label: "250g pack", price: 365, mrp: 425 }] },
+        { id: "ck-darkfantasy", brand: "Sunfeast", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Dark Fantasy Choco Fills", detail: "75g · 6 pcs", price: 42, mrp: 50, img: "./assets/items/c-cookie.jpg", vars: [{ label: "6 pcs (75g)", price: 42, mrp: 50 }, { label: "24 pcs box", price: 145, mrp: 180 }] },
+        { id: "ck-hideseek", brand: "Parle", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Hide & Seek Choco Chip", detail: "120g · pack", price: 38, mrp: 45, img: "./assets/items/c-cookie.jpg", vars: [{ label: "120g pack", price: 38, mrp: 45 }, { label: "200g family", price: 62, mrp: 75 }] },
+        { id: "ck-nutella", brand: "Ferrero", cat: "Cookies & Sweet", sub: "Spreads", veg: true, name: "Nutella Hazelnut Spread Jar", detail: "180g · mini", price: 215, mrp: 250, img: "./assets/items/c-praline.jpg", vars: [{ label: "180g jar", price: 215, mrp: 250 }, { label: "350g jar", price: 375, mrp: 430 }] },
+        { id: "ck-brownie", brand: "Theobroma Style", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Dense Fudge Brownie Bites", detail: "2 pcs · eggless", price: 145, mrp: 170, img: "./assets/items/c-cookie.jpg", vars: [{ label: "2 pcs", price: 145, mrp: 170 }, { label: "4 pcs box", price: 265, mrp: 320 }] },
+        { id: "s-biscuit", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Classic Butter Biscuits", detail: "200g · eggless", price: 55, mrp: 65, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "200g pack", price: 55, mrp: 65 }, { label: "400g twin", price: 102, mrp: 125 }] },
+
+        // --- Chips & Crisps (8) ---
+        { id: "s-chips", brand: "SoftHour Pantry", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Sea-Salt Kettle Chips", detail: "75g · crisp", price: 60, mrp: 70, img: "./assets/items/s-chips.jpg", vars: [{ label: "75g bag", price: 60, mrp: 70 }, { label: "150g share", price: 110, mrp: 135 }] },
+        { id: "ch-lays-blue", brand: "Lay's", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "India's Magic Masala Chips", detail: "50g · bag", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "90g party", price: 45, mrp: 55 }, { label: "Pack of 3", price: 58, mrp: 75 }] },
+        { id: "ch-lays-yellow", brand: "Lay's", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Classic Salted Potato Chips", detail: "50g · bag", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "90g party", price: 45, mrp: 55 }] },
+        { id: "ch-doritos", brand: "Doritos", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Nacho Cheese Tortilla Chips", detail: "82g · crunch", price: 48, mrp: 55, img: "./assets/items/s-chips.jpg", vars: [{ label: "82g bag", price: 48, mrp: 55 }, { label: "153g share", price: 88, mrp: 105 }] },
+        { id: "ch-pringles", brand: "Pringles", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Sour Cream & Onion Can", detail: "107g · tin", price: 112, mrp: 130, img: "./assets/items/s-chips.jpg", vars: [{ label: "107g can", price: 112, mrp: 130 }, { label: "Original 107g", price: 110, mrp: 125 }] },
+        { id: "ch-kurkure", brand: "Kurkure", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Masala Munch Crunchy Puffs", detail: "75g · pack", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "75g pack", price: 20, mrp: 25 }, { label: "Chilli Chatka", price: 20, mrp: 25 }, { label: "Family 150g", price: 44, mrp: 55 }] },
+        { id: "ch-bingo", brand: "Bingo!", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Mad Angles Achaari Masti", detail: "66g · tangy", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "66g pack", price: 20, mrp: 25 }, { label: "130g big", price: 42, mrp: 50 }] },
+        { id: "ch-tooyumm", brand: "Too Yumm!", cat: "Chips & Crisps", sub: "Baked", veg: true, name: "Baked Multigrain Chips", detail: "80g · peri-peri", price: 38, mrp: 45, img: "./assets/items/s-chips.jpg", vars: [{ label: "Peri-Peri 80g", price: 38, mrp: 45 }, { label: "Dahi Papdi 80g", price: 38, mrp: 45 }] },
+
+        // --- Nuts & Savory (6) ---
+        { id: "s-chilli", brand: "SoftHour Pantry", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Chilli-Lime Roasted Almonds", detail: "90g · spicy", price: 120, mrp: 140, img: "./assets/items/s-chilli.jpg", vars: [{ label: "90g pouch", price: 120, mrp: 140 }, { label: "200g jar", price: 245, mrp: 295 }] },
+        { id: "s-mix", brand: "SoftHour Pantry", cat: "Nuts & Savory", sub: "Trail mix", veg: true, name: "Sweet & Salty Trail Mix", detail: "90g · nuts", price: 90, mrp: 105, img: "./assets/items/s-mix.jpg", vars: [{ label: "90g pouch", price: 90, mrp: 105 }, { label: "200g pouch", price: 185, mrp: 225 }] },
+        { id: "ns-makhana", brand: "Farmley", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Peri-Peri Roasted Makhana", detail: "65g · light", price: 95, mrp: 115, img: "./assets/items/s-mix.jpg", vars: [{ label: "Peri-Peri 65g", price: 95, mrp: 115 }, { label: "Cream & Onion", price: 95, mrp: 115 }] },
+        { id: "ns-cashew", brand: "Happilo", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Salted Roasted Cashews", detail: "100g · W240", price: 155, mrp: 185, img: "./assets/items/s-chilli.jpg", vars: [{ label: "100g pouch", price: 155, mrp: 185 }, { label: "200g jar", price: 295, mrp: 350 }] },
+        { id: "ns-peanuts", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Nut Cracker Masala Peanuts", detail: "200g · pack", price: 52, mrp: 60, img: "./assets/items/s-chilli.jpg", vars: [{ label: "200g pack", price: 52, mrp: 60 }, { label: "400g pack", price: 98, mrp: 115 }] },
+        { id: "ns-popcorn", brand: "4700BC", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Gourmet Caramel Popcorn Tin", detail: "60g · sweet", price: 85, mrp: 99, img: "./assets/items/s-mix.jpg", vars: [{ label: "Caramel 60g", price: 85, mrp: 99 }, { label: "Cheese 60g", price: 80, mrp: 95 }] },
+
+        // --- Instant Food (5) ---
+        { id: "in-maggi", brand: "Maggi", cat: "Instant Food", sub: "Noodles", veg: true, name: "2-Minute Masala Noodles", detail: "Pack of 2", price: 28, mrp: 32, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2-pack", price: 28, mrp: 32 }, { label: "4-pack", price: 54, mrp: 60 }, { label: "Cuppa 70g", price: 52, mrp: 60 }] },
+        { id: "in-ramyun", brand: "Nongshim", cat: "Instant Food", sub: "Noodles", veg: true, name: "Shin Ramyun Spicy Cup", detail: "68g · Korean", price: 115, mrp: 135, img: "./assets/items/t-ginger.jpg", vars: [{ label: "1 cup", price: 115, mrp: 135 }, { label: "2 cups", price: 218, mrp: 270 }] },
+        { id: "in-soup", brand: "Knorr", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Hot & Sour Cup-a-Soup", detail: "4 sachets", price: 48, mrp: 56, img: "./assets/items/t-cham.jpg", vars: [{ label: "Hot & Sour (4)", price: 48, mrp: 56 }, { label: "Sweet Corn (4)", price: 48, mrp: 56 }] },
+        { id: "in-mac", brand: "WickedGud", cat: "Instant Food", sub: "Noodles", veg: true, name: "Creamy Mac & Cheese Cup", detail: "60g · ready 3m", price: 68, mrp: 80, img: "./assets/items/s-mix.jpg", vars: [{ label: "1 cup", price: 68, mrp: 80 }, { label: "2 cups", price: 128, mrp: 160 }] },
+        { id: "in-cocoa", brand: "Cadbury", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Rich Hot Chocolate Mix", detail: "150g · tin", price: 165, mrp: 195, img: "./assets/items/t-tin.jpg", vars: [{ label: "150g tin", price: 165, mrp: 195 }, { label: "3× sachets", price: 65, mrp: 75 }] },
+
+        // --- Pads & Care (7) ---
+        { id: "r-pads", brand: "SoftHour Care", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Unscented Overnight Cotton Pads", detail: "6 pcs · XL+", price: 115, mrp: 130, img: "./assets/items/r-pads.jpg", vars: [{ label: "6 pads", price: 115, mrp: 130 }, { label: "14 pads", price: 245, mrp: 295 }] },
+        { id: "p-whisper", brand: "Whisper", cat: "Pads & Care", sub: "Whisper", veg: false, name: "Ultra Clean XL+ Wings Pads", detail: "15 pads · pack", price: 175, mrp: 199, img: "./assets/items/r-pads.jpg", vars: [{ label: "7 pads", price: 88, mrp: 99 }, { label: "15 pads", price: 175, mrp: 199 }, { label: "30 pads value", price: 325, mrp: 390 }] },
+        { id: "p-stayfree", brand: "Stayfree", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Secure Nights XL All-Night", detail: "14 pads · soft", price: 158, mrp: 185, img: "./assets/items/r-pads.jpg", vars: [{ label: "7 pads", price: 84, mrp: 95 }, { label: "14 pads", price: 158, mrp: 185 }] },
+        { id: "p-plush", brand: "Plush", cat: "Pads & Care", sub: "Cotton", veg: false, name: "100% Pure Cotton Rash-Free Pads", detail: "14 pads · box", price: 255, mrp: 299, img: "./assets/items/r-pads.jpg", vars: [{ label: "14 mixed", price: 255, mrp: 299 }, { label: "28 mixed", price: 475, mrp: 560 }] },
+        { id: "p-nua", brand: "Nua", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Zero-Rash Sanitary Pads Pack", detail: "12 pads · XL", price: 229, mrp: 270, img: "./assets/items/r-pads.jpg", vars: [{ label: "12 XL pads", price: 229, mrp: 270 }, { label: "12 Mixed", price: 215, mrp: 255 }] },
+        { id: "p-carmesi", brand: "Carmesi", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Sensitive All-Natural Pads", detail: "10 pads · pouch", price: 189, mrp: 225, img: "./assets/items/r-pads.jpg", vars: [{ label: "10 Regular", price: 175, mrp: 210 }, { label: "10 XL", price: 189, mrp: 225 }] },
+        { id: "p-tampons", brand: "Pee Safe", cat: "Pads & Care", sub: "Tampons", veg: false, name: "Organic Cotton Tampons", detail: "16 pcs · box", price: 245, mrp: 295, img: "./assets/items/r-pads.jpg", vars: [{ label: "Regular (16)", price: 245, mrp: 295 }, { label: "Super (16)", price: 265, mrp: 315 }] },
+
+        // --- Relief (6) ---
+        { id: "r-patch1", brand: "SoftHour Care", cat: "Relief", sub: "Patches", veg: false, name: "Self-Heating Cramp Patch", detail: "1 pc · ~8 hrs", price: 90, mrp: 110, img: "./assets/items/r-patch1.jpg", vars: [{ label: "1 patch", price: 90, mrp: 110 }, { label: "3 patches", price: 240, mrp: 320 }] },
+        { id: "r-patch2", brand: "Sirona", cat: "Relief", sub: "Patches", veg: false, name: "Feminine Pain Relief Patch Duo", detail: "2 pcs · twin", price: 165, mrp: 220, img: "./assets/items/r-patch2.jpg", vars: [{ label: "2 patches", price: 165, mrp: 220 }, { label: "5 patches box", price: 365, mrp: 499 }] },
+        { id: "r-bottle", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, name: "Mini Hot Water Bottle (Knit)", detail: "500ml · sleeve", price: 240, mrp: 299, img: "./assets/items/r-bottle.jpg", vars: [{ label: "500ml Mini", price: 240, mrp: 299 }, { label: "1L Standard", price: 340, mrp: 420 }] },
+        { id: "rl-rollon", brand: "Nua", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Cramp Comfort Roll-On", detail: "10ml · herbal", price: 199, mrp: 245, img: "./assets/items/r-bottle.jpg", vars: [{ label: "10ml pocket", price: 199, mrp: 245 }] },
+        { id: "rl-balm", brand: "Tiger Balm", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Red Pain Relief Balm", detail: "21ml · jar", price: 120, mrp: 140, img: "./assets/items/t-tin.jpg", vars: [{ label: "Red 21ml", price: 120, mrp: 140 }, { label: "White 21ml", price: 118, mrp: 138 }] },
+        { id: "rl-liners", brand: "Carmesi", cat: "Relief", sub: "Hygiene", veg: false, name: "Intimate Wet Wipes Pack", detail: "10 wipes · mild", price: 89, mrp: 110, img: "./assets/items/r-pads.jpg", vars: [{ label: "10 wipes", price: 89, mrp: 110 }, { label: "30 wipes", price: 225, mrp: 275 }] },
+
+        // --- Tea & Drinks (6) ---
+        { id: "t-cham", brand: "Twinings", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Chamomile Infusion Sachets", detail: "4 bags · calm", price: 75, mrp: 90, img: "./assets/items/t-cham.jpg", vars: [{ label: "4 sachets", price: 75, mrp: 90 }, { label: "10 sachets", price: 175, mrp: 215 }, { label: "25 bags box", price: 385, mrp: 450 }] },
+        { id: "t-ginger", brand: "Girnar", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Ginger-Honey Herbal Tea", detail: "4 bags · warm", price: 80, mrp: 95, img: "./assets/items/t-ginger.jpg", vars: [{ label: "4 bags", price: 80, mrp: 95 }, { label: "10 bags box", price: 185, mrp: 225 }] },
+        { id: "t-tin", brand: "SoftHour Tea", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Hibiscus Mint Loose-Leaf Jar", detail: "Ceramic tin", price: 150, mrp: 180, img: "./assets/items/t-tin.jpg", vars: [{ label: "50g tin", price: 150, mrp: 180 }, { label: "100g refill", price: 265, mrp: 320 }] },
+        { id: "td-tulsi", brand: "Organic India", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Tulsi Ginger Green Tea", detail: "10 bags · box", price: 125, mrp: 150, img: "./assets/items/t-cham.jpg", vars: [{ label: "10 bags", price: 125, mrp: 150 }, { label: "25 bags", price: 235, mrp: 275 }] },
+        { id: "td-coconut", brand: "Paper Boat", cat: "Tea & Drinks", sub: "Hydration", veg: true, name: "Tender Coconut Water", detail: "2× 200ml", price: 80, mrp: 95, img: "./assets/items/t-tin.jpg", vars: [{ label: "2× 200ml", price: 80, mrp: 95 }, { label: "4× 200ml", price: 150, mrp: 190 }] },
+        { id: "td-ors", brand: "Electral", cat: "Tea & Drinks", sub: "Hydration", veg: true, name: "Apple Hydration Drink Pack", detail: "2× 200ml tetra", price: 58, mrp: 68, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2 packs", price: 58, mrp: 68 }, { label: "4 packs", price: 112, mrp: 136 }] },
+
+        // --- Ice Cream (3) ---
+        { id: "ic-brownie", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, name: "Choco Brownie Fudge Tub", detail: "700ml · cold", price: 255, mrp: 299, img: "./assets/items/c-cookie.jpg", vars: [{ label: "100ml cup", price: 65, mrp: 75 }, { label: "700ml tub", price: 255, mrp: 299 }] },
+        { id: "ic-amul", brand: "Amul", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, name: "Belgian Chocolate Tub", detail: "500ml · cold", price: 195, mrp: 225, img: "./assets/items/c-dark.jpg", vars: [{ label: "125ml cup", price: 55, mrp: 65 }, { label: "500ml tub", price: 195, mrp: 225 }] },
+        { id: "ic-london", brand: "London Dairy", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, name: "Cookies & Cream Tub", detail: "500ml · cold", price: 325, mrp: 380, img: "./assets/items/c-praline.jpg", vars: [{ label: "125ml cup", price: 115, mrp: 135 }, { label: "500ml tub", price: 325, mrp: 380 }] },
+
+        // --- Cozy (4) ---
+        { id: "z-socks", brand: "SoftHour Home", cat: "Cozy", sub: "Wear", veg: false, name: "Oatmeal Ribbed Cozy Socks", detail: "Free size · knit", price: 180, mrp: 220, img: "./assets/items/z-socks.jpg", vars: [{ label: "1 pair", price: 180, mrp: 220 }, { label: "2 pairs", price: 330, mrp: 440 }] },
+        { id: "z-scrunchie", brand: "SoftHour Home", cat: "Cozy", sub: "Accessories", veg: false, name: "Blush Satin Hair Scrunchie", detail: "Gentle hold", price: 75, mrp: 99, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "1 scrunchie", price: 75, mrp: 99 }, { label: "Set of 3", price: 195, mrp: 280 }] },
+        { id: "z-sprig", brand: "SoftHour Gift", cat: "Cozy", sub: "Gift finish", veg: false, name: "Dried Chamomile Ribbon Sprig", detail: "Box accent", price: 45, mrp: 55, img: "./assets/items/z-sprig.jpg", vars: [{ label: "1 sprig", price: 45, mrp: 55 }] },
+        { id: "z-lip", brand: "Nivea", cat: "Cozy", sub: "Skincare", veg: false, name: "Berry Shine Lip Balm + Hand Mini", detail: "Twin pocket care", price: 165, mrp: 199, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "Lip balm only", price: 115, mrp: 140 }, { label: "Balm + cream", price: 165, mrp: 199 }] },
+        // --- v15 Extra 16 Products (Total: 80 products) ---
+        { id: "c-toblerone", brand: "Toblerone", cat: "Chocolate", sub: "Imported", veg: true, name: "Swiss Milk Chocolate with Honey", detail: "100g · triangle", price: 185, mrp: 215, img: "./assets/items/c-almond.jpg", vars: [{ label: "50g mini", price: 98, mrp: 115 }, { label: "100g bar", price: 185, mrp: 215 }] },
+        { id: "c-5star", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "5 Star Oreo Bar", detail: "42g · caramel", price: 32, mrp: 40, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 32, mrp: 40 }, { label: "Pack of 4", price: 118, mrp: 150 }] },
+        { id: "c-snickers", brand: "Snickers", cat: "Chocolate", sub: "Nuts", veg: true, name: "Peanut Chocolate Bar", detail: "45g · chewy", price: 45, mrp: 50, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 45, mrp: 50 }, { label: "Pack of 4", price: 165, mrp: 200 }, { label: "Almond 45g", price: 52, mrp: 60 }] },
+        { id: "ck-oreo", brand: "Cadbury Oreo", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Oreo Sandwich Cookies", detail: "120g · pack", price: 35, mrp: 40, img: "./assets/items/c-cookie.jpg", vars: [{ label: "Vanilla 120g", price: 35, mrp: 40 }, { label: "Choco 120g", price: 38, mrp: 45 }, { label: "Family 300g", price: 82, mrp: 95 }] },
+        { id: "ck-lava", brand: "SoftHour Bakery", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Molten Choco Lava Cup", detail: "1 pc · eggless", price: 99, mrp: 120, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 cup", price: 99, mrp: 120 }, { label: "2 cups duo", price: 185, mrp: 240 }] },
+        { id: "ck-granola", brand: "Yoga Bar", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Honey Oats Energy Bar", detail: "38g · fibre", price: 38, mrp: 45, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 38, mrp: 45 }, { label: "Pack of 3", price: 108, mrp: 135 }] },
+        { id: "ch-actii", brand: "Act II", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Instant Butter Popcorn", detail: "90g · pouch", price: 30, mrp: 35, img: "./assets/items/s-mix.jpg", vars: [{ label: "Golden Sizzle", price: 30, mrp: 35 }, { label: "Chilli Surprise", price: 30, mrp: 35 }, { label: "Pack of 3", price: 84, mrp: 105 }] },
+        { id: "ch-cheetos", brand: "Cheetos", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Masala Balls Crunchy Pack", detail: "50g · bag", price: 30, mrp: 35, img: "./assets/items/s-chips.jpg", vars: [{ label: "1 bag", price: 30, mrp: 35 }, { label: "Pack of 2", price: 56, mrp: 70 }] },
+        { id: "ns-bhujia", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Classic Aloo Bhujia Sev", detail: "200g · pack", price: 55, mrp: 65, img: "./assets/items/s-chilli.jpg", vars: [{ label: "200g pack", price: 55, mrp: 65 }, { label: "400g pack", price: 105, mrp: 125 }] },
+        { id: "ns-pbcup", brand: "Pintola", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Peanut Butter Dark Choco Cup", detail: "2 pcs · protein", price: 78, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "2 cups", price: 78, mrp: 95 }, { label: "6 cups box", price: 215, mrp: 285 }] },
+        { id: "in-yippee", brand: "Sunfeast", cat: "Instant Food", sub: "Noodles", veg: true, name: "YiPPee! Magic Masala", detail: "2-pack · 140g", price: 28, mrp: 32, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2-pack", price: 28, mrp: 32 }, { label: "4-pack", price: 54, mrp: 60 }] },
+        { id: "in-chai", brand: "Girnar", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Instant Masala Chai Premix", detail: "5 sachets", price: 95, mrp: 115, img: "./assets/items/t-cham.jpg", vars: [{ label: "Cardamom (5)", price: 95, mrp: 115 }, { label: "Masala (10)", price: 175, mrp: 215 }] },
+        { id: "td-coke", brand: "Coca-Cola", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Mini Cola / Sprite Can", detail: "180ml · chilled", price: 25, mrp: 30, img: "./assets/items/t-tin.jpg", vars: [{ label: "Coke 180ml", price: 25, mrp: 30 }, { label: "Sprite 180ml", price: 25, mrp: 30 }, { label: "2× Coke Zero", price: 65, mrp: 80 }] },
+        { id: "td-shake", brand: "Raw Pressery", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Almond Dark Choco Shake", detail: "200ml · dairy-free", price: 65, mrp: 80, img: "./assets/items/c-dark.jpg", vars: [{ label: "200ml bottle", price: 65, mrp: 80 }, { label: "Pack of 2", price: 120, mrp: 160 }] },
+        { id: "z-candle", brand: "SoftHour Home", cat: "Cozy", sub: "Gift finish", veg: false, name: "Scented Soy Mini Candle", detail: "60g · glass jar", price: 195, mrp: 240, img: "./assets/items/t-tin.jpg", vars: [{ label: "Warm Vanilla", price: 195, mrp: 240 }, { label: "Calm Lavender", price: 195, mrp: 240 }] },
+        { id: "z-eyemask", brand: "SoftHour Home", cat: "Cozy", sub: "Wear", veg: false, name: "Weighted Silk Sleep Eye Mask", detail: "Navy / blush", price: 225, mrp: 279, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "Classic Navy", price: 225, mrp: 279 }, { label: "Soft Blush", price: 225, mrp: 279 }] }
       ];
 
-      const BLINKIT_CATS = [
-        { label: "Chocolates & Silk", q: "dark chocolate dairy milk silk" },
-        { label: "Chips & Crisps", q: "lays kettle chips doritos" },
-        { label: "Pads & Period Care", q: "sanitary pads organic cotton" },
-        { label: "Heat Patches & Balm", q: "period cramp heat patch" },
-        { label: "Herbal Tea & Cocoa", q: "chamomile tea hot chocolate" },
-        { label: "Ice Cream & Desserts", q: "ice cream brownie dessert" }
-      ];
-      const RIBBONS = [
-        { id: "oxblood", name: "Oxblood ribbon" },
-        { id: "charcoal", name: "Charcoal band" },
-        { id: "twine", name: "Natural twine" }
-      ];
-      const CARD_FONTS = [
-        { id: "serif", name: "Serif" },
-        { id: "sans", name: "Clean sans" },
-        { id: "hand", name: "Italic script" }
-      ];
-      const TIPS = [
-        { amt: 0, label: "No tip", sub: "Optional" },
-        { amt: 20, label: "₹20", sub: "Kind" },
-        { amt: 30, label: "₹30", sub: "Popular" },
-        { amt: 50, label: "₹50", sub: "Generous" }
-      ];
+      const SUB_FILTERS = {
+        "Chocolate": ["All", "Silk", "Dark", "Nuts", "Imported", "Under ₹100"],
+        "Cookies & Sweet": ["All", "Bakery", "Choco-filled", "Imported", "Spreads", "Classic"],
+        "Chips & Crisps": ["All", "Spicy", "Salted", "Cheese", "Baked"],
+        "Nuts & Savory": ["All", "Roasted", "Trail mix", "Light", "Spicy"],
+        "Instant Food": ["All", "Noodles", "Warm cup"],
+        "Pads & Care": ["All", "Overnight", "Cotton", "Whisper", "Tampons"],
+        "Relief": ["All", "Patches", "Warmth", "Balm & Oil", "Hygiene"],
+        "Tea & Drinks": ["All", "Herbal tea", "Hydration"],
+        "Ice Cream": ["All", "Tubs", "Premium"],
+        "Cozy": ["All", "Wear", "Accessories", "Gift finish", "Skincare"]
+      };
+
       const ITEM_NOTES = {
         "c-dark": { desc: "Small-batch 70% single-origin dark chocolate with gentle roasted cocoa notes.", tip: "Store cool. Pair with ginger-honey or chamomile tea." },
         "c-almond": { desc: "Chewy cocoa bar made with whole roasted almonds and dates, no refined sugar.", tip: "Vegetarian · Contains almonds." },
@@ -2314,6 +2720,8 @@
       const PROMOS = {
         FIRST50: { type: "flat", amount: 50, min: 399, desc: "₹50 off orders ₹399+" },
         COMFORT75: { type: "flat", amount: 75, min: 599, desc: "₹75 off orders ₹599+" },
+        WELCOME100: { type: "flat", amount: 100, min: 799, desc: "₹100 off orders ₹799+" },
+        COMBO2: { type: "combo2", amount: 100, min: 0, desc: "₹100 off 2+ ready boxes" },
         FREEBOX: { type: "box", amount: 0, min: 0, desc: "Free rigid gift box" }
       };
       const HELPERS = {
@@ -2328,7 +2736,7 @@
         "Hauz Khas, New Delhi": { name: "Vikram P.", plate: "DL-03-SC-6619" },
         "Jubilee Hills, Hyderabad": { name: "Imran A.", plate: "TS-09-UB-5218" }
       };
-      const CATS = ["All", "Chocolate", "Snacks", "Relief", "Tea", "Cozy"];
+      const CATS = ["All", "Chocolate", "Cookies & Sweet", "Chips & Crisps", "Nuts & Savory", "Instant Food", "Pads & Care", "Relief", "Tea & Drinks", "Ice Cream", "Cozy"];
       const STARTERS = {
         classic: { "c-dark": 1, "s-mix": 1, "r-patch1": 1, "t-cham": 1 },
         cramps: { "r-patch2": 1, "t-ginger": 1, "c-dark": 1, "z-socks": 1 },
@@ -2386,11 +2794,16 @@
         searchQuery: "",
         sortBy: "default",
         vegOnly: false,
+        subCat: "All",
+        inComboOnly: false,
+        selectedVars: {},
+        showAllCatalog: false,
+        priceFilter: "all",
         customItems: { "c-dark": 1, "r-patch1": 1, "t-cham": 1 },
         customRequests: [],
         boxAddons: {},
         occasionId: "period",
-        ribbonId: "oxblood",
+        ribbonId: "navy",
         cardFontId: "serif",
         riderTip: 0,
         customDate: "",
@@ -2422,6 +2835,7 @@
       let orders = readJSON(ORDERS_KEY) || [];
       let recipients = readJSON(RECIPS_KEY) || [];
       let favCombos = readJSON(FAVS_KEY) || [];
+      let recentIds = readJSON("softhour_recent_v1") || [];
       let cancelConfirming = false;
       let remindDays = 28;
       let etaInterval = null;
@@ -2485,12 +2899,44 @@
         });
       }
 
+      function parseSkuKey(key) {
+        const parts = String(key).split("::");
+        const id = parts[0];
+        const vIdx = parts.length > 1 ? Number(parts[1]) : 0;
+        const item = CATALOG.find(c => c.id === id);
+        if (!item) return null;
+        const vars = item.vars && item.vars.length ? item.vars : [{ label: item.detail, price: item.price, mrp: item.mrp }];
+        const safeIdx = Math.max(0, Math.min(vars.length - 1, Number.isFinite(vIdx) ? vIdx : 0));
+        const v = vars[safeIdx];
+        return {
+          key: safeIdx === 0 ? item.id : `${item.id}::${safeIdx}`,
+          item, vIdx: safeIdx, vLabel: v.label,
+          price: v.price, mrp: v.mrp,
+          displayName: vars.length > 1 && safeIdx > 0 ? `${item.name} (${v.label})` : item.name
+        };
+      }
+      function skuKeyFor(itemId, vIdx) {
+        return vIdx > 0 ? `${itemId}::${vIdx}` : itemId;
+      }
+
       function customList() {
         const std = Object.entries(state.customItems || {})
           .filter(([, q]) => q > 0)
-          .map(([id, qty]) => {
-            const item = CATALOG.find(c => c.id === id);
-            return item ? { ...item, qty, lineTotal: item.price * qty, mrpTotal: item.mrp * qty, isReq: false } : null;
+          .map(([key, qty]) => {
+            const parsed = parseSkuKey(key);
+            if (!parsed) return null;
+            return {
+              id: parsed.key,
+              cat: parsed.item.cat,
+              name: parsed.displayName,
+              price: parsed.price,
+              mrp: parsed.mrp,
+              img: parsed.item.img,
+              qty,
+              lineTotal: parsed.price * qty,
+              mrpTotal: parsed.mrp * qty,
+              isReq: false
+            };
           })
           .filter(Boolean);
         const reqs = (state.customRequests || []).map(r => ({
@@ -2525,7 +2971,10 @@
           const mrpSum = t.mrp * bQty + addonMrp;
           const promo = state.promoCode ? PROMOS[state.promoCode] : null;
           const tip = Number(state.riderTip) || 0;
-          const promoDiscount = promo && promo.type === "flat" && sub >= promo.min ? promo.amount : 0;
+          let promoDiscount = 0;
+          if (promo && promo.type === "flat" && sub >= promo.min) promoDiscount = promo.amount;
+          if (promo && promo.type === "combo2" && bQty >= 2) promoDiscount = promo.amount;
+          const bonusPatch = sub >= 999;
           return {
             mode: "preset",
             title: bQty > 1 ? `${bQty}× ${t.name}` : t.name,
@@ -2533,6 +2982,9 @@
             itemCount: t.items.length * bQty + addonCount,
             mrpSum,
             savings: mrpSum - sub,
+            autoComboPct: 0,
+            autoComboDiscount: 0,
+            bonusPatch,
             subtotal: sub,
             boxFee: 0,
             tip,
@@ -2547,13 +2999,17 @@
         const subtotal = items.reduce((s, i) => s + i.lineTotal, 0);
         const mrpSum = items.reduce((s, i) => s + i.mrpTotal, 0);
         const itemCount = items.reduce((s, i) => s + i.qty, 0);
+        // Automatic Build-Your-Own combo offers!
+        const autoComboPct = itemCount >= 5 ? 10 : (itemCount >= 3 ? 5 : 0);
+        const autoComboDiscount = Math.round(subtotal * autoComboPct / 100);
+        const bonusPatch = subtotal >= 699;
         const promo = state.promoCode ? PROMOS[state.promoCode] : null;
         const promoBoxFree = !!(promo && promo.type === "box");
         const freeBox = subtotal >= FREE_BOX_THRESHOLD || promoBoxFree;
         const boxFee = !freeBox && state.upgradeBox ? RIGID_BOX_FEE : 0;
         const tip = Number(state.riderTip) || 0;
-        const baseTotal = subtotal + boxFee;
-        const promoDiscount = promo && promo.type === "flat" && baseTotal >= promo.min ? promo.amount : 0;
+        const afterCombo = Math.max(0, subtotal - autoComboDiscount + boxFee);
+        const promoDiscount = promo && promo.type === "flat" && afterCombo >= promo.min ? promo.amount : 0;
         return {
           mode: "custom",
           title: "Custom Combo",
@@ -2561,12 +3017,15 @@
           itemCount,
           mrpSum,
           savings: Math.max(0, mrpSum - subtotal),
+          autoComboPct,
+          autoComboDiscount,
+          bonusPatch,
           subtotal,
           boxFee,
           tip,
           promoCode: (promoDiscount > 0 || promoBoxFree) ? state.promoCode : "",
           promoDiscount,
-          total: Math.max(0, baseTotal - promoDiscount) + tip,
+          total: Math.max(0, afterCombo - promoDiscount) + tip,
           freeBox,
           items
         };
@@ -2599,7 +3058,7 @@
           return `
             <article class="tier ${sel ? "selected" : ""}" data-tier="${t.id}" role="radio" aria-checked="${sel}" tabindex="0">
               <div class="tier-photo" data-tier-qv="${t.id}" title="View box details">
-                ${t.popular ? `<span class="tier-pop-badge">Most ordered</span>` : ""}
+                ${t.badge ? `<span class="tier-pop-badge" style="${t.popular ? "" : "background:var(--clay);"}">${esc(t.badge)}</span>` : ""}
                 <span class="tier-save-badge">₹${save} OFF</span>
                 <img src="${t.img}" alt="${esc(t.name)}" />
               </div>
@@ -2664,6 +3123,12 @@
           : `Add ₹${rem} more for a free rigid gift box`;
         document.getElementById("meterCount").textContent = `${p.itemCount} item${p.itemCount === 1 ? "" : "s"} · ₹${p.subtotal}`;
         document.getElementById("meterFill").style.width = `${pct}%`;
+        const acb = document.getElementById("autoComboBar");
+        if (acb) {
+          const n = p.itemCount;
+          const s1 = n >= 3, s2 = n >= 5, s3 = p.subtotal >= 699;
+          acb.innerHTML = `<div class="auto-combo-head"><strong>Combo offer unlocks</strong><span>${s2 ? "Max 10% combo off active" : s1 ? `Add ${5-n} more for 10% off` : `Add ${3-n} more for 5% off`}</span></div><div class="auto-combo-tiers"><div class="ac-step ${s1?"unlocked":""}">${s1?"✓ ":""}3+ items: 5% OFF</div><div class="ac-step ${s2?"unlocked":""}">${s2?"✓ ":""}5+ items: 10% OFF</div><div class="ac-step ${s3?"unlocked":""}">${s3?"✓ ":""}₹699+: Free patch</div></div>`;
+        }
 
         const up = document.getElementById("upgradeBoxCheck");
         const ut = document.getElementById("upgradeBoxText");
@@ -2676,59 +3141,127 @@
           return `<button type="button" class="cat-tab ${state.activeCat === c ? "active" : ""}" data-cat="${esc(c)}" role="tab" aria-selected="${state.activeCat === c}">${esc(c)} (${cnt})</button>`;
         }).join("");
         catTabs.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
-          state.activeCat = b.dataset.cat; renderCatalog();
+          state.activeCat = b.dataset.cat;
+          state.subCat = "All";
+          state.showAllCatalog = false;
+          renderCatalog();
         }));
 
-        const q = (state.searchQuery || "").trim().toLowerCase();
-        let visible = CATALOG.filter(i => {
-          const catOk = state.activeCat === "All" || i.cat === state.activeCat;
-          const vegOk = !state.vegOnly || i.veg;
-          const qOk = !q || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q) || i.detail.toLowerCase().includes(q);
-          return catOk && vegOk && qOk;
-        });
-        if (state.sortBy === "low") visible = [...visible].sort((a, b) => a.price - b.price);
-        else if (state.sortBy === "high") visible = [...visible].sort((a, b) => b.price - a.price);
-        else if (state.sortBy === "save") visible = [...visible].sort((a, b) => (b.mrp - b.price) - (a.mrp - a.price));
+        // Dynamic sub-category / brand filter strip
+        const subWrap = document.getElementById("subChips");
+        const subs = SUB_FILTERS[state.activeCat] || [];
+        if (subs.length > 0 && !state.inComboOnly) {
+          subWrap.classList.remove("empty");
+          subWrap.innerHTML = subs.map(s => `<button type="button" class="sub-chip ${state.subCat === s ? "active" : ""}" data-sub="${esc(s)}">${esc(s)}</button>`).join("");
+          subWrap.querySelectorAll("[data-sub]").forEach(b => b.addEventListener("click", () => {
+            state.subCat = b.dataset.sub;
+            renderCatalog();
+          }));
+        } else {
+          subWrap.classList.add("empty");
+          subWrap.innerHTML = "";
+        }
 
+        // Update In combo & Veg toggle states
+        const inBtn = document.getElementById("inComboBtn");
+        if (inBtn) {
+          inBtn.textContent = `In combo (${p.itemCount})`;
+          inBtn.classList.toggle("active", !!state.inComboOnly);
+          inBtn.setAttribute("aria-pressed", String(!!state.inComboOnly));
+        }
         const vegBtn = document.getElementById("vegOnlyBtn");
         if (vegBtn) { vegBtn.classList.toggle("active", !!state.vegOnly); vegBtn.setAttribute("aria-pressed", String(!!state.vegOnly)); }
         const sortSel = document.getElementById("itemSort");
         if (sortSel) sortSel.value = state.sortBy || "default";
 
+        const q = (state.searchQuery || "").trim().toLowerCase();
+        const skuCountForItem = itemId => Object.entries(state.customItems || {}).filter(([k, qty]) => qty > 0 && (k === itemId || k.startsWith(itemId + "::"))).reduce((s, [, qty]) => s + qty, 0);
+
+        let visible = CATALOG.filter(i => {
+          const catOk = state.activeCat === "All" || i.cat === state.activeCat;
+          const subOk = state.subCat === "All" || !SUB_FILTERS[state.activeCat] || i.sub === state.subCat || (state.subCat === "Under ₹100" && i.price < 100);
+          const vegOk = !state.vegOnly || i.veg;
+          const pVal = (i.vars && i.vars[Number(state.selectedVars && state.selectedVars[i.id]) || 0] ? i.vars[Number(state.selectedVars && state.selectedVars[i.id]) || 0].price : i.price);
+          const priceOk = state.priceFilter === "all" || (state.priceFilter === "u100" && pVal < 100) || (state.priceFilter === "100-200" && pVal >= 100 && pVal <= 200) || (state.priceFilter === "200+" && pVal > 200);
+          const comboOk = !state.inComboOnly || skuCountForItem(i.id) > 0;
+          const varTxt = (i.vars || []).map(v => v.label).join(" ");
+          const qOk = !q || i.name.toLowerCase().includes(q) || (i.brand || "").toLowerCase().includes(q) || (i.sub || "").toLowerCase().includes(q) || i.cat.toLowerCase().includes(q) || i.detail.toLowerCase().includes(q) || varTxt.toLowerCase().includes(q);
+          return catOk && subOk && vegOk && priceOk && comboOk && qOk;
+        });
+
+        const getActiveVar = item => {
+          const vars = item.vars && item.vars.length ? item.vars : [{ label: item.detail, price: item.price, mrp: item.mrp }];
+          const idx = Math.max(0, Math.min(vars.length - 1, Number(state.selectedVars && state.selectedVars[item.id]) || 0));
+          return { v: vars[idx], idx, vars };
+        };
+
+        if (state.sortBy === "low") visible = [...visible].sort((a, b) => getActiveVar(a).v.price - getActiveVar(b).v.price);
+        else if (state.sortBy === "high") visible = [...visible].sort((a, b) => getActiveVar(b).v.price - getActiveVar(a).v.price);
+        else if (state.sortBy === "save") visible = [...visible].sort((a, b) => (getActiveVar(b).v.mrp - getActiveVar(b).v.price) - (getActiveVar(a).v.mrp - getActiveVar(a).v.price));
+
+        const totalVariants = visible.reduce((s, i) => s + ((i.vars && i.vars.length) || 1), 0);
+        const metaEl = document.getElementById("catalogMeta");
+        if (metaEl) {
+          metaEl.innerHTML = `<span>Showing <strong>${visible.length}</strong> product${visible.length === 1 ? "" : "s"} (${totalVariants} pack options)</span><span>${q || state.activeCat !== "All" || state.inComboOnly ? `<button type="button" class="text-btn muted" id="quickClearFilter">Clear filter</button>` : "Tap any item for details"}</span>`;
+          const qcf = document.getElementById("quickClearFilter");
+          if (qcf) qcf.addEventListener("click", () => {
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false;
+            document.getElementById("itemSearch").value = ""; renderCatalog();
+          });
+        }
+
         const grid = document.getElementById("catalogGrid");
+        const moreWrap = document.getElementById("loadMoreWrap");
         if (!visible.length) {
-          grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;grid-column:1/-1;margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><span>No items match your current filter.</span><button type="button" class="text-btn" id="resetFiltersBtn">Reset filters</button></div>`;
+          grid.innerHTML = `<div style="color:var(--muted);font-size:13.5px;grid-column:1/-1;margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><span>${state.inComboOnly ? "No items in your combo yet." : "No items match your current filter."}</span><button type="button" class="text-btn" id="resetFiltersBtn">Reset filters</button></div>`;
+          if (moreWrap) moreWrap.innerHTML = "";
           const rf = document.getElementById("resetFiltersBtn");
           if (rf) rf.addEventListener("click", () => {
-            state.searchQuery = ""; state.activeCat = "All"; state.vegOnly = false;
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false;
             document.getElementById("itemSearch").value = "";
             renderCatalog();
           });
           return;
         }
-        grid.innerHTML = visible.map(item => {
-          const qty = state.customItems[item.id] || 0;
+
+        const shouldCap = state.activeCat === "All" && !q && !state.vegOnly && !state.inComboOnly && !state.showAllCatalog && visible.length > 21;
+        const shown = shouldCap ? visible.slice(0, 21) : visible;
+
+        grid.innerHTML = shown.map(item => {
+          const { v, idx, vars } = getActiveVar(item);
+          const sKey = skuKeyFor(item.id, idx);
+          const qty = state.customItems[sKey] || 0;
+          const offPct = Math.round((v.mrp - v.price) / v.mrp * 100);
           return `
             <div class="item-card ${qty > 0 ? "has-qty" : ""}">
               <div class="item-thumb-wrap">
-                ${Math.round((item.mrp - item.price) / item.mrp * 100) >= 15 ? `<span class="item-off-tag">${Math.round((item.mrp - item.price) / item.mrp * 100)}% OFF</span>` : ""}
-                <img class="item-thumb item-click" data-qv="${item.id}" src="${item.img}" alt="${esc(item.name)}" />
+                ${offPct >= 10 ? `<span class="item-off-tag">${offPct}% OFF</span>` : ""}
+                ${item.veg ? `<span class="veg-mark item-veg-corner" title="Vegetarian"></span>` : ""}
+                ${item.cold ? `<span class="item-cold-tag">Cold pack</span>` : ""}
+                <img class="item-thumb item-click" data-qv="${item.id}" src="${item.img}" alt="${esc(item.name)}" loading="lazy" />
               </div>
               <div class="item-mid">
-                <div class="item-top-meta">
-                  ${item.veg ? `<span class="veg-mark" title="Vegetarian"></span>` : ""}
-                  <span class="item-cat-tag">${esc(item.cat)}</span>
-                </div>
+                <span class="item-brand">${esc(item.brand || item.cat)}</span>
                 <div class="item-name item-click" data-qv="${item.id}">${esc(item.name)}</div>
-                <div class="item-detail">${esc(item.detail)}</div>
+                <div class="var-row">
+                  ${vars.length > 1
+                    ? `<select class="var-select" data-var-sel="${item.id}" aria-label="Pack size for ${esc(item.name)}">
+                         ${vars.map((opt, vi) => `<option value="${vi}" ${vi === idx ? "selected" : ""}>${esc(opt.label)} — ₹${opt.price}</option>`).join("")}
+                       </select>`
+                    : `<span class="var-static">${esc(v.label)}</span>`
+                  }
+                </div>
                 <div class="item-bottom">
-                  <span class="item-price">₹${item.price}<span class="item-mrp">₹${item.mrp}</span></span>
+                  <div class="price-stack">
+                    <span class="item-price">₹${v.price}</span>
+                    ${v.mrp > v.price ? `<span class="item-mrp">₹${v.mrp}</span>` : ""}
+                  </div>
                   ${qty === 0
-                    ? `<button type="button" class="add-btn" data-inc="${item.id}" aria-label="Add ${esc(item.name)}">ADD</button>`
+                    ? `<button type="button" class="add-btn" data-inc="${sKey}" aria-label="Add ${esc(item.name)}">ADD</button>`
                     : `<div class="qty-box">
-                         <button type="button" data-dec="${item.id}" aria-label="Remove one">−</button>
+                         <button type="button" data-dec="${sKey}" aria-label="Remove one">−</button>
                          <span class="qty-val">${qty}</span>
-                         <button type="button" data-inc="${item.id}" aria-label="Add one more">+</button>
+                         <button type="button" data-inc="${sKey}" aria-label="Add one more">+</button>
                        </div>`
                   }
                 </div>
@@ -2737,6 +3270,23 @@
           `;
         }).join("");
 
+        if (moreWrap) {
+          moreWrap.innerHTML = shouldCap
+            ? `<button type="button" class="btn-outline" id="showAllBtn" style="padding:10px 20px;font-size:13px;">Show all ${visible.length} products (+${visible.length - shown.length} more)</button>`
+            : (state.activeCat === "All" && !q && !state.vegOnly && !state.inComboOnly && visible.length > 21
+                ? `<button type="button" class="text-btn muted" id="collapseAllBtn">Show fewer</button>`
+                : "");
+          const sa = document.getElementById("showAllBtn");
+          if (sa) sa.addEventListener("click", () => { state.showAllCatalog = true; renderCatalog(); });
+          const ca = document.getElementById("collapseAllBtn");
+          if (ca) ca.addEventListener("click", () => { state.showAllCatalog = false; renderCatalog(); document.getElementById("catTabs").scrollIntoView({ behavior: "smooth", block: "center" }); });
+        }
+
+        grid.querySelectorAll("[data-var-sel]").forEach(sel => sel.addEventListener("change", () => {
+          state.selectedVars = state.selectedVars || {};
+          state.selectedVars[sel.dataset.varSel] = Number(sel.value);
+          renderCatalog();
+        }));
         grid.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.inc, 1)));
         grid.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => changeQty(b.dataset.dec, -1)));
         grid.querySelectorAll("[data-qv]").forEach(el => el.addEventListener("click", () => openQuickView(el.dataset.qv)));
@@ -2813,7 +3363,7 @@
         document.getElementById("charCount").textContent = `${state.note.length} / 220`;
         const mock = document.getElementById("liveCardMock");
         if (mock) {
-          mock.className = `card-mock ribbon-${state.ribbonId || "oxblood"} font-${state.cardFontId || "serif"}`;
+          mock.className = `card-mock ribbon-${state.ribbonId || "navy"} font-${state.cardFontId || "serif"}`;
         }
       }
 
@@ -2858,6 +3408,8 @@
             <div class="promo-chips">
               <button type="button" class="promo-chip" data-promo-pick="FIRST50">FIRST50</button>
               <button type="button" class="promo-chip" data-promo-pick="COMFORT75">COMFORT75</button>
+              <button type="button" class="promo-chip" data-promo-pick="WELCOME100">WELCOME100</button>
+              <button type="button" class="promo-chip" data-promo-pick="COMBO2">COMBO2</button>
               <button type="button" class="promo-chip" data-promo-pick="FREEBOX">FREEBOX</button>
             </div>
             ${state.promoError
@@ -2870,6 +3422,8 @@
           <div class="sum-rows">
             <div class="sum-row"><span>Item total (MRP)</span><strong>₹${p.mrpSum}</strong></div>
             ${p.savings > 0 ? `<div class="sum-row"><span>Box savings</span><strong class="save">−₹${p.savings}</strong></div>` : ""}
+            ${p.autoComboDiscount > 0 ? `<div class="sum-row"><span>Combo offer (${p.autoComboPct}% off)</span><strong class="save">−₹${p.autoComboDiscount}</strong></div>` : ""}
+            ${p.bonusPatch ? `<div class="sum-row"><span>Bonus heat patch</span><strong class="save">FREE</strong></div>` : ""}
             ${p.promoDiscount > 0 ? `<div class="sum-row"><span>Promo (${esc(p.promoCode)})</span><strong class="save">−₹${p.promoDiscount}</strong></div>` : ""}
             <div class="sum-row"><span>Gift box &amp; card</span><strong>${p.boxFee ? `₹${p.boxFee}` : `<span class="save">FREE</span>`}</strong></div>
             <div class="sum-row"><span>Delivery partner fee</span><strong><s>₹35</s><span class="save">FREE</span></strong></div>
@@ -2934,6 +3488,10 @@
         const promo = PROMOS[code];
         if (!promo) { state.promoCode = ""; state.promoError = `Code "${code}" isn't valid.`; renderSummaries(); return; }
         const sub = getPricing().subtotal;
+        if (promo.type === "combo2" && (state.mode !== "preset" || (Number(state.boxQty) || 1) < 2)) {
+          state.promoCode = ""; state.promoError = "COMBO2 needs 2+ ready boxes (tap + on a box).";
+          renderSummaries(); return;
+        }
         if (promo.min > 0 && sub < promo.min) {
           state.promoCode = ""; state.promoError = `${code} needs an order of ₹${promo.min}+ (add ₹${promo.min - sub} more).`;
           renderSummaries(); return;
@@ -3007,7 +3565,7 @@
           occasionLabel: (OCCASIONS.find(o => o.id === state.occasionId) || OCCASIONS[0]).label,
           ribbonName: (RIBBONS.find(r => r.id === state.ribbonId) || RIBBONS[0]).name,
           cardFontId: state.cardFontId || "serif",
-          ribbonId: state.ribbonId || "oxblood",
+          ribbonId: state.ribbonId || "navy",
           riderTip: p.tip || 0,
           discreet: !!state.discreet
         };
@@ -3093,7 +3651,7 @@
           </div>
           ${lines.length ? `<div class="rcp-items-list"><strong style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Items packed</strong>${lines.map(l => `<span>${esc(l)}</span>`).join("")}</div>` : ""}
           <div class="rcp-total"><span>Total (incl. taxes)</span><span>₹${o.price}</span></div>
-          <div class="card-mock ribbon-${esc(o.ribbonId || "oxblood")} font-${esc(o.cardFontId || "serif")}" style="margin-top:0">
+          <div class="card-mock ribbon-${esc(o.ribbonId || "navy")} font-${esc(o.cardFontId || "serif")}" style="margin-top:0">
             <div class="card-mock-head"><span>Card enclosed</span><span>Printed</span></div>
             <div class="card-mock-to">For ${esc(o.rName)},</div>
             <p class="card-mock-body" style="font-size:17px">${esc(o.note)}</p>
@@ -3323,39 +3881,58 @@
       function openQuickView(id) {
         const item = CATALOG.find(c => c.id === id);
         if (!item) return;
-        const meta = ITEM_NOTES[id] || { desc: item.detail, tip: "Packed fresh from our local dark store." };
-        const qty = state.customItems[id] || 0;
-        const save = item.mrp - item.price;
+        const meta = ITEM_NOTES[id] || {
+          desc: `${item.brand ? item.brand + " — " : ""}${item.name}. Packed fresh and discreetly from our local dark store.`,
+          tip: item.cold ? "Packed with an insulated cold sleeve for ~45 min transit." : (item.veg ? "Vegetarian edible · Sealed factory pack." : "Hygienic sealed retail pack.")
+        };
+        const vars = item.vars && item.vars.length ? item.vars : [{ label: item.detail, price: item.price, mrp: item.mrp }];
+        const activeIdx = Math.max(0, Math.min(vars.length - 1, Number(state.selectedVars && state.selectedVars[id]) || 0));
+        const v = vars[activeIdx];
+        const sKey = skuKeyFor(id, activeIdx);
+        const qty = state.customItems[sKey] || 0;
+        const save = v.mrp - v.price;
         document.getElementById("qvBody").innerHTML = `
           <div class="qv-wrap">
             <img class="qv-img" src="${item.img}" alt="${esc(item.name)}" />
             <div class="qv-info">
               <div class="item-top-meta">
                 ${item.veg ? `<span class="veg-mark" title="Vegetarian"></span>` : ""}
-                <span class="item-cat-tag">${esc(item.cat)} · ${esc(item.detail)}</span>
+                <span class="item-cat-tag">${esc(item.brand || item.cat)} · ${esc(item.cat)}</span>
               </div>
               <h4 class="qv-title">${esc(item.name)}</h4>
               <div class="tier-price-row">
-                <span class="tier-price">₹${item.price}</span>
-                <span class="tier-mrp">₹${item.mrp}</span>
-                <span class="tier-save">Save ₹${save}</span>
+                <span class="tier-price">₹${v.price}</span>
+                ${v.mrp > v.price ? `<span class="tier-mrp">₹${v.mrp}</span><span class="tier-save">Save ₹${save}</span>` : ""}
               </div>
+              ${vars.length > 1 ? `
+                <div class="qv-vars">
+                  ${vars.map((opt, vi) => `<button type="button" class="qv-var-btn ${vi === activeIdx ? "selected" : ""}" data-qv-var="${vi}">${esc(opt.label)}<small>₹${opt.price} · MRP ₹${opt.mrp}</small></button>`).join("")}
+                </div>` : ""}
               <p class="qv-desc">${esc(meta.desc)}</p>
               <div class="qv-tip">${esc(meta.tip)}</div>
               <div id="qvAction">
                 ${qty === 0
-                  ? `<button type="button" class="btn-solid" data-qv-inc="${id}" style="width:100%;">Add to combo · ₹${item.price}</button>`
+                  ? `<button type="button" class="btn-solid" data-qv-inc="${sKey}" style="width:100%;">Add to combo · ₹${v.price}</button>`
                   : `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                       <div class="qty-box" style="min-height:36px;"><button type="button" data-qv-dec="${id}" style="width:36px;height:36px;">−</button><span class="qty-val" style="min-width:28px;">${qty}</span><button type="button" data-qv-inc="${id}" style="width:36px;height:36px;">+</button></div>
-                       <strong class="tabular">₹${item.price * qty} in combo</strong>
+                       <div class="qty-box" style="min-height:36px;"><button type="button" data-qv-dec="${sKey}" style="width:36px;height:36px;">−</button><span class="qty-val" style="min-width:28px;">${qty}</span><button type="button" data-qv-inc="${sKey}" style="width:36px;height:36px;">+</button></div>
+                       <strong class="tabular">₹${v.price * qty} in combo</strong>
                      </div>`}
               </div>
             </div>
           </div>
         `;
         const body = document.getElementById("qvBody");
-        body.querySelectorAll("[data-qv-inc]").forEach(b => b.addEventListener("click", () => { changeQty(id, 1); openQuickView(id); }));
-        body.querySelectorAll("[data-qv-dec]").forEach(b => b.addEventListener("click", () => { changeQty(id, -1); openQuickView(id); }));
+        body.querySelectorAll("[data-qv-var]").forEach(b => b.addEventListener("click", () => {
+          state.selectedVars = state.selectedVars || {};
+          state.selectedVars[id] = Number(b.dataset.qvVar);
+          renderCatalog();
+          openQuickView(id);
+        }));
+        body.querySelectorAll("[data-qv-inc]").forEach(b => b.addEventListener("click", () => { changeQty(sKey, 1); openQuickView(id); }));
+        body.querySelectorAll("[data-qv-dec]").forEach(b => b.addEventListener("click", () => { changeQty(sKey, -1); openQuickView(id); }));
+        recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 5);
+        writeJSON("softhour_recent_v1", recentIds);
+        renderRecentlyViewed();
         document.getElementById("qvBg").classList.add("open");
         document.getElementById("qvBg").setAttribute("aria-hidden", "false");
       }
@@ -3387,6 +3964,7 @@
           favCombos.splice(Number(b.dataset.delFav), 1);
           writeJSON(FAVS_KEY, favCombos);
           renderFavs();
+      renderRecentlyViewed();
           renderFavsSheet();
         }));
       }
@@ -3564,6 +4142,45 @@
         toast("Orders exported as CSV");
       }
 
+      function renderRecentlyViewed() {
+        const wrap = document.getElementById("recentViewedWrap");
+        const strip = document.getElementById("recentViewedStrip");
+        if (!wrap || !strip) return;
+        const items = recentIds.map(id => CATALOG.find(c => c.id === id)).filter(Boolean);
+        if (!items.length) { wrap.classList.remove("visible"); return; }
+        wrap.classList.add("visible");
+        strip.innerHTML = items.map(it => `<button type="button" class="rv-pill" data-rv="${it.id}"><img src="${it.img}" alt="" /><span>${esc(it.name.split(" ").slice(0,3).join(" "))}</span></button>`).join("");
+        strip.querySelectorAll("[data-rv]").forEach(b => b.addEventListener("click", () => openQuickView(b.dataset.rv)));
+      }
+
+      function openCompareSheet() {
+        const body = document.getElementById("cmpBody");
+        body.innerHTML = `
+          <table class="cmp-table">
+            <thead>
+              <tr><th>Combo</th><th>Price</th><th>Save</th><th>Heat relief</th><th>Pads</th><th>Tea</th><th>Cozy</th></tr>
+            </thead>
+            <tbody>
+              ${TIERS.map(t => `
+                <tr>
+                  <td><strong>${esc(t.name)}</strong><br /><small style="color:var(--muted)">${esc(t.label)}</small></td>
+                  <td class="tabular"><strong>₹${t.price}</strong></td>
+                  <td class="yes tabular">₹${t.mrp - t.price}</td>
+                  <td class="${t.has.heat==='—'?'no':'yes'}">${esc(t.has.heat)}</td>
+                  <td class="${t.has.pads==='—'?'no':'yes'}">${esc(t.has.pads)}</td>
+                  <td class="yes">${esc(t.has.tea)}</td>
+                  <td class="${t.has.cozy==='—'?'no':'yes'}">${esc(t.has.cozy)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>`;
+        document.getElementById("cmpBg").classList.add("open");
+        document.getElementById("cmpBg").setAttribute("aria-hidden", "false");
+      }
+      function closeCompareSheet() {
+        document.getElementById("cmpBg").classList.remove("open");
+        document.getElementById("cmpBg").setAttribute("aria-hidden", "true");
+      }
+
       function syncInputs() {
         document.getElementById("rName").value = state.rName;
         document.getElementById("rPhone").value = state.rPhone;
@@ -3706,7 +4323,7 @@
           const lines = [
             `*SoftHour Order ${o.orderId}*`,
             `Box: ${o.title} (₹${o.price})`,
-            `Occasion: ${o.occasionLabel || "Period care"} | Wrap: ${o.ribbonName || "Oxblood ribbon"}`,
+            `Occasion: ${o.occasionLabel || "Period care"} | Wrap: ${o.ribbonName || "Classic navy ribbon"}`,
             `To: ${o.rName} (${o.rPhone})`,
             `Address: ${o.rAddr}`,
             o.riderNote ? `Rider note: ${o.riderNote}` : "",
@@ -3767,7 +4384,17 @@
           saveDraft(); renderNotes(); updateCard();
         });
 
+        document.getElementById("openCompareBtn").addEventListener("click", openCompareSheet);
+        document.getElementById("closeCmpBtn").addEventListener("click", closeCompareSheet);
+        document.getElementById("cmpBg").addEventListener("click", e => { if (e.target.id === "cmpBg") closeCompareSheet(); });
+        document.querySelectorAll("[data-offer-code]").forEach(b => b.addEventListener("click", () => {
+          applyPromo(b.dataset.offerCode);
+        }));
+        document.getElementById("priceRangeSel").addEventListener("change", e => {
+          state.priceFilter = e.target.value; renderCatalog();
+        });
         document.getElementById("itemSort").addEventListener("change", e => { state.sortBy = e.target.value; renderCatalog(); });
+        document.getElementById("inComboBtn").addEventListener("click", () => { state.inComboOnly = !state.inComboOnly; state.showAllCatalog = true; renderCatalog(); });
         document.getElementById("vegOnlyBtn").addEventListener("click", () => { state.vegOnly = !state.vegOnly; renderCatalog(); });
         document.getElementById("openSaveFavBtn").addEventListener("click", () => {
           if (getPricing().itemCount < 2) { toast("Pick at least 2 items to save a combo"); return; }
@@ -3799,6 +4426,8 @@
         }));
         document.querySelectorAll("[data-story-cat]").forEach(b => b.addEventListener("click", () => {
           state.activeCat = b.dataset.storyCat;
+          state.subCat = "All";
+          state.inComboOnly = false;
           state.searchQuery = "";
           document.getElementById("itemSearch").value = "";
           setMode("custom", true);
@@ -3821,9 +4450,10 @@
 
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
-        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); } });
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); } });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
+          if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
+          else if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
           else if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); }
           else if (document.getElementById("locBg").classList.contains("open")) closeLoc();
           else if (document.getElementById("sheetBg").classList.contains("open")) closeSheet();
