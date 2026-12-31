@@ -1,7 +1,8 @@
-const CACHE_NAME = "softhour-v38";
+const CACHE_NAME = "softhour-v39";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./offline.html",
   "./manifest.json",
   "./assets/hero.jpg",
   "./assets/tier_399.jpg",
@@ -83,6 +84,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) {
     event.respondWith(fetch(event.request).catch(() => new Response("", { status: 408 })));
+    return;
+  }
+  if (url.pathname.endsWith("/version.json")) {
+    event.respondWith(fetch(event.request, { cache: "no-store" }));
     return;
   }
   const isHtml = event.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");

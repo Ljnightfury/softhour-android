@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only profile for a signed-in SoftHour customer (contains PII email).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID (immutable, equals document ID).", "maxLength": 128 },
+        "email": { "type": "string", "description": "Verified Google account email (immutable).", "maxLength": 320 },
+        "displayName": { "type": "string", "description": "Optional display name from Google profile.", "maxLength": 100 },
+        "photoURL": { "type": "string", "description": "Optional HTTPS avatar URL from Google profile.", "maxLength": 1024 },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Firestore serverTimestamp when profile was first created (immutable)." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Firestore serverTimestamp when profile was last updated." }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "UserSyncState": {
+      "title": "UserSyncState",
+      "description": "Single owner-only cloud backup document containing JSON-serialized SoftHour state for cross-device sync.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID (immutable, equals parent userId).", "maxLength": 128 },
+        "draftJson": { "type": "string", "description": "Serialized draft form/box state JSON.", "maxLength": 25000 },
+        "ordersJson": { "type": "string", "description": "Serialized recent orders JSON.", "maxLength": 150000 },
+        "recipientsJson": { "type": "string", "description": "Serialized saved recipients JSON.", "maxLength": 30000 },
+        "favsJson": { "type": "string", "description": "Serialized saved product IDs JSON.", "maxLength": 10000 },
+        "recentJson": { "type": "string", "description": "Serialized recently viewed IDs JSON.", "maxLength": 5000 },
+        "plannerJson": { "type": "string", "description": "Serialized Care Calendar planner JSON.", "maxLength": 5000 },
+        "chatJson": { "type": "string", "description": "Serialized SoftHour Assistant chat JSON.", "maxLength": 60000 },
+        "blinkitJson": { "type": "string", "description": "Serialized Blinkit personal-shopper requests JSON.", "maxLength": 20000 },
+        "appVersion": { "type": "string", "description": "App version label that wrote the sync snapshot.", "maxLength": 20 },
+        "deviceLabel": { "type": "string", "description": "Optional short device label.", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Firestore serverTimestamp of latest cloud sync." }
+      },
+      "required": ["uid", "draftJson", "ordersJson", "recipientsJson", "favsJson", "recentJson", "plannerJson", "chatJson", "blinkitJson", "appVersion", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Owner-only user profile document containing verified email and Google display info."
+    },
+    "/users/{userId}/sync/state": {
+      "schema": "UserSyncState",
+      "description": "Single owner-only cross-device state snapshot synced on sign-in and changes."
+    }
+  }
+}

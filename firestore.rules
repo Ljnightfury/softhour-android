@@ -1,0 +1,128 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection /users/{userId} (ID: Firebase Auth UID) ->
+//     uid: string (required, immutable, == userId, <= 128)
+//     email: string (required, immutable, valid email, == auth.token.email, <= 320)
+//     displayName: string (optional, <= 100, never null)
+//     photoURL: string (optional, empty or https URL, <= 1024, never null)
+//     createdAt: timestamp (required, immutable, == request.time on create)
+//     updatedAt: timestamp (required, == request.time on create/update)
+//   Subcollection /users/{userId}/sync/{syncId} (ID: 'state' only) ->
+//     uid: string (required, immutable, == userId, <= 128)
+//     draftJson: string (required, <= 25000)
+//     ordersJson: string (required, <= 150000)
+//     recipientsJson: string (required, <= 30000)
+//     favsJson: string (required, <= 10000)
+//     recentJson: string (required, <= 5000)
+//     plannerJson: string (required, <= 5000)
+//     chatJson: string (required, <= 60000)
+//     blinkitJson: string (required, <= 20000)
+//     appVersion: string (required, 1..20)
+//     deviceLabel: string (optional, <= 80, never null)
+//     updatedAt: timestamp (required, == request.time on create/update)
+//
+// Access Matrix:
+//   /users/{userId} -> get/delete: owner only; list: denied; create: verified owner with email == token.email & server timestamps; update: owner (uid, email, createdAt immutable) & updatedAt == request.time
+//   /users/{userId}/sync/state -> get/delete: owner only; list: denied; create/update: verified owner (uid immutable) & updatedAt == request.time
+//   All other paths -> denied
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && request.auth.token.get('email_verified', false) == true;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalHttpsUrl(url) {
+      return url is string && (url == "" || (url.size() <= 1024 && url.matches("^https://[A-Za-z0-9.:-]+(/.*)?$")));
+    }
+
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'email', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && isValidEmail(data.email)
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100))
+        && (!('photoURL' in data) || isValidOptionalHttpsUrl(data.photoURL))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSyncState(data) {
+      return hasRequiredFields(['uid', 'draftJson', 'ordersJson', 'recipientsJson', 'favsJson', 'recentJson', 'plannerJson', 'chatJson', 'blinkitJson', 'appVersion', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'draftJson', 'ordersJson', 'recipientsJson', 'favsJson', 'recentJson', 'plannerJson', 'chatJson', 'blinkitJson', 'appVersion', 'deviceLabel', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.draftJson is string && data.draftJson.size() <= 25000
+        && data.ordersJson is string && data.ordersJson.size() <= 150000
+        && data.recipientsJson is string && data.recipientsJson.size() <= 30000
+        && data.favsJson is string && data.favsJson.size() <= 10000
+        && data.recentJson is string && data.recentJson.size() <= 5000
+        && data.plannerJson is string && data.plannerJson.size() <= 5000
+        && data.chatJson is string && data.chatJson.size() <= 60000
+        && data.blinkitJson is string && data.blinkitJson.size() <= 20000
+        && data.appVersion is string && data.appVersion.size() >= 1 && data.appVersion.size() <= 20
+        && (!('deviceLabel' in data) || (data.deviceLabel is string && data.deviceLabel.size() <= 80))
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && isValidUser(request.resource.data);
+      allow update: if isVerifiedOwner(userId)
+        && request.resource.data.updatedAt == request.time
+        && isValidUser(request.resource.data)
+        && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt']);
+
+      match /sync/{syncId} {
+        allow get, delete: if isOwner(userId) && syncId == 'state';
+        allow list: if false;
+        allow create: if isVerifiedOwner(userId)
+          && syncId == 'state'
+          && request.resource.data.uid == userId
+          && request.resource.data.updatedAt == request.time
+          && isValidSyncState(request.resource.data);
+        allow update: if isVerifiedOwner(userId)
+          && syncId == 'state'
+          && request.resource.data.updatedAt == request.time
+          && isValidSyncState(request.resource.data)
+          && areImmutableFieldsUnchanged(['uid']);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

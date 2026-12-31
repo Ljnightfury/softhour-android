@@ -1,0 +1,9 @@
+{
+  "versionCode": 35,
+  "label": "v35",
+  "releasedAt": "2026-12-31T14:55:00Z",
+  "notes": "Google Sign-In cross-device cloud sync (Firebase Auth + Firestore) and live in-app updates without reinstalling the APK.",
+  "minNativeShell": 1,
+  "pwaUrl": "https://ljnightfury.github.io/softhour-android/",
+  "apkUrl": "https://github.com/Ljnightfury/softhour-android/releases/download/latest/SoftHour.apk"
+}

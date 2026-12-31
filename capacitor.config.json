@@ -3,6 +3,14 @@
   "appName": "SoftHour",
   "webDir": "www",
   "backgroundColor": "#FFFFFF",
+  "server": {
+    "url": "https://ljnightfury.github.io/softhour-android/",
+    "cleartext": false,
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "ljnightfury.github.io"
+    ]
+  },
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
