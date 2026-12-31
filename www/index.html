@@ -1728,7 +1728,7 @@
     .kbd-item { display: flex; align-items: center; gap: 6px; }
     .kbd-item kbd { font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--paper-tint); border: 1px solid var(--line-dark); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
     .ver-pill { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--gold-wash); border: 1px solid var(--gold-border); color: #5B4318; padding: 2px 8px; border-radius: var(--r-pill); }
-    body.sheet-open .toast { bottom: 18px; }
+    body.sheet-open .toast { bottom: 72px; }
     .note-lib-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
     .note-lib-tab { background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; color: var(--muted); cursor: pointer; }
     .note-lib-tab.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
@@ -1796,6 +1796,99 @@
     .back-top-btn.visible { opacity: 0.96; pointer-events: auto; }
     @media (min-width: 1024px) { .back-top-btn { left: auto; transform: none; bottom: 26px; right: 26px; } }
     body.sheet-open .back-top-btn { display: none; }
+
+    /* AI Assistant & Support (v34) */
+    .ai-fab {
+      position: fixed; right: 14px; bottom: 138px; z-index: 43;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--clay); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--r-pill); padding: 9px 13px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      box-shadow: var(--sh-md); transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .ai-fab:hover { background: var(--clay-deep); transform: translateY(-1px); }
+    .ai-fab:active { transform: scale(0.97); }
+    @media (min-width: 1024px) {
+      .ai-fab { right: 26px; bottom: 26px; padding: 11px 16px; font-size: 13px; }
+      .back-top-btn { right: 152px; bottom: 28px; }
+    }
+    body.sheet-open .ai-fab { display: none; }
+    .ai-sheet { max-width: 520px; height: 86vh; height: 86dvh; }
+    .ai-mode-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 700; color: var(--sage);
+      background: var(--sage-wash); border: 1px solid var(--sage-border);
+      padding: 2px 8px; border-radius: var(--r-pill); margin-top: 2px;
+    }
+    .ai-mode-badge.cloud { color: var(--clay); background: var(--clay-wash); border-color: var(--clay-border); }
+    .ai-chips {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 10px;
+      scrollbar-width: none; border-bottom: 1px solid var(--line); flex-shrink: 0;
+    }
+    .ai-chips::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      flex-shrink: 0; background: var(--paper-tint); border: 1px solid var(--line-dark);
+      color: var(--ink-mid); border-radius: var(--r-pill); padding: 6px 10px;
+      font-size: 11.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .ai-chip:hover { border-color: var(--clay); color: var(--clay); background: var(--clay-wash); }
+    .ai-log {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      display: flex; flex-direction: column; gap: 10px; padding: 12px 2px 10px;
+    }
+    .ai-msg { display: flex; flex-direction: column; gap: 6px; max-width: 92%; }
+    .ai-msg.user { align-self: flex-end; align-items: flex-end; }
+    .ai-msg.bot { align-self: flex-start; align-items: flex-start; width: 96%; max-width: 96%; }
+    .ai-bubble {
+      padding: 9px 12px; border-radius: 13px; font-size: 13px; line-height: 1.48;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .ai-msg.user .ai-bubble { background: var(--clay); color: #FFFFFF; border-bottom-right-radius: 4px; }
+    .ai-msg.bot .ai-bubble { background: var(--paper-tint); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+    .ai-card-list { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .ai-rec-card {
+      display: flex; gap: 9px; align-items: center; background: var(--paper);
+      border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px;
+    }
+    .ai-rec-img { width: 44px; height: 44px; border-radius: 7px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; background: #F2F2F0; }
+    .ai-rec-info { flex: 1; min-width: 0; }
+    .ai-rec-info strong { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ai-rec-info span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .ai-note-card {
+      width: 100%; background: #FCFAF5; border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold); border-radius: var(--r-sm); padding: 9px 10px;
+      font-size: 12.5px; color: var(--ink); line-height: 1.4;
+    }
+    .ai-actions { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .ai-act-btn {
+      background: var(--paper); border: 1px solid var(--line-dark); color: var(--ink);
+      border-radius: var(--r-pill); padding: 6px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ai-act-btn.primary { background: var(--clay); border-color: var(--clay); color: #FFFFFF; }
+    .ai-act-btn:hover { border-color: var(--clay); }
+    .ai-act-btn.primary:hover { background: var(--clay-deep); }
+    .ai-form {
+      display: flex; gap: 8px; padding-top: 10px; margin-top: 4px;
+      border-top: 1px solid var(--line); flex-shrink: 0;
+    }
+    .ai-form input { flex: 1; min-width: 0; }
+    .ai-typing { font-size: 12px; color: var(--muted); font-style: italic; padding: 2px 6px; }
+    .support-card {
+      background: var(--clay-wash); border: 1px solid var(--clay-border);
+      border-radius: var(--r-sm); padding: 12px; margin: 10px 0 12px;
+    }
+    .support-card strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .support-card .sup-mail { font-size: 13px; font-weight: 700; color: var(--clay); word-break: break-all; }
+    .support-card p { margin: 4px 0 9px; font-size: 11.5px; color: var(--ink-mid); line-height: 1.4; }
+    .support-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .rcp-support {
+      margin-top: 12px; text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .rcp-support a { color: var(--clay); font-weight: 700; text-decoration: underline; }
+    .site-foot .foot-mail { color: var(--clay); font-weight: 700; text-decoration: none; margin-right: 12px; }
+    .site-foot .foot-mail:hover { text-decoration: underline; }
+
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2081,6 +2174,7 @@
         <button type="button" class="nav-link" data-mode-jump="custom">Build a custom box</button>
         <button type="button" class="nav-link" id="headPlanBtn">Planner</button>
         <button type="button" class="nav-link" id="headOrdersBtn">Orders</button>
+        <button type="button" class="nav-link" id="headAiBtn">Assistant</button>
         <button type="button" class="nav-link" id="headHelpBtn">Help</button>
         <button type="button" class="install-link" id="installAppBtn">Install app</button>
         <button type="button" class="bag-btn" id="bagBtn">
@@ -2656,6 +2750,7 @@
         <button type="button" class="btn-outline" id="copyBtn">Copy receipt</button>
         <button type="button" class="btn-solid" id="againBtn">Send another box</button>
       </div>
+      <div class="rcp-support">Need help with this order? <a id="rcpSupportMail" href="mailto:dragonlj6@gmail.com?subject=SoftHour%20Order%20Support">Email dragonlj6@gmail.com</a></div>
     </div>
   </section>
 
@@ -2796,7 +2891,7 @@
       <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
       <div class="sheet-scroll">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="ver-pill">v33</span>
+          <span class="ver-pill">v34</span>
           <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
         </div>
         <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
@@ -2818,12 +2913,34 @@
           <select class="ctrl" id="setHubSel"></select>
         </div>
         <div class="backup-box" style="margin-top:10px;">
+          <div class="loc-section-label">AI Assistant (Optional Gemini API key)</div>
+          <p style="margin:0 0 8px;font-size:11.5px;color:var(--muted);line-height:1.4;">SoftHour includes a built-in offline smart assistant. Optionally paste your own Gemini API key to enable live AI replies. Stored only in this device's localStorage.</p>
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input class="ctrl" id="geminiKeyInput" type="password" autocomplete="off" placeholder="AIza... (optional)" aria-label="Optional Gemini API key" />
+            <button type="button" class="btn-solid" id="saveGeminiKeyBtn" style="padding:8px 12px;font-size:12px;white-space:nowrap;">Save</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
+            <span id="geminiKeyStatus">Using built-in offline assistant</span>
+            <button type="button" class="text-btn muted" id="clearGeminiKeyBtn" style="font-size:11.5px;">Clear key</button>
+          </div>
+        </div>
+        <div class="support-card">
+          <strong>Contact &amp; Support</strong>
+          <div class="sup-mail">dragonlj6@gmail.com</div>
+          <p>Questions about orders, combos, or feedback? Reach out anytime.</p>
+          <div class="support-btns">
+            <a class="ai-act-btn primary" href="mailto:dragonlj6@gmail.com?subject=SoftHour%20Support">Email support</a>
+            <button type="button" class="ai-act-btn" data-copy-email="dragonlj6@gmail.com">Copy email</button>
+          </div>
+        </div>
+        <div class="backup-box" style="margin-top:10px;">
           <div class="loc-section-label">Keyboard shortcuts (desktop)</div>
           <div class="kbd-grid">
             <div class="kbd-item"><kbd>B</kbd> Bag</div>
             <div class="kbd-item"><kbd>O</kbd> Orders</div>
             <div class="kbd-item"><kbd>A</kbd> Address</div>
             <div class="kbd-item"><kbd>P</kbd> Planner</div>
+            <div class="kbd-item"><kbd>C</kbd> Assistant</div>
             <div class="kbd-item"><kbd>S</kbd> Settings</div>
             <div class="kbd-item"><kbd>/</kbd> Search items</div>
             <div class="kbd-item"><kbd>Esc</kbd> Close modal</div>
@@ -2837,8 +2954,8 @@
           </div>
         </div>
         <div class="backup-box">
-          <div class="loc-section-label">What's new in v33</div>
-          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">14 ready combos (₹149–₹1,999), 180 products (368 pack options) across 14 aisles, Note Library, curated Collections, next-perk upsell, parcel weight, SVG note card download, Split-Pay calculator, Care Calendar, Allergy Shield, 1–5★ ratings, Clean DM Sans typography (no AI serif), Quick-View 3 info tabs (origin, shelf life, allergens, unit rate), Brand filter (110 brands), Indian pincode checker, Hub hours table, Anonymous gift mode, Auto GPS &amp; real packshots, JSON backup, Undo toast &amp; hotkeys.</p>
+          <div class="loc-section-label">What's new in v34</div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">14 ready combos (₹149–₹1,999), 180 products (368 pack options) across 14 aisles, Note Library, curated Collections, next-perk upsell, parcel weight, SVG note card download, Split-Pay calculator, Care Calendar, Allergy Shield, 1–5★ ratings, Clean DM Sans typography (no AI serif), Quick-View 3 info tabs (origin, shelf life, allergens, unit rate), Brand filter (110 brands), Indian pincode checker, Hub hours table, Anonymous gift mode, Auto GPS &amp; real packshots, Built-in AI Care Assistant (understands budgets, moods, allergies, brands, notes, pincodes &amp; orders + optional BYO Gemini key), Contact &amp; Support (dragonlj6@gmail.com), JSON backup, Undo toast &amp; hotkeys.</p>
         </div>
       </div>
     </div>
@@ -2864,10 +2981,20 @@
         <div class="policy-tile"><strong>24 hr replace</strong>Damaged items</div>
         <div class="policy-tile"><strong>GST included</strong>Plain kraft bag</div>
       </div>
+      <div class="support-card">
+        <strong>Contact &amp; Support</strong>
+        <div class="sup-mail">dragonlj6@gmail.com</div>
+        <p>Need help choosing a gift, tracking an order, or reporting a damaged item? Typical reply within 24 hours. Include your Order ID (e.g. SH-XXXXX) for faster help.</p>
+        <div class="support-btns">
+          <a class="ai-act-btn primary" id="faqMailBtn" href="mailto:dragonlj6@gmail.com?subject=SoftHour%20Support">Email support</a>
+          <button type="button" class="ai-act-btn" data-copy-email="dragonlj6@gmail.com">Copy email</button>
+          <button type="button" class="ai-act-btn" id="faqOpenAiBtn">Ask AI Assistant</button>
+        </div>
+      </div>
       <div class="pin-check-box">
         <strong style="font-size:12.5px;color:var(--ink);">Check delivery by pincode</strong>
         <div class="pin-check-row">
-          <input class="ctrl tabular" id="faqPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit Indian pincode (e.g. 560038)" />
+          <input class="ctrl tabular" id="faqPinInput" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit pincode (e.g. 560038)" />
           <button type="button" class="btn-solid" id="faqPinBtn" style="padding:8px 14px;font-size:12px;white-space:nowrap;">Check</button>
         </div>
         <div class="loc-hint" id="faqPinOut"></div>
@@ -2920,13 +3047,46 @@
     </div>
   </div>
 
+  <div class="sheet-bg" id="aiBg" aria-hidden="true">
+    <div class="sheet ai-sheet" role="dialog" aria-modal="true" aria-label="SoftHour AI Assistant">
+      <div class="sum-heading">
+        <div>
+          <h3 style="margin:0;">SoftHour Assistant</h3>
+          <span class="ai-mode-badge" id="aiModeBadge">On-device · Offline ready</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button type="button" class="text-btn muted" id="clearAiBtn" style="font-size:12px;">Clear</button>
+          <button type="button" class="text-btn" id="closeAiBtn">Close</button>
+        </div>
+      </div>
+      <div class="ai-chips" id="aiQuickChips">
+        <button type="button" class="ai-chip" data-ai-q="Under ₹500 with cramps and chocolate">Under ₹500 + cramps</button>
+        <button type="button" class="ai-chip" data-ai-q="Write a sweet apology note">Write a note</button>
+        <button type="button" class="ai-chip" data-ai-q="Show nut-free gifts">Nut-free gifts</button>
+        <button type="button" class="ai-chip" data-ai-q="Apply best promo code">Best promo</button>
+        <button type="button" class="ai-chip" data-ai-q="Check pincode 560038">Check 560038</button>
+        <button type="button" class="ai-chip" data-ai-q="Track my order">Track order</button>
+        <button type="button" class="ai-chip" data-ai-q="How do I contact support?">Email support</button>
+      </div>
+      <div class="ai-log" id="aiLog" aria-live="polite"></div>
+      <form class="ai-form" id="aiForm">
+        <input class="ctrl" id="aiInput" type="text" placeholder="Ask for combos, notes, pincode..." aria-label="Ask SoftHour Assistant" autocomplete="off" />
+        <button type="submit" class="btn-solid" id="aiSendBtn" style="padding:10px 14px;white-space:nowrap;">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <button type="button" class="ai-fab" id="aiFab" aria-label="Open SoftHour Assistant">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    <span>Ask SH</span>
+  </button>
   <button type="button" class="back-top-btn" id="backTopBtn" aria-label="Scroll back to top">↑ Top</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer class="site-foot">
     <div class="wrap foot-row">
       <span><strong class="serif" style="color:var(--ink);font-weight:800;">SoftHour</strong> · Indiranagar, Bandra &amp; Hauz Khas dispatch</span>
-      <span><button type="button" class="text-btn muted" id="footSetBtn" style="margin-right:12px;">Settings</button><button type="button" class="text-btn muted" id="footHelpBtn" style="margin-right:12px;">Help &amp; FAQs</button>Demo store: checkout is simulated locally (no payment charged).</span>
+      <span><button type="button" class="text-btn muted" id="footSetBtn" style="margin-right:12px;">Settings</button><button type="button" class="text-btn muted" id="footHelpBtn" style="margin-right:12px;">Help &amp; FAQs</button><a class="foot-mail" href="mailto:dragonlj6@gmail.com?subject=SoftHour%20Support">dragonlj6@gmail.com</a>Demo store: checkout is simulated locally (no payment charged).</span>
     </div>
   </footer>
 
@@ -2938,6 +3098,9 @@
       const ORDERS_KEY = "softhour_orders_v8";
       const RECIPS_KEY = "softhour_recipients_v1";
       const FAVS_KEY = "softhour_favs_v1";
+      const SUPPORT_EMAIL = "dragonlj6@gmail.com";
+      const AI_CHAT_KEY = "softhour_ai_chat_v1";
+      const GEMINI_KEY_STORAGE = "softhour_gemini_key_v1";
       const FREE_BOX_THRESHOLD = 399;
       const RIGID_BOX_FEE = 40;
 
@@ -4788,6 +4951,8 @@ const BLINKIT_CATS = [
         document.getElementById("savedStrip").classList.remove("visible");
         document.getElementById("confirmPage").classList.add("visible");
         drawReceipt(order);
+        const rm = document.getElementById("rcpSupportMail");
+        if (rm) rm.href = "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent("SoftHour Order " + order.orderId + " Support");
         try { history.pushState({ receipt: true }, "", "#receipt"); } catch {}
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -5001,7 +5166,7 @@ const BLINKIT_CATS = [
       }
 
       function closeAllSheets(exceptId) {
-        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg"].forEach(id => {
+        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg","aiBg"].forEach(id => {
           if (id === exceptId) return;
           const el = document.getElementById(id);
           if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
@@ -5024,7 +5189,7 @@ const BLINKIT_CATS = [
       function syncSheetLock() {
         const sheetOpen = document.getElementById("sheetBg").classList.contains("open");
         const histOpen = document.getElementById("histBg").classList.contains("open");
-        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg"].some(id => {
+        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg","aiBg"].some(id => {
           const el = document.getElementById(id);
           return el && el.classList.contains("open");
         });
@@ -5139,6 +5304,570 @@ const BLINKIT_CATS = [
       }
       function openNoteLib() { closeAllSheets("noteLibBg"); renderNoteLib(); document.getElementById("noteLibBg").classList.add("open"); document.getElementById("noteLibBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeNoteLib() { document.getElementById("noteLibBg").classList.remove("open"); document.getElementById("noteLibBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
+
+      let aiMessages = [];
+      let aiBusy = false;
+      function loadAiChat() {
+        const saved = readJSON(AI_CHAT_KEY);
+        if (Array.isArray(saved) && saved.length) { aiMessages = saved.slice(-30); return; }
+        aiMessages = [{
+          role: "bot",
+          text: "Hi! Tell me what she needs and I can handle everything for you — pick or build a combo for any budget, find brands, write her note card, check pincodes, apply promo codes, track orders, or connect you to " + SUPPORT_EMAIL + ".",
+          actions: [
+            { label: "Under ₹500 + cramps", type: "ask", value: "Under ₹500 with cramps and chocolate" },
+            { label: "Write her note", type: "ask", value: "Write a sweet note" },
+            { label: "Best promo code", type: "ask", value: "Apply best promo code" },
+            { label: "Email support", type: "mailto", subject: "SoftHour Support" }
+          ]
+        }];
+      }
+      function saveAiChat() { writeJSON(AI_CHAT_KEY, aiMessages.slice(-30)); }
+      function getGeminiKey() {
+        try { return (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim(); } catch (e) { return ""; }
+      }
+      function syncAiModeBadge() {
+        const b = document.getElementById("aiModeBadge");
+        const st = document.getElementById("geminiKeyStatus");
+        const hasKey = !!getGeminiKey();
+        if (b) {
+          b.textContent = hasKey ? "Gemini AI connected (local key)" : "On-device · Offline ready";
+          b.className = "ai-mode-badge" + (hasKey ? " cloud" : "");
+        }
+        if (st) st.textContent = hasKey ? "Gemini key saved locally (fallback to built-in)" : "Using built-in offline assistant";
+      }
+      function aiNorm(str) { return String(str || "").toLowerCase().replace(/['’]/g, ""); }
+      function parseBudget(text) {
+        const t = text.replace(/,/g, "");
+        const rangeM = t.match(/(?:between|from)\s*₹?\s*(\d{3,4})\s*(?:and|to|-)\s*₹?\s*(\d{3,4})/i);
+        if (rangeM) return { min: Number(rangeM[1]), max: Number(rangeM[2]) };
+        const underM = t.match(/(?:under|below|within|max|upto|up to|budget|less than|around|<=?)\s*₹?\s*(\d{3,4})/i);
+        if (underM) return { min: 0, max: Number(underM[1]) };
+        const rsM = t.match(/₹\s*(\d{3,4})|(\d{3,4})\s*(?:rs|inr|rupees|bucks)/i);
+        if (rsM) return { min: 0, max: Number(rsM[1] || rsM[2]) };
+        if (/cheap|pocket|budget|small|tiny|affordable|lowest/.test(t)) return { min: 0, max: 350 };
+        if (/luxury|grand|biggest|premium|royal|splurge|everything/.test(t)) return { min: 900, max: 2000 };
+        return null;
+      }
+      function extractRecipient(text) {
+        const m = text.match(/(?:for|named|called|to)\s+([A-Z][a-z]{2,15})/);
+        if (m) {
+          const skip = { "Her":1,"Him":1,"Period":1,"Cramps":1,"Gift":1,"Box":1,"Under":1,"Budget":1,"India":1,"Support":1,"Chocolate":1,"Night":1,"Day":1,"Today":1,"Tomorrow":1 };
+          if (!skip[m[1]]) return m[1];
+        }
+        return (state.rName || "").trim().split(" ")[0];
+      }
+      function getBestPromoFor(amount) {
+        let best = null;
+        Object.keys(PROMOS).forEach(code => {
+          const p = PROMOS[code];
+          if (p.type === "flat" && amount >= p.min) {
+            if (!best || p.amount > best.amount) best = { code: code, amount: p.amount, desc: p.desc, min: p.min };
+          }
+        });
+        return best;
+      }
+      function runLocalAssistant(rawText) {
+        const raw = String(rawText || "").trim();
+        const t = aiNorm(raw);
+        const actions = [];
+        const cards = [];
+        const notes = [];
+
+        // 1. Contact / Support / Human Help / Refund / Damaged / Complaint
+        if (/support|email|mail|contact|human|owner|refund|damaged|missing|broken|complaint|help desk|reach you|talk to/.test(t)) {
+          const lastId = (currentOrder && currentOrder.orderId) || (orders[0] && orders[0].orderId) || "";
+          return {
+            role: "bot",
+            text: "You can reach SoftHour support directly at " + SUPPORT_EMAIL + ". Replies typically arrive within 24 hours." + (lastId ? " I prefilled your latest Order ID (" + lastId + ") in the email link." : " Include your Order ID (SH-XXXXX) if it's about an order."),
+            actions: [
+              { label: "Email " + SUPPORT_EMAIL, type: "mailto", subject: "SoftHour Support" + (lastId ? " - " + lastId : ""), body: raw },
+              { label: "Copy email", type: "copyEmail", value: SUPPORT_EMAIL },
+              { label: "Open Help & Hubs", type: "nav", value: "help" }
+            ]
+          };
+        }
+
+        // 2. Pincode check embedded in message
+        const pinM = raw.match(/\b([1-9]\d{5})\b/);
+        if (pinM) {
+          const msg = describePincode(pinM[1]);
+          return {
+            role: "bot",
+            text: (msg || ("Pincode " + pinM[1] + " checked.")) + " (Demo delivery estimate — standard dispatch 7 AM–11:30 PM IST.)",
+            actions: [
+              { label: "Use current GPS", type: "gps" },
+              { label: "Open Delivery area", type: "nav", value: "loc" },
+              { label: "Open Help & Hubs", type: "nav", value: "help" }
+            ]
+          };
+        }
+
+        // 3. Track / Orders / History / Cancel / Receipt
+        if (/\b(track|order|status|receipt|history|cancel|where is|rider|delivered|last box)\b/.test(t) && !/place order|send order/.test(t)) {
+          if (!orders.length && !currentOrder) {
+            return {
+              role: "bot",
+              text: "No orders placed on this device yet. Pick a ready combo or build a custom box first and I'll help track it.",
+              actions: [
+                { label: "Recommend a box under ₹500", type: "ask", value: "Under ₹500 with cramps and chocolate" },
+                { label: "Browse ready boxes", type: "nav", value: "preset" }
+              ]
+            };
+          }
+          const o = currentOrder || orders[0];
+          const stName = o.cancelled ? "Cancelled" : (STAGES[Math.min(stageIdx, STAGES.length - 1)] || STAGES[0]).name;
+          return {
+            role: "bot",
+            text: "Latest order: " + o.orderId + " (" + o.title + ", ₹" + o.price + ") for " + o.rName + ".\nStatus: " + stName + " · Timing: " + o.timing + " · Address: " + o.rAddr + ".",
+            actions: [
+              { label: "Open Orders", type: "nav", value: "orders" },
+              { label: "Email support about " + o.orderId, type: "mailto", subject: "SoftHour Order " + o.orderId + " Support", body: "Order " + o.orderId + ": " }
+            ]
+          };
+        }
+
+        // 4. Promo codes / discounts / coupons
+        if (/promo|coupon|discount|offer|code|save money|best deal|combo2|freebox/.test(t)) {
+          const curSub = getPricing().subtotal;
+          const best = getBestPromoFor(curSub);
+          const lines = Object.keys(PROMOS).map(c => "• " + c + " — " + PROMOS[c].desc);
+          return {
+            role: "bot",
+            text: "Available offers (current subtotal ₹" + curSub + "):\n" + lines.join("\n") + (best ? "\n\nBest match right now: " + best.code + " (saves ₹" + best.amount + ")." : "\n\nAdd items to ₹399+ to unlock flat discounts, or use FREEBOX anytime."),
+            actions: (best ? [{ label: "Apply " + best.code, type: "promo", value: best.code }] : [])
+              .concat([{ label: "Apply FREEBOX", type: "promo", value: "FREEBOX" }, { label: "Open Bag", type: "nav", value: "bag" }])
+          };
+        }
+
+        // 5. Privacy / Anonymous / Discreet / Surprise
+        if (/anonymous|hide name|secret|discreet|plain bag|privacy|don'?t call|outer slip|embarrass|surprise call/.test(t)) {
+          return {
+            role: "bot",
+            text: "Every SoftHour parcel ships in a plain brown kraft bag with zero period-care logos. I can also switch on 'Hide product list' (marks slip as SH Express Parcel), 'Send anonymously' (prints From a well-wisher), and 'Don't call her on arrival'.",
+            actions: [
+              { label: "Enable full privacy mode", type: "privacy" },
+              { label: "Go to Step 3", type: "nav", value: "step3" }
+            ]
+          };
+        }
+
+        // 6. Location / GPS / Delivery Hours / Schedule / Hubs
+        if (/\b(gps|location|where do you deliver|cities|hubs|hours|open now|late night|schedule|tomorrow|timing|eta)\b/.test(t)) {
+          return {
+            role: "bot",
+            text: "Current hub: " + state.location + " (ETA ~" + state.etaMins + " mins). Dark stores dispatch daily from 7:00 AM to 11:30 PM IST across Bengaluru, Mumbai, New Delhi, and Hyderabad — plus you can schedule a 2-hour window today, tomorrow, or a future date.",
+            actions: [
+              { label: "Use current GPS", type: "gps" },
+              { label: "Change delivery area", type: "nav", value: "loc" },
+              { label: "Schedule delivery", type: "schedule" },
+              { label: "Check hubs & pincode", type: "nav", value: "help" }
+            ]
+          };
+        }
+
+        // 7. Care Calendar / Cycle Planner / Split-Pay / Blinkit
+        if (/calendar|planner|cycle|remind|ics|next month/.test(t)) {
+          return {
+            role: "bot",
+            text: "Use the Care Calendar to track her next 3 comfort dates (28/29/30-day cycle), export a private .ics reminder, or pre-schedule 1 day early.",
+            actions: [{ label: "Open Planner", type: "nav", value: "plan" }]
+          };
+        }
+        if (/split|group gift|friends|divide/.test(t)) {
+          const p = getPricing();
+          return {
+            role: "bot",
+            text: "Current total is ₹" + p.total + ":\n• ÷2 people: ₹" + Math.ceil(p.total / 2) + " each\n• ÷3 people: ₹" + Math.ceil(p.total / 3) + " each\n• ÷4 people: ₹" + Math.ceil(p.total / 4) + " each\nYou can copy any split inside the Bag sheet.",
+            actions: [{ label: "Open Bag (Split-Pay)", type: "nav", value: "bag" }]
+          };
+        }
+        if (/blinkit|outside|extra store|not listed/.test(t)) {
+          return {
+            role: "bot",
+            text: "Blinkit has no public embed API, so SoftHour includes quick Blinkit category search links plus a personal-shopper request list right inside Step 1 (Build your own).",
+            actions: [{ label: "Open Blinkit hub", type: "nav", value: "blinkit" }]
+          };
+        }
+
+        // 8. Policy / FAQs (heat patch safety, veg, shelf life, returns)
+        if (/heat patch safety|bare skin|electric pad|veg|vegetarian|eggless|shelf life|expir|fresh/.test(t)) {
+          let ans = "All chocolates, snacks, and bakery items in SoftHour are vegetarian. Packaged items keep 3+ months shelf life; bakery treats are packed same-day for 48 hours. Air-activated heat patches stick strictly on the outside of clothing (never bare skin).";
+          if (/shelf|expir|fresh/.test(t)) ans = "Packaged snacks, chocolates & pads keep at least 3+ months before expiry. Fresh bakery picks (Theobroma, Dunkin', croissants) are packed same-day for 48-hour enjoyment.";
+          if (/safety|bare skin|electric/.test(t)) ans = "Stick air-activated heat patches on the outside of clothing only, never directly on bare skin. Never sleep on top of a plugged-in heating pad.";
+          return {
+            role: "bot",
+            text: ans,
+            actions: [
+              { label: "Open Help & FAQs", type: "nav", value: "help" },
+              { label: "Browse Heat Relief", type: "filter", cat: "Relief" }
+            ]
+          };
+        }
+
+        // 9. Note / Card Writer
+        if (/\b(note|message|card|write|quote|line|sorry|apology|apologise|birthday|bday|long distance|funny|romantic|sweet|exam|work push)\b/.test(t) && !/chocolate|chips|patch|under\s*₹?\d/.test(t)) {
+          const nm = extractRecipient(raw);
+          let cat = "Sweet", occ = "just";
+          if (/sorry|apolog|fight|angry|peace/.test(t)) { cat = "Apology"; occ = "sorry"; }
+          else if (/funny|laugh|joke|meme/.test(t)) { cat = "Funny"; occ = "period"; }
+          else if (/short|simple|quick|small/.test(t)) { cat = "Short"; occ = "period"; }
+          else if (/distance|far|miss|miles/.test(t)) { cat = "Long distance"; occ = "distance"; }
+          else if (/birth|bday/.test(t)) { cat = "Sweet"; occ = "bday"; }
+          else if (/exam|study|work|deadline/.test(t)) { cat = "Short"; occ = "study"; }
+          const src = (occ === "bday" || occ === "study") ? (OCCASIONS.find(o => o.id === occ) || OCCASIONS[0]).notes : (NOTE_LIB[cat] || NOTE_LIB["Sweet"]);
+          src.slice(0, 3).forEach(line => {
+            notes.push({ text: (nm && !line.includes(nm)) ? (nm + ", " + line.charAt(0).toLowerCase() + line.slice(1)) : line, occ: occ });
+          });
+          return {
+            role: "bot",
+            text: "Here are 3 ready-to-print " + cat.toLowerCase() + " notes" + (nm ? " for " + nm : "") + ". Tap any to put it on her cotton card right away.",
+            notes: notes,
+            actions: [{ label: "Browse full Note Library", type: "nav", value: "notelib" }]
+          };
+        }
+
+        // 10. Smart Product / Brand / Craving / Budget Matcher + Auto Custom Bundle Builder!
+        const budget = parseBudget(raw);
+        const hasWord = re => re.test(t);
+        const wantNutFree = hasWord(/\bnut[-\s]?free\b|\bno nuts\b|\ballergy\b|\bpeanut\b|\balmond free\b/);
+        const wantCold = hasWord(/\bice\s*cream\b|\bcold\b|\bfrozen\b|\bchilled\b|\bgelato\b|\bkulfi\b|\bsundae\b/);
+        const wantCats = [];
+        const wantCramps = hasWord(/\bcramps?\b|\bpain\b|\bheat\b|\bwarm\b|\bache\b|\bday\s*1\b|\bday\s*2\b|\bhot water\b|\brelief\b|\bbalm\b|\bheavy\b/);
+        const wantDark = hasWord(/\bdark\b/);
+        const wantTeaOnly = hasWord(/\btea\b|\bchamomile\b|\bginger\b|\bgreen tea\b|\bhibiscus\b/);
+        if (wantCramps) wantCats.push("Relief");
+        if (hasWord(/\bpads?\b|\bsanitary\b|\bliners?\b|\btampons?\b|\bmenstrual\b|\bhygiene\b|\bperiod care\b|\bflow\b|\bwhisper\b|\bstayfree\b|\bnua\b|\bsirona\b/)) wantCats.push("Pads & Care");
+        if (hasWord(/\bchoco\w*\b|\bsilk\b|\bdark\b|\btruffles?\b|\brocher\b|\bnutella\b|\bkitkat\b|\btoblerone\b|\blindt\b|\bsweet\b|\bdessert\b|\bferrero\b/)) wantCats.push("Chocolate");
+        if (hasWord(/\bcookies?\b|\bbiscuits?\b|\bwaffles?\b|\bbrownies?\b|\boreo\b|\bbiscoff\b/)) wantCats.push("Cookies & Sweet");
+        if (hasWord(/\bchips?\b|\bcrisps?\b|\bsalty\b|\bspicy\b|\bcrunch\w*\b|\bsnacks?\b|\bkurkure\b|\blays\b|\bdoritos?\b|\bpringles?\b|\bnachos?\b/)) wantCats.push("Chips & Crisps");
+        if (hasWord(/\bnuts?\b|\bmakhana\b|\broasted\b|\btrail\b|\bsavory\b|\bdates\b|\bprotein\b|\balmonds?\b/)) wantCats.push("Nuts & Savory");
+        if (hasWord(/\bmaggi\b|\bramen\b|\bnoodles?\b|\bsoup\b|\bpasta\b|\binstant\b|\bhungry\b|\bdinner\b|\blate night\b/)) wantCats.push("Instant Food");
+        if (hasWord(/\btea\b|\bchamomile\b|\bginger\b|\bcoffee\b|\bcold brew\b|\bcocoa\b|\bdrinks?\b|\bcola\b|\bsoda\b|\bmatcha\b/)) wantCats.push("Tea & Drinks");
+        if (hasWord(/\bhydration\b|\belectrolyte\b|\bcoconut water\b|\bors\b/)) wantCats.push("Hydration & Wellness");
+        if (wantCold) wantCats.push("Ice Cream");
+        if (hasWord(/\bcozy\b|\bsocks?\b|\bscrunchie\b|\beye mask\b|\bblanket\b|\bplush\b|\bteddy\b|\bcandle\b/)) wantCats.push("Cozy");
+        if (hasWord(/\bskin\w*\b|\bspa\b|\bsheet mask\b|\blip\b|\bserum\b|\blotion\b|\bbath\b|\bbody\b/)) wantCats.push("Skincare & Spa");
+        if (hasWord(/\bcakes?\b|\bbakery\b|\bcroissant\b|\bpastry\b|\bdonut\b|\bmuffin\b|\bcheesecake\b|\btheobroma\b/)) wantCats.push("Bakery & Cakes");
+        if (hasWord(/\bflowers?\b|\broses?\b|\bbouquet\b|\bsunflower\b|\benvelope\b|\bframe\b|\bkeepsake\b|\bpolaroid\b/)) wantCats.push("Flowers & Keepsakes");
+
+        const stopWords = { "the":1,"and":1,"for":1,"with":1,"box":1,"gift":1,"her":1,"she":1,"under":1,"below":1,"from":1,"need":1,"want":1,"give":1,"show":1,"some":1,"pack":1,"combo":1,"items":1,"good":1,"best":1,"make":1,"build":1,"help":1,"buy":1,"get":1,"add":1,"pls":1,"please":1,"can":1,"you":1,"have":1,"has":1,"loves":1,"love":1,"like":1,"bad":1,"all":1,"not":1,"nut":1,"free":1,"everything":1,"anything":1,"just":1,"send":1,"inr":1,"budget":1,"around":1,"about":1,"only":1,"more":1,"less":1,"very":1,"really":1,"cute":1,"nice":1,"this":1,"that":1,"also":1,"put":1,"take":1,"me":1,"my":1,"with":1 };
+        const rawTokens = t.split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !stopWords[w] && !/^\d+$/.test(w));
+
+        // Whole-word brand detection
+        const matchedBrandNames = [];
+        const seenBrands = {};
+        CATALOG.forEach(item => {
+          const bn = aiNorm(item.brand);
+          if (bn && bn.length >= 3 && !seenBrands[item.brand]) {
+            const bEsc = bn.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (new RegExp("\\b" + bEsc + "\\b").test(t)) {
+              seenBrands[item.brand] = true;
+              matchedBrandNames.push(item.brand);
+            }
+          }
+        });
+
+        const scoreItemForToken = (item, w) => {
+          const nm = aiNorm(item.name);
+          const br = aiNorm(item.brand || "");
+          const sb = aiNorm(item.sub || "");
+          const ct = aiNorm(item.cat || "");
+          if (br === w || new RegExp("\\b" + w + "\\b").test(br)) return 18;
+          if (new RegExp("\\b" + w + "\\b").test(nm)) return 16;
+          if (nm.includes(w) && w.length >= 4) return 10;
+          if (new RegExp("\\b" + w + "\\b").test(sb) || new RegExp("\\b" + w + "\\b").test(ct)) return 6;
+          return 0;
+        };
+
+        const scored = CATALOG.map(item => {
+          let score = 0;
+          const nm = aiNorm(item.name);
+          const hay = aiNorm(item.name + " " + (item.brand || "") + " " + item.cat + " " + (item.sub || "") + " " + item.detail);
+          if (wantNutFree && /(nut|almond|hazel|peanut|nutella|ferrero|cashew|walnut|pistach|praline)/.test(hay)) return { item: item, score: -999 };
+          if (wantCats.indexOf(item.cat) !== -1) score += 8;
+          if (matchedBrandNames.indexOf(item.brand) !== -1) score += 16;
+          rawTokens.forEach(w => { score += scoreItemForToken(item, w); });
+          if (wantCramps && item.cat === "Relief" && /patch|bottle|cramp|heat/.test(nm)) score += 16;
+          if (wantDark && item.cat === "Chocolate" && /dark|70%|85%|55%|90%/.test(nm)) score += 12;
+          if (wantTeaOnly && item.cat === "Tea & Drinks" && /tea|chamomile|ginger|hibiscus|green/.test(nm)) score += 14;
+          if (wantCold && item.cold) score += 10;
+          if (item.pop) score += 2;
+          if (budget && item.price <= budget.max) score += 1;
+          return { item: item, score: score };
+        }).filter(x => x.score > 4).sort((a, b) => b.score - a.score);
+
+        // If user specifically asked for something, or budget, or brand, build recommendation!
+        if (budget || wantCats.length || matchedBrandNames.length || wantNutFree || wantCold || scored.length) {
+          const maxB = budget ? budget.max : 9999;
+          const minB = budget ? (budget.min || 0) : 0;
+
+          // Find best matching Ready Tier under budget (skip when asking for specific brands or nut-free)
+          let bestTier = null;
+          if (!matchedBrandNames.length && !wantNutFree && (budget || !rawTokens.some(w => ["nutella","whisper","lays","maggi","ferrero","oreo","kitkat","toblerone"].indexOf(w) !== -1))) {
+            const fitTiers = TIERS.filter(tr => tr.price <= maxB && tr.price >= minB);
+            if (fitTiers.length) {
+              bestTier = fitTiers.sort((a, b) => {
+                let sa = a.price / 200 + (a.popular ? 3 : 0);
+                let sb = b.price / 200 + (b.popular ? 3 : 0);
+                if (wantCramps) { if (a.has.heat !== "—") sa += 6; if (b.has.heat !== "—") sb += 6; }
+                if (wantCats.indexOf("Pads & Care") !== -1) { if (a.has.pads !== "—") sa += 6; if (b.has.pads !== "—") sb += 6; }
+                if (wantTeaOnly) { if (a.has.tea !== "—") sa += 6; if (b.has.tea !== "—") sb += 6; }
+                if (wantCats.indexOf("Cozy") !== -1) { if (a.has.cozy !== "—") sa += 5; if (b.has.cozy !== "—") sb += 5; }
+                return sb - sa;
+              })[0];
+            }
+          }
+
+          // Assemble smart custom bundle: satisfy explicit named products/brands FIRST, then requested categories, then top scored!
+          const bundleMap = {};
+          const bundleList = [];
+          let sum = 0;
+          const cap = budget ? maxB : 9999;
+          const maxItems = budget && maxB <= 300 ? 3 : 5;
+          const pool = scored.length ? scored.map(x => x.item) : CATALOG.filter(i => i.pop);
+          const tryAdd = pick => {
+            if (!pick || bundleMap[pick.id] || bundleList.length >= maxItems) return false;
+            if (sum + pick.price <= cap) { bundleMap[pick.id] = 1; bundleList.push(pick); sum += pick.price; return true; }
+            return false;
+          };
+          // Pass 1: one best match per explicitly mentioned product/brand token (e.g. lays + nutella + whisper)
+          rawTokens.forEach(tok => {
+            const strong = pool.filter(i => scoreItemForToken(i, tok) >= 16 && !bundleMap[i.id]);
+            if (strong.length) {
+              strong.sort((a, b) => (budget ? (a.price <= cap ? 0 : 1) - (b.price <= cap ? 0 : 1) : 0) || (b.pop ? 1 : 0) - (a.pop ? 1 : 0) || a.price - b.price);
+              tryAdd(strong[0]);
+            }
+          });
+          // Pass 2: one best match per requested category (sorted so Relief/Heat/Tea/Pads always land!)
+          wantCats.forEach(cName => {
+            const pick = pool.find(i => i.cat === cName && !bundleMap[i.id] && (sum + i.price <= cap));
+            if (pick) tryAdd(pick);
+          });
+          // Pass 3: fill remaining slots with highest scored items under budget
+          pool.forEach(i => tryAdd(i));
+
+          const parts = [];
+          if (bestTier) {
+            cards.push({ kind: "tier", id: bestTier.id, title: bestTier.name, sub: "Ready box · " + bestTier.label + " · ₹" + bestTier.price + " (MRP ₹" + bestTier.mrp + ")", img: bestTier.img, price: bestTier.price });
+            actions.push({ label: "Pick " + bestTier.name + " (₹" + bestTier.price + ")", type: "tier", value: bestTier.id });
+            parts.push("Best ready combo" + (budget ? " under ₹" + maxB : "") + ": " + bestTier.name + " (₹" + bestTier.price + ").");
+          }
+          if (bundleList.length) {
+            const pctOff = bundleList.length >= 5 ? 0.10 : bundleList.length >= 3 ? 0.05 : 0;
+            const est = Math.round(sum * (1 - pctOff));
+            bundleList.slice(0, 5).forEach(it => {
+              cards.push({ kind: "item", id: it.id, title: (it.brand ? it.brand + " · " : "") + it.name, sub: it.detail + " · ₹" + it.price, img: it.img, price: it.price });
+            });
+            actions.push({ label: "Load custom combo (" + bundleList.length + " items · ₹" + est + ")", type: "bundle", items: bundleMap });
+            parts.push((bestTier ? "Or load " : "Matched ") + "this " + bundleList.length + "-item custom combo (est. ₹" + est + (pctOff ? " after " + Math.round(pctOff * 100) + "% auto combo off" : "") + ").");
+          }
+          if (wantNutFree) actions.push({ label: "Turn on Nut-free filter", type: "filter", nutFree: true });
+          if (wantCold) actions.push({ label: "Show Cold-pack items", type: "filter", cold: true });
+          if (matchedBrandNames.length === 1) actions.push({ label: "Browse all " + matchedBrandNames[0], type: "filter", brand: matchedBrandNames[0] });
+          else if (wantCats.length === 1 && !matchedBrandNames.length) actions.push({ label: "Browse " + wantCats[0], type: "filter", cat: wantCats[0] });
+          const promo = getBestPromoFor(sum || (bestTier ? bestTier.price : 0));
+          if (promo) {
+            parts.push("Tip: promo " + promo.code + " saves ₹" + promo.amount + ".");
+            actions.push({ label: "Apply " + promo.code, type: "promo", value: promo.code });
+          }
+
+          if (cards.length) {
+            return {
+              role: "bot",
+              text: parts.join(" "),
+              cards: cards,
+              actions: actions
+            };
+          }
+        }
+
+        // 11. General "I don't know what to buy / give everything" fallback
+        return {
+          role: "bot",
+          text: "Not sure what to pick? Tell me her mood, budget (e.g. 'under ₹600'), favourite brands (e.g. 'Silk + Lay's + heat patch'), or allergies ('nut-free'). I can also write her card, check pincodes, track orders, apply promos, or email " + SUPPORT_EMAIL + ".",
+          actions: [
+            { label: "Care Classic (₹499)", type: "tier", value: "tier-499" },
+            { label: "Ultimate Hug (₹699)", type: "tier", value: "tier-699" },
+            { label: "Build custom box", type: "nav", value: "custom" },
+            { label: "Take 3-question quiz", type: "nav", value: "quiz" },
+            { label: "Write her note", type: "ask", value: "Write a sweet note" },
+            { label: "Email support", type: "mailto", subject: "SoftHour Support" }
+          ]
+        };
+      }
+
+      function callGeminiIfConfigured(userText, localReply, done) {
+        const key = getGeminiKey();
+        if (!key) { done(localReply); return; }
+        const tierList = TIERS.map(t => t.name + " ₹" + t.price).join(", ");
+        const curP = getPricing();
+        const sysPrompt = "You are SoftHour Assistant, a helpful, concise shopping concierge for SoftHour (period care & comfort gift boxes in India, 14 ready combos: " + tierList + ", 180 real-brand items across 14 aisles, support email: " + SUPPORT_EMAIL + "). Current hub: " + state.location + " (~" + state.etaMins + " min). Current bag: " + curP.title + " ₹" + curP.total + ". Local suggestion already prepared: " + localReply.text + ". Reply warmly and concisely in plain English (max 4 short sentences, no markdown asterisks). Do not invent unavailable items or prices.";
+        fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(key), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: sysPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userText }] }],
+            generationConfig: { maxOutputTokens: 220, temperature: 0.6 }
+          })
+        }).then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        }).then(data => {
+          const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+          if (!txt) throw new Error("Empty reply");
+          done({ role: "bot", text: txt.trim(), cards: localReply.cards, notes: localReply.notes, actions: localReply.actions });
+        }).catch(() => {
+          done({ role: "bot", text: localReply.text + "\n(Answered with built-in assistant — Gemini API unavailable.)", cards: localReply.cards, notes: localReply.notes, actions: localReply.actions });
+        });
+      }
+
+      function renderAiChat() {
+        const log = document.getElementById("aiLog");
+        if (!log) return;
+        syncAiModeBadge();
+        log.innerHTML = aiMessages.map((m, mi) => {
+          if (m.role === "user") {
+            return `<div class="ai-msg user"><div class="ai-bubble">${esc(m.text)}</div></div>`;
+          }
+          const cardsHtml = (m.cards && m.cards.length) ? `<div class="ai-card-list">${m.cards.map(c => `
+            <div class="ai-rec-card">
+              <img class="ai-rec-img" src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" />
+              <div class="ai-rec-info"><strong>${esc(c.title)}</strong><span>${esc(c.sub)}</span></div>
+              ${c.kind === "item" ? `<button type="button" class="ai-act-btn" data-ai-add="${esc(c.id)}">+ Add</button>` : `<button type="button" class="ai-act-btn primary" data-ai-tier="${esc(c.id)}">Pick</button>`}
+            </div>`).join("")}</div>` : "";
+          const notesHtml = (m.notes && m.notes.length) ? `<div class="ai-card-list">${m.notes.map((n, ni) => `
+            <div class="ai-note-card">“${esc(n.text)}”<div style="margin-top:6px;"><button type="button" class="ai-act-btn primary" data-ai-note-m="${mi}" data-ai-note-i="${ni}">Use this note</button></div></div>`).join("")}</div>` : "";
+          const actsHtml = (m.actions && m.actions.length) ? `<div class="ai-actions">${m.actions.map((a, ai) => {
+            if (a.type === "mailto") {
+              const href = "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent(a.subject || "SoftHour Support") + (a.body ? "&body=" + encodeURIComponent(a.body) : "");
+              return `<a class="ai-act-btn primary" href="${esc(href)}">${esc(a.label)}</a>`;
+            }
+            return `<button type="button" class="ai-act-btn ${ai === 0 ? "primary" : ""}" data-ai-act-m="${mi}" data-ai-act-i="${ai}">${esc(a.label)}</button>`;
+          }).join("")}</div>` : "";
+          return `<div class="ai-msg bot"><div class="ai-bubble">${esc(m.text)}</div>${cardsHtml}${notesHtml}${actsHtml}</div>`;
+        }).join("") + (aiBusy ? `<div class="ai-typing">SoftHour Assistant is thinking...</div>` : "");
+
+        log.querySelectorAll("[data-ai-add]").forEach(b => b.addEventListener("click", () => {
+          const id = b.dataset.aiAdd;
+          state.mode = "custom"; state.customItems = state.customItems || {};
+          state.customItems[id] = (state.customItems[id] || 0) + 1;
+          saveDraft(); renderMode(); renderCatalog(); renderSummaries();
+          toast("Added to custom box");
+        }));
+        log.querySelectorAll("[data-ai-tier]").forEach(b => b.addEventListener("click", () => {
+          state.mode = "preset"; state.tierId = b.dataset.aiTier; state.boxQty = 1;
+          saveDraft(); renderMode(); renderTiers(); renderSummaries(); closeAi();
+          const st = document.getElementById("step-3"); if (st) st.scrollIntoView({ behavior: "smooth" });
+          toast("Selected ready box");
+        }));
+        log.querySelectorAll("[data-ai-note-m]").forEach(b => b.addEventListener("click", () => {
+          const n = aiMessages[Number(b.dataset.aiNoteM)].notes[Number(b.dataset.aiNoteI)];
+          state.note = n.text; state.occasionId = n.occ || state.occasionId;
+          const inp = document.getElementById("noteInput"); if (inp) inp.value = state.note;
+          saveDraft(); renderOccasions(); renderNotes(); updateCard(); closeAi();
+          const st = document.getElementById("step-3"); if (st) st.scrollIntoView({ behavior: "smooth" });
+          toast("Note added to card");
+        }));
+        log.querySelectorAll("[data-ai-act-m]").forEach(b => b.addEventListener("click", () => {
+          const a = aiMessages[Number(b.dataset.aiActM)].actions[Number(b.dataset.aiActI)];
+          if (!a) return;
+          if (a.type === "ask") { sendAiMessage(a.value); }
+          else if (a.type === "tier") {
+            state.mode = "preset"; state.tierId = a.value; state.boxQty = 1;
+            saveDraft(); renderMode(); renderTiers(); renderSummaries(); closeAi();
+            const el = document.getElementById("step-3"); if (el) el.scrollIntoView({ behavior: "smooth" });
+            toast("Combo selected");
+          } else if (a.type === "bundle") {
+            state.mode = "custom"; state.customItems = { ...a.items };
+            saveDraft(); renderMode(); renderCatalog(); renderSummaries(); closeAi();
+            const el = document.getElementById("step-1"); if (el) el.scrollIntoView({ behavior: "smooth" });
+            toast("Loaded custom combo from assistant");
+          } else if (a.type === "promo") {
+            applyPromo(a.value);
+          } else if (a.type === "copyEmail") {
+            copyTextSafe(a.value || SUPPORT_EMAIL, "Copied " + (a.value || SUPPORT_EMAIL));
+          } else if (a.type === "privacy") {
+            state.discreet = true; state.hideSlip = true; state.anonGift = true; state.noCallHer = true;
+            saveDraft(); syncInputs(); updateCard(); renderSummaries(); closeAi();
+            const el = document.getElementById("step-3"); if (el) el.scrollIntoView({ behavior: "smooth" });
+            toast("Discreet, anonymous & no-call enabled");
+          } else if (a.type === "schedule") {
+            state.timing = "schedule"; saveDraft(); renderSchedule(); closeAi();
+            const bSched = document.getElementById("btnSched"); if (bSched) bSched.click();
+            const el = document.getElementById("step-3"); if (el) el.scrollIntoView({ behavior: "smooth" });
+            toast("Switched to scheduled delivery");
+          } else if (a.type === "gps") {
+            closeAi(); openLoc(); setTimeout(() => { const g = document.getElementById("useGpsBtn"); if (g) g.click(); }, 120);
+          } else if (a.type === "filter") {
+            state.mode = "custom";
+            state.activeCat = a.cat || "All";
+            state.activeSub = "All";
+            state.searchQuery = "";
+            const si = document.getElementById("itemSearch"); if (si) si.value = "";
+            state.brandFilter = a.brand || "all";
+            if (a.nutFree) state.nutFreeOnly = true;
+            if (a.cold) state.coldOnly = true;
+            state.showAllCatalog = true;
+            saveDraft(); renderMode(); renderCatalog(); renderSummaries(); closeAi();
+            const el = document.getElementById("step-1"); if (el) el.scrollIntoView({ behavior: "smooth" });
+            toast("Filtered catalog");
+          } else if (a.type === "nav") {
+            closeAi();
+            if (a.value === "help") document.getElementById("headHelpBtn").click();
+            else if (a.value === "orders") openHist();
+            else if (a.value === "bag") openSheet();
+            else if (a.value === "loc") openLoc();
+            else if (a.value === "plan") openPlan();
+            else if (a.value === "notelib") openNoteLib();
+            else if (a.value === "preset") { setMode("preset", true); }
+            else if (a.value === "custom") { setMode("custom", true); }
+            else if (a.value === "step3") { showShop(true); setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80); }
+            else if (a.value === "quiz") {
+              setMode("preset", true);
+              setTimeout(() => {
+                const qb = document.getElementById("quizBox");
+                if (qb) { qb.classList.add("open"); qb.scrollIntoView({ behavior: "smooth", block: "center" }); }
+              }, 160);
+            }
+            else if (a.value === "blinkit") { setMode("custom", true); setTimeout(() => { const bh = document.getElementById("blinkitHub"); if (bh) bh.scrollIntoView({ behavior: "smooth" }); }, 120); }
+          }
+        }));
+        log.scrollTop = log.scrollHeight;
+      }
+      function copyTextSafe(txt, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => toast(txt));
+        } else { toast(txt); }
+      }
+      function sendAiMessage(text) {
+        const clean = String(text || "").trim();
+        if (!clean || aiBusy) return;
+        aiMessages.push({ role: "user", text: clean });
+        aiBusy = true; saveAiChat(); renderAiChat();
+        const inp = document.getElementById("aiInput"); if (inp) inp.value = "";
+        const local = runLocalAssistant(clean);
+        callGeminiIfConfigured(clean, local, reply => {
+          aiBusy = false;
+          aiMessages.push(reply);
+          saveAiChat(); renderAiChat();
+        });
+      }
+      function openAi() {
+        closeAllSheets("aiBg");
+        renderAiChat();
+        document.getElementById("aiBg").classList.add("open");
+        document.getElementById("aiBg").setAttribute("aria-hidden", "false");
+        syncSheetLock();
+        setTimeout(() => { const i = document.getElementById("aiInput"); if (i && window.innerWidth >= 768) i.focus(); }, 120);
+      }
+      function closeAi() {
+        document.getElementById("aiBg").classList.remove("open");
+        document.getElementById("aiBg").setAttribute("aria-hidden", "true");
+        syncSheetLock();
+      }
+      loadAiChat();
+
       function openSet() { closeAllSheets("setBg"); renderSettings(); document.getElementById("setBg").classList.add("open"); document.getElementById("setBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeSet() { document.getElementById("setBg").classList.remove("open"); document.getElementById("setBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openLoc() { closeAllSheets("locBg"); renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
@@ -6174,6 +6903,39 @@ const BLINKIT_CATS = [
         });
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
+        document.getElementById("headAiBtn").addEventListener("click", openAi);
+        document.getElementById("aiFab").addEventListener("click", openAi);
+        document.getElementById("closeAiBtn").addEventListener("click", closeAi);
+        document.getElementById("aiBg").addEventListener("click", e => { if (e.target.id === "aiBg") closeAi(); });
+        document.getElementById("clearAiBtn").addEventListener("click", () => {
+          try { localStorage.removeItem(AI_CHAT_KEY); } catch (e) {}
+          loadAiChat(); renderAiChat(); toast("Chat cleared");
+        });
+        document.getElementById("aiForm").addEventListener("submit", e => {
+          e.preventDefault(); sendAiMessage(document.getElementById("aiInput").value);
+        });
+        document.querySelectorAll("[data-ai-q]").forEach(b => b.addEventListener("click", () => sendAiMessage(b.dataset.aiQ)));
+        document.getElementById("faqOpenAiBtn").addEventListener("click", () => { openAi(); });
+        document.querySelectorAll("[data-copy-email]").forEach(b => b.addEventListener("click", () => {
+          copyTextSafe(b.dataset.copyEmail || SUPPORT_EMAIL, "Copied " + (b.dataset.copyEmail || SUPPORT_EMAIL));
+        }));
+        const gkInp = document.getElementById("geminiKeyInput");
+        if (gkInp) gkInp.value = getGeminiKey();
+        syncAiModeBadge();
+        document.getElementById("saveGeminiKeyBtn").addEventListener("click", () => {
+          const val = (document.getElementById("geminiKeyInput").value || "").trim();
+          try {
+            if (val) localStorage.setItem(GEMINI_KEY_STORAGE, val);
+            else localStorage.removeItem(GEMINI_KEY_STORAGE);
+          } catch (e) {}
+          syncAiModeBadge();
+          toast(val ? "Gemini key saved locally" : "Using built-in assistant");
+        });
+        document.getElementById("clearGeminiKeyBtn").addEventListener("click", () => {
+          try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (e) {}
+          document.getElementById("geminiKeyInput").value = "";
+          syncAiModeBadge(); toast("Gemini key cleared");
+        });
         document.getElementById("footSetBtn").addEventListener("click", openSet);
         document.getElementById("closeSetBtn").addEventListener("click", closeSet);
         document.getElementById("setBg").addEventListener("click", e => { if (e.target.id === "setBg") closeSet(); });
@@ -6190,7 +6952,7 @@ const BLINKIT_CATS = [
         document.getElementById("setClearRvBtn").addEventListener("click", () => { recentIds = []; writeJSON("softhour_recent_v1", recentIds); renderRecentlyViewed(); toast("Cleared recently viewed"); });
         document.getElementById("setResetAllBtn").addEventListener("click", () => { document.getElementById("resetDraftBtn").click(); closeSet(); });
         document.addEventListener("keydown", e => {
-          if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); closeSet(); closeNoteLib(); return; }
+          if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); closeSet(); closeNoteLib(); closeAi(); return; }
           const tag = (e.target && e.target.tagName) || "";
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
           const k = e.key.toLowerCase();
@@ -6198,11 +6960,13 @@ const BLINKIT_CATS = [
           else if (k === "o") openHist();
           else if (k === "a") openLoc();
           else if (k === "p") openPlan();
+          else if (k === "c") openAi();
           else if (k === "s") openSet();
           else if (k === "/") { e.preventDefault(); setMode("custom", true); setTimeout(() => { const inp = document.getElementById("itemSearch"); if (inp) inp.focus(); }, 120); }
         });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("noteLibBg").classList.contains("open")) closeNoteLib();
+          if (document.getElementById("aiBg").classList.contains("open")) closeAi();
+          else if (document.getElementById("noteLibBg").classList.contains("open")) closeNoteLib();
           else if (document.getElementById("setBg").classList.contains("open")) closeSet();
           else if (document.getElementById("planBg").classList.contains("open")) closePlan();
           else if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
