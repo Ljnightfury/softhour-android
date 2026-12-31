@@ -1677,6 +1677,23 @@
     .plan-card.next { border-color: var(--ink); background: #FFFFFF; }
     .plan-link-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--gold-wash); border: 1px solid var(--gold-border); border-radius: var(--r-sm); margin-top: 12px; font-size: 12px; color: #5B4318; }
     .plan-link-card strong { color: #3D2D0E; display: block; font-size: 12.5px; }
+    #meterCount { white-space: nowrap; flex-shrink: 0; }
+    .gate-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .gate-chip { background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; color: var(--ink-mid); cursor: pointer; }
+    .gate-chip:hover, .gate-chip.active { border-color: var(--ink); background: var(--clay-wash); color: var(--ink); }
+    .blinkit-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; align-items: center; }
+    .blinkit-presets span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .bp-chip { background: #FFFFFF; border: 1px dashed var(--line-dark); border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; color: var(--ink-mid); cursor: pointer; }
+    .bp-chip:hover { border-color: var(--ink); border-style: solid; color: var(--ink); }
+    .backup-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-dark); }
+    .backup-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .backup-row button, .backup-row label { background: var(--paper-tint); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 7px 12px; font-size: 12px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .rate-card { margin-top: 14px; padding: 13px 14px; background: var(--gold-wash); border: 1px solid var(--gold-border); border-radius: var(--r-sm); }
+    .rate-card strong { display: block; font-size: 12.5px; color: #3D2D0E; margin-bottom: 6px; }
+    .rate-stars { display: flex; gap: 4px; align-items: center; margin-bottom: 8px; }
+    .rate-star { background: #FFFFFF; border: 1px solid var(--gold-border); border-radius: 6px; width: 32px; height: 32px; font-size: 16px; color: #C6B692; cursor: pointer; display: grid; place-items: center; }
+    .rate-star.on { color: #9A7432; border-color: #9A7432; }
+    .rider-macros { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -1827,7 +1844,6 @@
     .byo-toolbar .search-box { flex: 1 1 100%; }
     @media (min-width: 620px) { .byo-toolbar .search-box { flex: 1 1 200px; } }
     @media (max-width: 400px) {
-      .item-thumb { width: 70px; height: 70px; }
       .step-block { padding: 16px 14px; }
       .hero-copy { padding: 20px 16px; }
       .loc-btn { padding: 4px 8px; }
@@ -2222,10 +2238,11 @@
 
               <div class="ext-hub" id="blinkitHub">
                 <div class="ext-hub-head">
-                  <strong>Didn’t find it among 80 items? Explore Blinkit &amp; add</strong>
+                  <strong>Didn’t find it? Explore Blinkit &amp; add any item</strong>
                   <span>Open a category, then add any item you want below</span>
                 </div>
                 <div class="blinkit-grid" id="blinkitLinks"></div>
+                <div class="blinkit-presets" id="blinkitPresets"></div>
                 <div class="req-form">
                   <div>
                     <label for="reqName">Item name / brand</label>
@@ -2307,6 +2324,12 @@
                 <div class="field">
                   <label for="riderNote">Rider instruction <small>optional</small></label>
                   <input class="ctrl" id="riderNote" type="text" placeholder="Leave at gate, don't ring bell" />
+                  <div class="gate-chips" id="gateChips">
+                    <button type="button" class="gate-chip" data-gate="Leave with guard">Leave with guard</button>
+                    <button type="button" class="gate-chip" data-gate="Ring bell softly">Ring bell softly</button>
+                    <button type="button" class="gate-chip" data-gate="Hand directly">Hand directly</button>
+                    <button type="button" class="gate-chip" data-gate="Call my number, not her">Call me, not her</button>
+                  </div>
                 </div>
               </div>
 
@@ -2528,6 +2551,14 @@
         </div>
         <div id="favManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
         <div id="recManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
+        <div class="backup-box">
+          <div class="loc-section-label">Device backup &amp; restore</div>
+          <p style="margin:0;font-size:12px;color:var(--muted);">Export your orders, saved recipients, bookmarks &amp; Care Calendar as a JSON file.</p>
+          <div class="backup-row">
+            <button type="button" id="exportBackupBtn">Export JSON backup</button>
+            <label for="importBackupInput">Import JSON<input type="file" id="importBackupInput" accept="application/json,.json" style="display:none;" /></label>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3733,11 +3764,21 @@ const BLINKIT_CATS = [
         sWrap.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { state.slot = b.dataset.s; saveDraft(); renderSchedule(); renderSummaries(); }));
 
         const isSched = state.timing === "schedule";
-        document.getElementById("btnAsap").classList.toggle("active", !isSched);
-        document.getElementById("btnSched").classList.toggle("active", isSched);
+        const ba = document.getElementById("btnAsap"), bs = document.getElementById("btnSched");
+        ba.classList.toggle("active", !isSched); ba.setAttribute("aria-selected", String(!isSched));
+        bs.classList.toggle("active", isSched); bs.setAttribute("aria-selected", String(isSched));
         document.getElementById("schedPanel").classList.toggle("open", isSched);
         const dateWrap = document.getElementById("dateInlineWrap");
         if (dateWrap) dateWrap.classList.toggle("open", isSched && state.day === "Pick date");
+        const cdInp = document.getElementById("customDateInput");
+        if (cdInp) {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          cdInp.min = todayIso;
+          if (state.day === "Pick date" && !state.customDate) {
+            state.customDate = todayIso;
+            cdInp.value = todayIso;
+          }
+        }
       }
 
       function updateCard() {
@@ -3787,7 +3828,7 @@ const BLINKIT_CATS = [
             ${isSheet ? `<button type="button" class="text-btn" id="closeSheet">Close</button>` : `<span>${state.etaMins} MINS</span>`}
           </div>`;
         const midHtml = `<div class="bag-loc-bar">
-            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">To: <strong>${esc(state.location)}</strong> · ${state.etaMins}m</span>
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">To: <strong>${esc(state.location)}</strong> · ${esc(timingLabel())}</span>
             <button type="button" class="text-btn" data-open-loc-from-bag style="white-space:nowrap;flex-shrink:0;">Change</button>
           </div>
           <div class="sum-item">
@@ -4001,6 +4042,8 @@ const BLINKIT_CATS = [
       }
 
       function showReceipt(order) {
+        closeAllSheets();
+        syncSheetLock();
         currentOrder = order;
         document.getElementById("shopView").classList.add("hidden");
         document.getElementById("mobCheckoutBar").classList.add("hidden");
@@ -4033,6 +4076,17 @@ const BLINKIT_CATS = [
           <div class="rcp-top">
             <div><div class="rcp-brand">SoftHour</div><div style="font-size:12px;color:var(--muted)">${esc(o.at)} · ${esc(o.location || "")}</div></div>
             <div class="rcp-num"><span>Order</span><strong>${esc(o.orderId)}</strong></div>
+          </div>
+          <div class="rate-card" id="orderRateCard">
+            <strong>${o.rating ? `You rated this ${o.rating}/5 ★` : "Rate this delivery (saved locally)"}</strong>
+            <div class="rate-stars">
+              ${[1,2,3,4,5].map(n => `<button type="button" class="rate-star ${(o.rating||0)>=n?"on":""}" data-rate="${n}" aria-label="Rate ${n} stars">★</button>`).join("")}
+            </div>
+            <div class="rider-macros">
+              <button type="button" class="gate-chip" data-rmacro="Please keep the delivery discreet — unbranded bag only.">Discreet note</button>
+              <button type="button" class="gate-chip" data-rmacro="Please leave safely at the door / security gate.">Leave at gate</button>
+              <button type="button" class="gate-chip" data-rmacro="Please call my number for directions instead of hers.">Call me instead</button>
+            </div>
           </div>
           <div class="track">
             <div class="track-head">
@@ -4102,6 +4156,20 @@ const BLINKIT_CATS = [
           document.getElementById("confTitle").textContent = `Order cancelled for ${o.rName}.`;
           document.getElementById("confSub").textContent = `${o.orderId} was stopped before dispatch.`;
         }
+        document.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => {
+          const stars = Number(b.dataset.rate);
+          o.rating = stars;
+          const idx = orders.findIndex(x => x.orderId === o.orderId);
+          if (idx >= 0) orders[idx].rating = stars;
+          writeJSON(ORDERS_KEY, orders);
+          drawReceipt(o);
+          toast(`Rated ${stars}/5 stars`);
+        }));
+        document.querySelectorAll("[data-rmacro]").forEach(b => b.addEventListener("click", () => {
+          const msg = b.dataset.rmacro;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(()=>{});
+          toast("Rider message copied");
+        }));
         const stBtn = document.getElementById("stepTrackBtn");
         if (stBtn) stBtn.addEventListener("click", () => { cancelConfirming = false; stageIdx = stageIdx < 3 ? stageIdx + 1 : 0; drawReceipt(o); });
         const rSel = document.getElementById("remindCycleSel");
@@ -4176,12 +4244,20 @@ const BLINKIT_CATS = [
           state.rName = o.rName || ""; state.rPhone = (o.rPhone || "").replace(/^\+91\s*/, "");
           state.rAddr = o.rAddr || ""; state.sName = o.sName || ""; state.riderNote = o.riderNote || ""; state.note = o.note || "";
           saveDraft(); syncInputs(); renderMode(); renderTiers(); renderCatalog(); renderVibes(); renderNotes(); updateCard(); renderSummaries();
-          closeHist(); showShop(); setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80);
+          closeHist(); showShop(true); setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80);
           toast(`Loaded ${o.orderId}`);
         }));
       }
 
-      function showShop() {
+      function closeAllSheets(exceptId) {
+        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg"].forEach(id => {
+          if (id === exceptId) return;
+          const el = document.getElementById(id);
+          if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
+        });
+      }
+      function showShop(skipScroll) {
+        closeAllSheets();
         if (etaInterval) { clearInterval(etaInterval); etaInterval = null; }
         document.getElementById("confirmPage").classList.remove("visible");
         document.getElementById("shopView").classList.remove("hidden");
@@ -4190,7 +4266,8 @@ const BLINKIT_CATS = [
         if (location.hash === "#receipt") {
           try { history.replaceState(null, "", location.pathname + location.search); } catch {}
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        syncSheetLock();
+        if (!skipScroll) window.scrollTo({ top: 0, behavior: "auto" });
       }
 
       function syncSheetLock() {
@@ -4208,9 +4285,9 @@ const BLINKIT_CATS = [
           btn.classList.toggle("active", active);
         });
       }
-      function openSheet() { renderSummaries(); document.getElementById("sheetBg").classList.add("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function openSheet() { closeAllSheets("sheetBg"); renderSummaries(); document.getElementById("sheetBg").classList.add("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeSheet() { document.getElementById("sheetBg").classList.remove("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      function openHist() { renderHistory(); renderFavsSheet(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function openHist() { closeAllSheets("histBg"); renderHistory(); renderFavsSheet(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeHist() { document.getElementById("histBg").classList.remove("open"); document.getElementById("histBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function renderPlanner() {
         const pn = document.getElementById("planName");
@@ -4256,14 +4333,14 @@ const BLINKIT_CATS = [
           state.customDate = b.dataset.presched;
           if ((pn && pn.value.trim()) && !state.rName) state.rName = pn.value.trim();
           saveDraft(); syncInputs(); renderMode(); renderTiers(); renderSchedule(); updateCard(); renderSummaries();
-          closePlan(); showShop();
+          closePlan(); showShop(true);
           setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80);
           toast(`Scheduled box for ${b.dataset.presched}`);
         }));
       }
-      function openPlan() { renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      function openLoc() { renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function openLoc() { closeAllSheets("locBg"); renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeLoc() { document.getElementById("locBg").classList.remove("open"); document.getElementById("locBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
 
       let tTimer;
@@ -4273,8 +4350,14 @@ const BLINKIT_CATS = [
       }
 
       function setMode(mode, shouldScroll) {
+        closeAllSheets();
         state.mode = mode; saveDraft(); renderMode(); renderVibes(); renderCatalog(); renderSummaries();
-        if (shouldScroll) { showShop(); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 60); }
+        if (shouldScroll) {
+          showShop(true);
+          requestAnimationFrame(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth", block: "start" }));
+        } else {
+          syncSheetLock();
+        }
       }
 
       function renderMoodGrid() {
@@ -4321,6 +4404,25 @@ const BLINKIT_CATS = [
             <small>↗</small>
           </a>
         `).join("");
+        const bpEl = document.getElementById("blinkitPresets");
+        if (bpEl) {
+          const PRESETS = [
+            { name: "Fresh red roses bouquet", price: 180 },
+            { name: "Dairy Milk Oreo giant bar", price: 190 },
+            { name: "Hot chocolate fudge jar", price: 220 },
+            { name: "Electric hot-water bag", price: 349 }
+          ];
+          bpEl.innerHTML = `<span>Quick add:</span>` + PRESETS.map((pr, idx) =>
+            `<button type="button" class="bp-chip" data-bp="${idx}">+ ${esc(pr.name)} (₹${pr.price})</button>`
+          ).join("");
+          bpEl.querySelectorAll("[data-bp]").forEach(b => b.addEventListener("click", () => {
+            const pr = PRESETS[Number(b.dataset.bp)];
+            state.customRequests = state.customRequests || [];
+            state.customRequests.push({ name: pr.name, price: pr.price, qty: 1 });
+            saveDraft(); renderBlinkitHub(); renderSummaries();
+            toast(`Added "${pr.name}"`);
+          }));
+        }
         const listEl = document.getElementById("reqList");
         const reqs = state.customRequests || [];
         listEl.innerHTML = reqs.map((r, idx) => `
@@ -4679,7 +4781,7 @@ const BLINKIT_CATS = [
       function exportOrdersCsv() {
         if (!orders.length) { toast("No orders to export"); return; }
         const header = ["OrderID", "Date", "Status", "Box", "Recipient", "Phone", "Address", "TotalINR", "Payment", "Occasion"];
-        const escCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const escCsv = v => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
         const rows = orders.map(o => [
           o.orderId, o.at, o.cancelled ? "Cancelled" : "Active", o.title,
           o.rName, o.rPhone, o.rAddr, o.price, o.payMethod, o.occasionLabel || ""
@@ -4853,6 +4955,39 @@ const BLINKIT_CATS = [
         document.getElementById("rAddr").addEventListener("input", e => { state.rAddr = e.target.value; markErr("rAddr", false); saveDraft(); });
         document.getElementById("sName").addEventListener("input", e => { state.sName = e.target.value; saveDraft(); updateCard(); });
         document.getElementById("riderNote").addEventListener("input", e => { state.riderNote = e.target.value; saveDraft(); });
+        document.querySelectorAll("[data-gate]").forEach(b => b.addEventListener("click", () => {
+          const txt = b.dataset.gate;
+          state.riderNote = state.riderNote.includes(txt) ? state.riderNote : (state.riderNote ? state.riderNote + " · " + txt : txt);
+          document.getElementById("riderNote").value = state.riderNote;
+          saveDraft(); toast(`Added: ${txt}`);
+        }));
+        document.getElementById("exportBackupBtn").addEventListener("click", () => {
+          const payload = { app: "SoftHour", version: "v19", exportedAt: new Date().toISOString(), orders, recipients, favCombos, favItemIds, planner };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = "softhour-backup.json";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast("JSON backup downloaded");
+        });
+        document.getElementById("importBackupInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const d = JSON.parse(String(reader.result || "{}"));
+              if (Array.isArray(d.orders)) { orders = d.orders; writeJSON(ORDERS_KEY, orders); }
+              if (Array.isArray(d.recipients)) { recipients = d.recipients; writeJSON(RECIPS_KEY, recipients); }
+              if (Array.isArray(d.favCombos)) { favCombos = d.favCombos; writeJSON(FAVS_KEY, favCombos); }
+              if (Array.isArray(d.favItemIds)) { favItemIds = d.favItemIds; writeJSON("softhour_fav_items_v1", favItemIds); }
+              if (d.planner && typeof d.planner === "object") { planner = d.planner; writeJSON(PLAN_KEY, planner); }
+              renderHistory(); renderFavs(); renderFavsSheet(); renderSavedRecipients(); renderCatalog(); renderSavedStrip();
+              toast("Backup restored cleanly");
+            } catch { toast("Invalid backup JSON file"); }
+          };
+          reader.readAsText(file);
+        });
         document.getElementById("noteInput").addEventListener("input", e => { state.note = e.target.value; saveDraft(); renderNotes(); updateCard(); });
         document.getElementById("discreetBox").addEventListener("change", e => { state.discreet = e.target.checked; saveDraft(); renderSummaries(); });
 
@@ -4866,7 +5001,7 @@ const BLINKIT_CATS = [
         document.getElementById("openHistoryBtn").addEventListener("click", openHist);
         document.getElementById("closeHistBtn").addEventListener("click", closeHist);
         document.getElementById("openSavedBtn").addEventListener("click", () => { if (orders[0]) { stageIdx = 1; showReceipt(orders[0]); } });
-        document.getElementById("againBtn").addEventListener("click", () => { showShop(); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 80); });
+        document.getElementById("againBtn").addEventListener("click", () => { showShop(true); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 80); });
 
         document.getElementById("copyBtn").addEventListener("click", () => {
           if (!currentOrder) return;
@@ -4896,7 +5031,7 @@ const BLINKIT_CATS = [
           e.target.value = f; state.sPhone = f; saveDraft();
         });
 
-        const openFaq = () => { document.getElementById("faqBg").classList.add("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "false"); syncSheetLock(); };
+        const openFaq = () => { closeAllSheets("faqBg"); document.getElementById("faqBg").classList.add("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "false"); syncSheetLock(); };
         const closeFaq = () => { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); syncSheetLock(); };
         document.getElementById("headHelpBtn").addEventListener("click", openFaq);
         document.getElementById("footHelpBtn").addEventListener("click", openFaq);

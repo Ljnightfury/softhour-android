@@ -1,4 +1,4 @@
-const CACHE_NAME = "softhour-v21";
+const CACHE_NAME = "softhour-v22";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -47,6 +47,22 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) {
     event.respondWith(fetch(event.request).catch(() => new Response("", { status: 408 })));
+    return;
+  }
+  const isHtml = event.request.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+  if (isHtml) {
+    // Network-first for HTML so users always get the latest working build immediately
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((c) => c || caches.match("./")))
+    );
     return;
   }
   event.respondWith(
