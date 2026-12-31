@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v26 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v27 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1737,6 +1737,10 @@
     .note-lib-item:hover { border-color: var(--ink); background: #FFFFFF; }
     .fav-col-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 11.5px; color: var(--muted); }
     .fav-col-btn { background: var(--gold-wash); border: 1px solid var(--gold-border); color: #5B4318; border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .perk-upsell { background: var(--sage-wash); border: 1px solid var(--sage-border); border-radius: var(--r-sm); padding: 8px 11px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: #0F4D2A; }
+    .perk-upsell strong { display: block; font-size: 12px; color: #0B3A1F; }
+    .perk-upsell button { background: #FFFFFF; border: 1px solid var(--sage-border); color: var(--sage); font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .box-wt-row { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin: 2px 0 8px; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2720,7 +2724,7 @@
       <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
       <div class="sheet-scroll">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="ver-pill">v26 Classic Edition</span>
+          <span class="ver-pill">v27 Classic Edition</span>
           <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
         </div>
         <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
@@ -4180,6 +4184,19 @@ const BLINKIT_CATS = [
             </div>
           </div>
           ${customBlock}
+          ${(() => {
+            const estG = Math.max(180, p.itemCount * 95);
+            const wtStr = estG >= 1000 ? (estG / 1000).toFixed(1) + " kg" : estG + " g";
+            const gapPatch = p.subtotal < 699 ? 699 - p.subtotal : 0;
+            const gapScrunch = p.subtotal < 1099 ? 1099 - p.subtotal : 0;
+            const gapBox = p.mode === "custom" && p.subtotal < FREE_BOX_THRESHOLD ? FREE_BOX_THRESHOLD - p.subtotal : 0;
+            let perkHtml = "";
+            if (gapBox > 0) perkHtml = `<div class="perk-upsell"><div><strong>Add ₹${gapBox} for Free rigid box</strong>Suggested: Heat patch (₹90)</div><button type="button" data-quick-addon="r-patch1">+ Add</button></div>`;
+            else if (gapPatch > 0) perkHtml = `<div class="perk-upsell"><div><strong>Add ₹${gapPatch} for a FREE heat patch</strong>Suggested: Dark chocolate (₹140)</div><button type="button" data-quick-addon="c-dark">+ Add</button></div>`;
+            else if (gapScrunch > 0) perkHtml = `<div class="perk-upsell"><div><strong>Add ₹${gapScrunch} for a FREE satin scrunchie</strong>Suggested: Ribbed socks (₹180)</div><button type="button" data-quick-addon="z-socks">+ Add</button></div>`;
+            else perkHtml = `<div class="perk-upsell"><div><strong>All free perks unlocked!</strong>Free rigid box + patch + scrunchie included.</div></div>`;
+            return `<div class="box-wt-row"><span>Est. pack weight: <strong>~${wtStr}</strong></span><span>Fresh packed · ${state.etaMins}m hub</span></div>` + perkHtml;
+          })()}
           ${addonsBlock}
           <div class="promo-wrap">
             <div class="promo-form">
@@ -4695,7 +4712,7 @@ const BLINKIT_CATS = [
       }
       function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      const BASE_TITLE = "SoftHour v26 — Period Care & Comfort Gift Boxes";
+      const BASE_TITLE = "SoftHour v27 — Period Care & Comfort Gift Boxes";
       function applyStealthTitle() {
         document.title = state.stealthTitle ? "SH Express · Delivery" : BASE_TITLE;
       }
