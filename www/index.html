@@ -1645,6 +1645,38 @@
     .mood-card em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; }
     .item-top-tag { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); background: var(--gold-wash); border: 1px solid var(--gold-border); border-radius: 4px; padding: 1px 5px; display: inline-block; margin-top: 3px; width: fit-content; }
     .item-save-amt { font-size: 10px; color: var(--sage); font-weight: 700; }
+    .bundle2-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--clay-wash); border: 1px solid var(--clay-border); border-radius: var(--r-md);
+      padding: 12px 14px; margin: 14px 0 0;
+    }
+    .bundle2-banner strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .bundle2-banner span { font-size: 11.5px; color: var(--muted); }
+    .wrap-studio {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-md);
+      padding: 12px 14px; margin-top: 12px;
+    }
+    .kraft-box-svg {
+      width: 58px; height: 48px; border-radius: 6px; position: relative; flex-shrink: 0;
+      background: #E8E4DC; border: 1px solid #C8C0B2;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .kraft-ribbon-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 7px; transform: translateX(-50%); background: #1B2A4A; }
+    .kraft-ribbon-h { position: absolute; left: 0; right: 0; top: 50%; height: 7px; transform: translateY(-50%); background: #1B2A4A; }
+    .kraft-box-svg.rib-charcoal .kraft-ribbon-v, .kraft-box-svg.rib-charcoal .kraft-ribbon-h { background: #181A1F; }
+    .kraft-box-svg.rib-twine .kraft-ribbon-v, .kraft-box-svg.rib-twine .kraft-ribbon-h { background: #9A7432; }
+    .kraft-seal { position: relative; z-index: 2; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid #1B2A4A; font-size: 7px; font-weight: 800; color: #1B2A4A; display: grid; place-items: center; }
+    .wrap-studio-txt strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .wrap-studio-txt span { display: block; font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .plan-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 480px) { .plan-grid { grid-template-columns: 1fr 1fr; } }
+    .plan-card { border: 1px solid var(--line); background: var(--paper-tint); border-radius: var(--r-sm); padding: 11px 13px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .plan-card strong { display: block; font-size: 13px; color: var(--ink); }
+    .plan-card span { display: block; font-size: 11.5px; color: var(--muted); }
+    .plan-card.next { border-color: var(--ink); background: #FFFFFF; }
+    .plan-link-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: var(--gold-wash); border: 1px solid var(--gold-border); border-radius: var(--r-sm); margin-top: 12px; font-size: 12px; color: #5B4318; }
+    .plan-link-card strong { color: #3D2D0E; display: block; font-size: 12.5px; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -1923,6 +1955,7 @@
       <nav class="head-nav" aria-label="Primary">
         <button type="button" class="nav-link" data-mode-jump="preset">Ready boxes</button>
         <button type="button" class="nav-link" data-mode-jump="custom">Build your own</button>
+        <button type="button" class="nav-link" id="headPlanBtn">Planner</button>
         <button type="button" class="nav-link" id="headOrdersBtn">Orders</button>
         <button type="button" class="nav-link" id="headHelpBtn">Help</button>
         <button type="button" class="install-link" id="installAppBtn">Install app</button>
@@ -2096,6 +2129,13 @@
                 <button type="button" class="offer-pill" data-offer-code="FREEBOX"><strong>FREEBOX</strong> Free rigid box</button>
               </div>
               <div class="tiers" id="tiersEl" role="radiogroup" aria-label="Ready box combos"></div>
+              <div class="bundle2-banner">
+                <div>
+                  <strong>Buy 2 ready boxes &amp; save ₹100</strong>
+                  <span>Great for backup at home + office desk, or gifting two friends. Auto-applies COMBO2.</span>
+                </div>
+                <button type="button" class="btn-solid" id="activateBundle2Btn" style="padding:9px 14px;font-size:12px;white-space:nowrap;">Send 2 (−₹100)</button>
+              </div>
               <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-dark);">
                 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
                   <strong style="font-size:13px;color:var(--ink);">Shop by situation (1-tap combo + note)</strong>
@@ -2328,6 +2368,17 @@
                 <p class="card-mock-body" id="cardBody">Got you chocolate &amp; heat patches.</p>
                 <div class="card-mock-from" id="cardFrom">— From me</div>
               </div>
+              <div class="wrap-studio" id="wrapStudio">
+                <div class="kraft-box-svg rib-navy" id="kraftBoxPreview" aria-hidden="true"><div class="kraft-ribbon-v"></div><div class="kraft-ribbon-h"></div><div class="kraft-seal">SH</div></div>
+                <div class="wrap-studio-txt">
+                  <strong id="wrapStudioTitle">Gift box · Navy ribbon</strong>
+                  <span id="wrapStudioSub">Sealed inside an unbranded kraft outer bag · Zero labels outside · Cotton card tucked on top.</span>
+                </div>
+              </div>
+              <div class="plan-link-card">
+                <div><strong>Never miss next month</strong>Plan her next 3 comfort dates &amp; pre-schedule 1 day early.</div>
+                <button type="button" class="text-btn" id="openPlanFromStep3" style="white-space:nowrap;">Open planner</button>
+              </div>
 
               <label class="discreet-opt">
                 <input type="checkbox" id="discreetBox" checked />
@@ -2471,6 +2522,10 @@
         </div>
         <div class="hist-filters" id="histFilters"></div>
         <div id="histBody"></div>
+        <div class="plan-link-card" style="margin-top:14px;">
+          <div><strong>Monthly Care Calendar</strong>Auto-calculate her next 3 dates &amp; pre-schedule early.</div>
+          <button type="button" class="text-btn" id="openPlanFromHist" style="white-space:nowrap;">Planner</button>
+        </div>
         <div id="favManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
         <div id="recManageWrap" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-dark);"></div>
       </div>
@@ -2509,6 +2564,29 @@
       <div class="sum-heading"><h3>Item details</h3><button type="button" class="text-btn" id="closeQvBtn">Close</button></div>
       <div class="sheet-scroll">
         <div id="qvBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-bg" id="planBg" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Care Calendar Planner">
+      <div class="sum-heading"><h3>Care Calendar</h3><button type="button" class="text-btn" id="closePlanBtn">Close</button></div>
+      <div class="sheet-scroll">
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Saved privately on this device. We compute the next 3 dates so you can pre-schedule a box 1 day early.</p>
+        <div class="plan-grid">
+          <div class="field" style="margin:0;"><label for="planName">Partner's name</label><input class="ctrl" id="planName" type="text" placeholder="e.g. Ananya" /></div>
+          <div class="field" style="margin:0;"><label for="planCycle">Cycle length (days)</label><select class="ctrl" id="planCycle"><option value="21" >21 days</option><option value="22" >22 days</option><option value="23" >23 days</option><option value="24" >24 days</option><option value="25" >25 days</option><option value="26" >26 days</option><option value="27" >27 days</option><option value="28" selected>28 days (avg)</option><option value="29" >29 days</option><option value="30" >30 days</option><option value="31" >31 days</option><option value="32" >32 days</option><option value="33" >33 days</option><option value="34" >34 days</option><option value="35" >35 days</option></select></div>
+        </div>
+        <div class="plan-grid" style="margin-top:10px;">
+          <div class="field" style="margin:0;"><label for="planDate">Last / expected start date</label><input class="ctrl" id="planDate" type="date" /></div>
+          <div class="field" style="margin:0;"><label for="planTier">Preferred ready box</label><select class="ctrl" id="planTier"></select></div>
+        </div>
+        <div style="display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap;">
+          <button type="button" class="btn-solid" id="savePlanBtn" style="padding:9px 15px;font-size:12.5px;">Save &amp; calculate</button>
+          <button type="button" class="btn-outline" id="planIcsBtn" style="padding:9px 14px;font-size:12.5px;">Download .ics reminder</button>
+        </div>
+        <div class="loc-section-label">Upcoming comfort dates</div>
+        <div id="planUpcoming"></div>
       </div>
     </div>
   </div>
@@ -3099,6 +3177,8 @@ const BLINKIT_CATS = [
       let recentIds = readJSON("softhour_recent_v1") || [];
       let favItemIds = readJSON("softhour_fav_items_v1") || [];
       let histFilter = "all";
+      const PLAN_KEY = "softhour_planner_v1";
+      let planner = readJSON(PLAN_KEY) || { name: "", date: "", cycle: 28, tierId: "tier-499" };
       let cancelConfirming = false;
       let remindDays = 28;
       let etaInterval = null;
@@ -3670,6 +3750,17 @@ const BLINKIT_CATS = [
         if (mock) {
           mock.className = `card-mock ribbon-${state.ribbonId || "navy"} font-${state.cardFontId || "serif"}`;
         }
+        const kp = document.getElementById("kraftBoxPreview");
+        if (kp) {
+          const rid = state.ribbonId || "navy";
+          const rObj = RIBBONS.find(r => r.id === rid) || RIBBONS[0];
+          const p = getPricing();
+          kp.className = `kraft-box-svg rib-${rid}`;
+          const wt = document.getElementById("wrapStudioTitle");
+          const ws = document.getElementById("wrapStudioSub");
+          if (wt) wt.textContent = `${p.title} · ${rObj.name}`;
+          if (ws) ws.textContent = `${p.itemCount} item${p.itemCount===1?"":"s"} sealed in plain unbranded kraft bag · Zero labels outside · ${state.cardFontId === "hand" ? "Italic script" : state.cardFontId === "sans" ? "Clean sans" : "Serif"} cotton card inside.`;
+        }
       }
 
       function summaryHtml(isSheet) {
@@ -4105,7 +4196,7 @@ const BLINKIT_CATS = [
       function syncSheetLock() {
         const sheetOpen = document.getElementById("sheetBg").classList.contains("open");
         const histOpen = document.getElementById("histBg").classList.contains("open");
-        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg"].some(id => {
+        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg"].some(id => {
           const el = document.getElementById(id);
           return el && el.classList.contains("open");
         });
@@ -4121,6 +4212,57 @@ const BLINKIT_CATS = [
       function closeSheet() { document.getElementById("sheetBg").classList.remove("open"); document.getElementById("sheetBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openHist() { renderHistory(); renderFavsSheet(); renderSavedRecipients(); document.getElementById("histBg").classList.add("open"); document.getElementById("histBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeHist() { document.getElementById("histBg").classList.remove("open"); document.getElementById("histBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
+      function renderPlanner() {
+        const pn = document.getElementById("planName");
+        const pd = document.getElementById("planDate");
+        const pc = document.getElementById("planCycle");
+        const pt = document.getElementById("planTier");
+        if (pn) pn.value = planner.name || state.rName || "";
+        if (pc) pc.value = String(planner.cycle || 28);
+        if (pt) {
+          pt.innerHTML = TIERS.map(t => `<option value="${t.id}" ${(planner.tierId || "tier-499") === t.id ? "selected" : ""}>${esc(t.name)} (₹${t.price})</option>`).join("");
+        }
+        if (pd && !pd.value) {
+          if (planner.date) pd.value = planner.date;
+          else {
+            const d = new Date(); d.setDate(d.getDate() - 14);
+            pd.value = d.toISOString().slice(0, 10);
+          }
+        }
+        const up = document.getElementById("planUpcoming");
+        if (!up) return;
+        const baseStr = (pd && pd.value) || planner.date;
+        if (!baseStr) { up.innerHTML = `<p style="font-size:12.5px;color:var(--muted);">Pick a start date above to see the next 3 comfort dates.</p>`; return; }
+        const cyc = Math.max(21, Math.min(35, Number((pc && pc.value) || planner.cycle) || 28));
+        const base = new Date(baseStr + "T09:00:00");
+        const now = new Date(); now.setHours(0,0,0,0);
+        while (base < now) base.setDate(base.getDate() + cyc);
+        const upcoming = [0, 1, 2].map(k => {
+          const dt = new Date(base); dt.setDate(dt.getDate() + k * cyc);
+          const pre = new Date(dt); pre.setDate(pre.getDate() - 1);
+          return { dt, pre, isoPre: pre.toISOString().slice(0, 10), lbl: dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }), preLbl: pre.toLocaleDateString("en-IN", { day: "numeric", month: "short" }), daysAway: Math.round((dt - now) / 86400000) };
+        });
+        up.innerHTML = upcoming.map((u, idx) => `
+          <div class="plan-card ${idx===0?"next":""}">
+            <div><strong>${esc(u.lbl)}</strong><span>${u.daysAway <= 0 ? "Today" : `In ${u.daysAway} days`} · Send early on ${esc(u.preLbl)}</span></div>
+            <button type="button" class="text-btn" data-presched="${u.isoPre}" style="white-space:nowrap;">Pre-schedule</button>
+          </div>
+        `).join("");
+        up.querySelectorAll("[data-presched]").forEach(b => b.addEventListener("click", () => {
+          state.mode = "preset";
+          state.tierId = (pt && pt.value) || planner.tierId || "tier-499";
+          state.timing = "schedule";
+          state.day = "Pick date";
+          state.customDate = b.dataset.presched;
+          if ((pn && pn.value.trim()) && !state.rName) state.rName = pn.value.trim();
+          saveDraft(); syncInputs(); renderMode(); renderTiers(); renderSchedule(); updateCard(); renderSummaries();
+          closePlan(); showShop();
+          setTimeout(() => document.getElementById("step-3").scrollIntoView({ behavior: "smooth" }), 80);
+          toast(`Scheduled box for ${b.dataset.presched}`);
+        }));
+      }
+      function openPlan() { renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openLoc() { renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeLoc() { document.getElementById("locBg").classList.remove("open"); document.getElementById("locBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
 
@@ -4663,6 +4805,42 @@ const BLINKIT_CATS = [
         document.getElementById("customLocInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); saveCustomLoc(); } });
 
         document.getElementById("homeBtn").addEventListener("click", showShop);
+        document.getElementById("headPlanBtn").addEventListener("click", openPlan);
+        document.getElementById("openPlanFromStep3").addEventListener("click", openPlan);
+        document.getElementById("openPlanFromHist").addEventListener("click", () => { closeHist(); openPlan(); });
+        document.getElementById("closePlanBtn").addEventListener("click", closePlan);
+        document.getElementById("planBg").addEventListener("click", e => { if (e.target.id === "planBg") closePlan(); });
+        document.getElementById("savePlanBtn").addEventListener("click", () => {
+          planner = {
+            name: document.getElementById("planName").value.trim(),
+            date: document.getElementById("planDate").value,
+            cycle: Number(document.getElementById("planCycle").value) || 28,
+            tierId: document.getElementById("planTier").value || "tier-499"
+          };
+          writeJSON(PLAN_KEY, planner);
+          renderPlanner();
+          toast("Care Calendar saved");
+        });
+        document.getElementById("planIcsBtn").addEventListener("click", () => {
+          const dtVal = document.getElementById("planDate").value;
+          if (!dtVal) { toast("Pick a start date first"); return; }
+          const nm = document.getElementById("planName").value.trim() || "her";
+          const cyc = Number(document.getElementById("planCycle").value) || 28;
+          const d = new Date(dtVal + "T09:00:00"); d.setDate(d.getDate() + cyc - 1);
+          const ds = d.toISOString().slice(0,10).replace(/-/g,"");
+          const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SoftHour//Care Calendar//EN","BEGIN:VEVENT",`DTSTART:${ds}T090000`,`DTEND:${ds}T093000`,`SUMMARY:Order SoftHour comfort box for ${nm}`,`DESCRIPTION:Reminder 1 day early (cycle: ${cyc} days).`,`RRULE:FREQ=DAILY;INTERVAL=${cyc}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+          const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = "softhour-care-calendar.ics";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast("Care Calendar .ics downloaded");
+        });
+        document.getElementById("activateBundle2Btn").addEventListener("click", () => {
+          state.mode = "preset"; state.boxQty = 2; state.promoCode = "COMBO2"; state.promoError = "";
+          saveDraft(); renderMode(); renderTiers(); renderSummaries();
+          toast("2-box bundle active · ₹100 off (COMBO2)");
+        });
         document.getElementById("headOrdersBtn").addEventListener("click", openHist);
         document.getElementById("bagBtn").addEventListener("click", openSheet);
 
@@ -4873,9 +5051,10 @@ const BLINKIT_CATS = [
 
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
-        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); } });
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); } });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
+          if (document.getElementById("planBg").classList.contains("open")) closePlan();
+          else if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
           else if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
           else if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
           else if (document.getElementById("locBg").classList.contains("open")) closeLoc();
