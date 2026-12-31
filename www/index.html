@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v24 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v25 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1719,6 +1719,15 @@
     .card-mock.stock-navy { background: #F5F7FA; border: 1.5px solid #1B2A4A; }
     .card-mock.stock-gold { background: #FDFAF2; border: 1.5px solid #C9A96A; }
     .card-mock.stock-white { background: #FFFFFF; border-color: #E2E2DE; }
+    .toast.show { pointer-events: auto; }
+    .toast-undo { pointer-events: auto; background: none; border: none; color: #E4D4B4; font-weight: 800; font-size: 12px; margin-left: 10px; padding: 0; cursor: pointer; text-decoration: underline; }
+    .insights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .insight-tile { background: var(--clay-wash); border: 1px solid var(--clay-border); border-radius: var(--r-sm); padding: 9px 11px; font-size: 11px; color: var(--muted); }
+    .insight-tile strong { display: block; font-size: 12.5px; color: var(--ink); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kbd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; font-size: 11.5px; color: var(--ink-mid); }
+    .kbd-item { display: flex; align-items: center; gap: 6px; }
+    .kbd-item kbd { font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--paper-tint); border: 1px solid var(--line-dark); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
+    .ver-pill { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--gold-wash); border: 1px solid var(--gold-border); color: #5B4318; padding: 2px 8px; border-radius: var(--r-pill); }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2606,6 +2615,7 @@
       <div class="sum-heading"><h3>Saved orders</h3><button type="button" class="text-btn" id="closeHistBtn">Close</button></div>
       <div class="sheet-scroll">
         <div class="hist-stats" id="histStats"></div>
+        <div class="insights-grid" id="histInsights"></div>
         <div class="hist-tools">
           <input type="search" id="histSearch" placeholder="Search by name or Order ID..." aria-label="Search saved orders" />
           <button type="button" id="exportCsvBtn">Export CSV</button>
@@ -2689,6 +2699,52 @@
     </div>
   </div>
 
+  <div class="sheet-bg" id="setBg" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Settings and privacy">
+      <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
+      <div class="sheet-scroll">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span class="ver-pill">v25 Classic Edition</span>
+          <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
+        </div>
+        <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
+          <input type="checkbox" id="stealthTitleToggle" />
+          <span>
+            <strong>Discreet tab title</strong>
+            <span>Shows “SH Express · Delivery” in browser tab instead of period-care wording.</span>
+          </span>
+        </label>
+        <div class="field" style="margin:14px 0 12px;">
+          <label for="setHubSel">Default express hub</label>
+          <select class="ctrl" id="setHubSel"></select>
+        </div>
+        <div class="backup-box" style="margin-top:10px;">
+          <div class="loc-section-label">Keyboard shortcuts (desktop)</div>
+          <div class="kbd-grid">
+            <div class="kbd-item"><kbd>B</kbd> Bag</div>
+            <div class="kbd-item"><kbd>O</kbd> Orders</div>
+            <div class="kbd-item"><kbd>A</kbd> Address</div>
+            <div class="kbd-item"><kbd>P</kbd> Planner</div>
+            <div class="kbd-item"><kbd>S</kbd> Settings</div>
+            <div class="kbd-item"><kbd>/</kbd> Search items</div>
+            <div class="kbd-item"><kbd>Esc</kbd> Close modal</div>
+          </div>
+        </div>
+        <div class="backup-box">
+          <div class="loc-section-label">Quick maintenance</div>
+          <div class="backup-row">
+            <button type="button" id="setClearRvBtn">Clear recently viewed</button>
+            <button type="button" id="setResetAllBtn">Reset draft form</button>
+          </div>
+        </div>
+        <div class="backup-box">
+          <div class="loc-section-label">What's new in v25</div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">12 ready combos (₹149–₹1,799), 160 products (328 pack options) across 13 aisles, 3-question quiz, allergy shield, Care Calendar, 4 cotton card stocks, 1–5★ order ratings, JSON backup, Undo toast &amp; keyboard shortcuts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="sheet-bg" id="faqBg" aria-hidden="true">
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Help and FAQs">
       <div class="sum-heading"><h3>Help &amp; FAQs</h3><button type="button" class="text-btn" id="closeFaqBtn">Close</button></div>
@@ -2722,7 +2778,7 @@
   <footer class="site-foot">
     <div class="wrap foot-row">
       <span><strong class="serif" style="color:var(--ink);font-weight:500;">SoftHour</strong> · Indiranagar, Bandra &amp; Hauz Khas dispatch</span>
-      <span><button type="button" class="text-btn muted" id="footHelpBtn" style="margin-right:12px;">Help &amp; FAQs</button>Simulated checkout — no payment is charged.</span>
+      <span><button type="button" class="text-btn muted" id="footSetBtn" style="margin-right:12px;">Settings</button><button type="button" class="text-btn muted" id="footHelpBtn" style="margin-right:12px;">Help &amp; FAQs</button>Simulated checkout — no payment is charged.</span>
     </div>
   </footer>
 
@@ -3396,6 +3452,7 @@ const BLINKIT_CATS = [
         cardFontId: "serif",
         cardStockId: "ivory",
         hideSlip: false,
+        stealthTitle: false,
         riderTip: 0,
         customDate: "",
         saveRecipient: true,
@@ -4467,6 +4524,18 @@ const BLINKIT_CATS = [
         const spent = active.reduce((s, o) => s + (Number(o.price) || 0), 0);
         const saved = active.reduce((s, o) => s + (Number(o.savings) || 0) + (Number(o.promoDiscount) || 0), 0);
         if (stats) stats.innerHTML = `<div><strong>${orders.length}</strong>Orders</div><div><strong>₹${spent}</strong>Spent</div><div><strong>₹${saved}</strong>Saved</div>`;
+        const ins = document.getElementById("histInsights");
+        if (ins) {
+          if (!active.length) { ins.innerHTML = ""; }
+          else {
+            const boxCounts = {}, recCounts = {};
+            active.forEach(o => { boxCounts[o.title] = (boxCounts[o.title] || 0) + 1; if (o.rName) recCounts[o.rName] = (recCounts[o.rName] || 0) + 1; });
+            const topBox = Object.keys(boxCounts).sort((a,b)=>boxCounts[b]-boxCounts[a])[0] || "—";
+            const topRec = Object.keys(recCounts).sort((a,b)=>recCounts[b]-recCounts[a])[0] || "—";
+            const avg = Math.round(spent / active.length);
+            ins.innerHTML = `<div class="insight-tile">Most ordered<strong>${esc(topBox)}</strong></div><div class="insight-tile">Top recipient<strong>${esc(topRec)}</strong></div><div class="insight-tile">Avg order<strong>₹${avg}</strong></div><div class="insight-tile">Active orders<strong>${active.length} of ${orders.length}</strong></div>`;
+          }
+        }
         if (fWrap) {
           fWrap.innerHTML = [["all", `All (${orders.length})`], ["active", `Active (${active.length})`], ["cancelled", `Cancelled (${cancelled.length})`]].map(([id, lbl]) =>
             `<button type="button" class="hist-filter-pill ${histFilter === id ? "active" : ""}" data-hf="${id}">${lbl}</button>`
@@ -4509,7 +4578,7 @@ const BLINKIT_CATS = [
       }
 
       function closeAllSheets(exceptId) {
-        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg"].forEach(id => {
+        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg"].forEach(id => {
           if (id === exceptId) return;
           const el = document.getElementById(id);
           if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
@@ -4532,7 +4601,7 @@ const BLINKIT_CATS = [
       function syncSheetLock() {
         const sheetOpen = document.getElementById("sheetBg").classList.contains("open");
         const histOpen = document.getElementById("histBg").classList.contains("open");
-        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg"].some(id => {
+        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg"].some(id => {
           const el = document.getElementById(id);
           return el && el.classList.contains("open");
         });
@@ -4599,13 +4668,35 @@ const BLINKIT_CATS = [
       }
       function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
+      const BASE_TITLE = "SoftHour v25 — Period Care & Comfort Gift Boxes";
+      function applyStealthTitle() {
+        document.title = state.stealthTitle ? "SH Express · Delivery" : BASE_TITLE;
+      }
+      function renderSettings() {
+        const st = document.getElementById("stealthTitleToggle");
+        if (st) st.checked = !!state.stealthTitle;
+        const hs = document.getElementById("setHubSel");
+        if (hs) {
+          hs.innerHTML = LOCATIONS.map(l => `<option value="${esc(l.area)}" ${state.location === l.area ? "selected" : ""}>${esc(l.area)} (${l.mins} mins)</option>`).join("");
+        }
+      }
+      function openSet() { closeAllSheets("setBg"); renderSettings(); document.getElementById("setBg").classList.add("open"); document.getElementById("setBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function closeSet() { document.getElementById("setBg").classList.remove("open"); document.getElementById("setBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openLoc() { closeAllSheets("locBg"); renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeLoc() { document.getElementById("locBg").classList.remove("open"); document.getElementById("locBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
 
       let tTimer;
-      function toast(msg) {
-        const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
-        clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      function toast(msg, undoLabel, undoFn) {
+        const el = document.getElementById("toast");
+        if (undoLabel && typeof undoFn === "function") {
+          el.innerHTML = esc(msg) + `<button type="button" class="toast-undo" id="toastUndoBtn">${esc(undoLabel)}</button>`;
+          const ub = document.getElementById("toastUndoBtn");
+          if (ub) ub.addEventListener("click", () => { undoFn(); el.classList.remove("show"); });
+        } else {
+          el.textContent = msg;
+        }
+        el.classList.add("show");
+        clearTimeout(tTimer); tTimer = setTimeout(() => el.classList.remove("show"), undoLabel ? 4200 : 2300);
       }
 
       function setMode(mode, shouldScroll) {
@@ -5187,7 +5278,14 @@ const BLINKIT_CATS = [
           toast(`Loaded ${b.textContent.toLowerCase()}`);
         }));
         document.getElementById("clearCustomBtn").addEventListener("click", () => {
-          state.customItems = {}; state.customRequests = []; saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries(); toast("Cleared custom combo");
+          const prevItems = { ...state.customItems };
+          const prevReqs = (state.customRequests || []).map(r => ({ ...r }));
+          state.customItems = {}; state.customRequests = []; saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries();
+          toast("Cleared custom combo", "Undo", () => {
+            state.customItems = prevItems; state.customRequests = prevReqs;
+            saveDraft(); renderCatalog(); renderBlinkitHub(); renderSummaries();
+            toast("Combo restored");
+          });
         });
         document.getElementById("upgradeBoxCheck").addEventListener("change", e => {
           state.upgradeBox = e.target.checked; saveDraft(); renderSummaries();
@@ -5505,9 +5603,36 @@ const BLINKIT_CATS = [
 
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
-        document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); } });
+        document.getElementById("footSetBtn").addEventListener("click", openSet);
+        document.getElementById("closeSetBtn").addEventListener("click", closeSet);
+        document.getElementById("setBg").addEventListener("click", e => { if (e.target.id === "setBg") closeSet(); });
+        document.getElementById("stealthTitleToggle").addEventListener("change", e => {
+          state.stealthTitle = e.target.checked; saveDraft(); applyStealthTitle();
+          toast(e.target.checked ? "Discreet tab title enabled" : "Standard title restored");
+        });
+        document.getElementById("setHubSel").addEventListener("change", e => {
+          const loc = LOCATIONS.find(l => l.area === e.target.value);
+          if (!loc) return;
+          state.location = loc.area; state.etaMins = loc.mins; saveDraft(); renderLocation(); renderSummaries();
+          toast(`Default hub: ${loc.area}`);
+        });
+        document.getElementById("setClearRvBtn").addEventListener("click", () => { recentIds = []; writeJSON("softhour_recent_v1", recentIds); renderRecentlyViewed(); toast("Cleared recently viewed"); });
+        document.getElementById("setResetAllBtn").addEventListener("click", () => { document.getElementById("resetDraftBtn").click(); closeSet(); });
+        document.addEventListener("keydown", e => {
+          if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); closeSet(); return; }
+          const tag = (e.target && e.target.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+          const k = e.key.toLowerCase();
+          if (k === "b") openSheet();
+          else if (k === "o") openHist();
+          else if (k === "a") openLoc();
+          else if (k === "p") openPlan();
+          else if (k === "s") openSet();
+          else if (k === "/") { e.preventDefault(); setMode("custom", true); setTimeout(() => { const inp = document.getElementById("itemSearch"); if (inp) inp.focus(); }, 120); }
+        });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("planBg").classList.contains("open")) closePlan();
+          if (document.getElementById("setBg").classList.contains("open")) closeSet();
+          else if (document.getElementById("planBg").classList.contains("open")) closePlan();
           else if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
           else if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
           else if (document.getElementById("faqBg").classList.contains("open")) { document.getElementById("faqBg").classList.remove("open"); document.getElementById("faqBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
@@ -5534,6 +5659,7 @@ const BLINKIT_CATS = [
       updateOfflineBar();
       renderOccasions();
       renderNotes();
+      applyStealthTitle();
       updateStoreStatus();
       renderSchedule();
       renderPayMethods();
