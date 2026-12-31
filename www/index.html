@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v20 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v21 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1694,6 +1694,16 @@
     .rate-star { background: #FFFFFF; border: 1px solid var(--gold-border); border-radius: 6px; width: 32px; height: 32px; font-size: 16px; color: #C6B692; cursor: pointer; display: grid; place-items: center; }
     .rate-star.on { color: #9A7432; border-color: #9A7432; }
     .rider-macros { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .byo-stats-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--muted); background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 7px 11px; margin: 8px 0 12px; }
+    .byo-stats-strip strong { color: var(--ink); }
+    .byo-stats-strip .sav { color: var(--sage); font-weight: 700; }
+    .nick-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+    .nick-row span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .nick-chip { background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 3px 9px; font-size: 11px; color: var(--ink-mid); cursor: pointer; }
+    .nick-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .nick-chip.active { background: var(--clay-wash); border-color: var(--ink); color: var(--ink); font-weight: 600; }
+    .saved-partner-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .saved-partner-row span { font-size: 11px; color: var(--muted); font-weight: 600; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2121,6 +2131,12 @@
                 <button type="button" class="quiz-opt" data-qvibe="salty">Salty snacks</button>
                 <button type="button" class="quiz-opt" data-qvibe="tea">Warm tea &amp; rest</button>
               </div>
+              <div class="quiz-q">3. Target budget?</div>
+              <div class="quiz-row" id="quizBudgetRow">
+                <button type="button" class="quiz-opt" data-qbud="low">Under ₹399</button>
+                <button type="button" class="quiz-opt selected" data-qbud="mid">₹400 – ₹899</button>
+                <button type="button" class="quiz-opt" data-qbud="high">₹900+ luxury</button>
+              </div>
               <div class="quiz-result" id="quizResult"></div>
             </div>
 
@@ -2210,9 +2226,11 @@
 
               <div class="budget-row">
                 <span>Build to budget:</span>
+                <button type="button" class="budget-btn" data-budget="299">Under ₹299</button>
                 <button type="button" class="budget-btn" data-budget="400">Under ₹400</button>
                 <button type="button" class="budget-btn" data-budget="500">Under ₹500</button>
                 <button type="button" class="budget-btn" data-budget="700">Under ₹700</button>
+                <button type="button" class="budget-btn" data-budget="999">Under ₹999</button>
               </div>
 
               <div class="save-fav-inline" id="saveFavInline"><input type="text" id="favNameInput" maxlength="32" placeholder="Name this combo (e.g. Her Day 1 Box)" /><button type="button" id="confirmSaveFavBtn">Save</button></div>
@@ -2227,6 +2245,7 @@
 
               <div class="auto-combo-bar" id="autoComboBar"></div>
               <div class="recent-viewed-wrap" id="recentViewedWrap"><div class="rv-title">Recently viewed</div><div class="rv-strip" id="recentViewedStrip"></div></div>
+              <div class="byo-stats-strip" id="byoStatsStrip"></div>
               <div class="box-meter">
                 <div class="box-meter-row">
                   <strong id="meterLabel">Add ₹399 to unlock the free rigid gift box</strong>
@@ -2302,7 +2321,17 @@
               <div class="form-grid cols-2">
                 <div class="field">
                   <label for="rName">Her name</label>
+                  <div class="saved-partner-row" id="quickPartnerRow" style="display:none;"></div>
                   <input class="ctrl" id="rName" type="text" placeholder="Ananya" autocomplete="given-name" />
+                  <div class="nick-row" id="nickRow">
+                    <span>Card greeting:</span>
+                    <button type="button" class="nick-chip" data-nick="">Her name</button>
+                    <button type="button" class="nick-chip" data-nick="Love">Love</button>
+                    <button type="button" class="nick-chip" data-nick="Babe">Babe</button>
+                    <button type="button" class="nick-chip" data-nick="Jaan">Jaan</button>
+                    <button type="button" class="nick-chip" data-nick="Cutie">Cutie</button>
+                    <button type="button" class="nick-chip" data-nick="Bestie">Bestie</button>
+                  </div>
                   <span class="err-msg" id="err-rName">Add her name so we can print it on the card.</span>
                 </div>
                 <div class="field">
@@ -2369,7 +2398,7 @@
               <div class="field">
                 <label for="noteInput">
                   <span>Note card message</span>
-                  <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
+                  <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="copyNoteBtn">Copy</button><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
                 </label>
                 <div class="occ-row" id="occRow" aria-label="Gift occasion"></div>
                 <div class="quick-notes" id="quickNotes"></div>
@@ -3257,6 +3286,7 @@ const BLINKIT_CATS = [
         vibeId: "surprise",
         packPrefId: "none",
         openPeeks: {},
+        cardNick: "",
         rName: "",
         rPhone: "",
         rAddr: "",
@@ -3291,11 +3321,14 @@ const BLINKIT_CATS = [
       let noteCursor = 0;
       let quizDay = "mild";
       let quizVibe = "chocolate";
+      let quizBud = "mid";
       let histQuery = "";
       const BUDGET_MIXES = {
+        299: { "c-silk": 1, "ch-lays-blue": 1, "r-patch1": 1, "t-cham": 1 },
         400: { "c-dark": 1, "r-patch1": 1, "t-cham": 1, "s-chips": 1 },
         500: { "c-dark": 1, "s-mix": 1, "r-patch2": 1, "t-ginger": 1 },
-        700: { "c-dark": 1, "c-cookie": 1, "s-mix": 1, "r-patch2": 1, "z-socks": 1 }
+        700: { "c-dark": 1, "c-cookie": 1, "s-mix": 1, "r-patch2": 1, "z-socks": 1 },
+        999: { "c-lindt": 1, "c-ferrero": 1, "r-patch2": 1, "t-tin": 1, "z-socks": 1, "z-scrunchie": 1 }
       };
       let currentOrder = orders[0] || null;
       let stageIdx = 1;
@@ -3596,6 +3629,15 @@ const BLINKIT_CATS = [
           : `Add ₹${rem} more for a free rigid gift box`;
         document.getElementById("meterCount").textContent = `${p.itemCount} item${p.itemCount === 1 ? "" : "s"} · ₹${p.subtotal}`;
         document.getElementById("meterFill").style.width = `${pct}%`;
+        const bs = document.getElementById("byoStatsStrip");
+        if (bs) {
+          const avg = p.itemCount ? Math.round(p.subtotal / p.itemCount) : 0;
+          const totalSav = p.savings + p.autoComboDiscount;
+          const pctOff = p.mrpSum > 0 ? Math.round((totalSav / p.mrpSum) * 100) : 0;
+          bs.innerHTML = p.itemCount > 0
+            ? `<span>Avg: <strong>₹${avg} / item</strong> · ${p.itemCount} picked</span><span class="sav">Saving ₹${totalSav} (${pctOff}% off MRP)</span>`
+            : `<span>Pick 2+ items to unlock your custom box</span><span>3+: 5% off · 5+: 10% off</span>`;
+        }
         const acb = document.getElementById("autoComboBar");
         if (acb) {
           const n = p.itemCount;
@@ -3857,8 +3899,10 @@ const BLINKIT_CATS = [
       }
 
       function updateCard() {
-        const to = state.rName.trim(), from = state.sName.trim(), body = state.note.trim();
+        const nick = (state.cardNick || "").trim();
+        const to = nick || state.rName.trim(), from = state.sName.trim(), body = state.note.trim();
         document.getElementById("cardTo").textContent = to ? `For ${to},` : "For her,";
+        document.querySelectorAll("[data-nick]").forEach(b => b.classList.toggle("active", (b.dataset.nick || "") === nick));
         document.getElementById("cardBody").textContent = body || "Your note will print here.";
         document.getElementById("cardFrom").textContent = from ? `— ${from}` : "— From me";
         document.getElementById("charCount").textContent = `${state.note.length} / 220`;
@@ -4543,7 +4587,23 @@ const BLINKIT_CATS = [
         }));
       }
 
+      function renderQuickPartners() {
+        const row = document.getElementById("quickPartnerRow");
+        if (!row) return;
+        if (!recipients.length) { row.style.display = "none"; row.innerHTML = ""; return; }
+        row.style.display = "flex";
+        row.innerHTML = `<span>Saved:</span>` + recipients.slice(0, 4).map((r, idx) =>
+          `<button type="button" class="nick-chip" data-qp="${idx}">${esc(r.name)}</button>`
+        ).join("");
+        row.querySelectorAll("[data-qp]").forEach(b => b.addEventListener("click", () => {
+          const r = recipients[Number(b.dataset.qp)];
+          if (!r) return;
+          state.rName = r.name || ""; state.rPhone = r.phone || ""; state.rAddr = r.addr || "";
+          saveDraft(); syncInputs(); updateCard(); toast(`Filled ${r.name}'s details`);
+        }));
+      }
       function renderSavedRecipients() {
+        renderQuickPartners();
         const bar = document.getElementById("savedRecBar");
         const chips = document.getElementById("savedRecChips");
         if (!recipients.length) { bar.classList.remove("visible"); }
@@ -4838,9 +4898,21 @@ const BLINKIT_CATS = [
       function renderQuiz() {
         document.querySelectorAll("[data-qday]").forEach(b => b.classList.toggle("selected", b.dataset.qday === quizDay));
         document.querySelectorAll("[data-qvibe]").forEach(b => b.classList.toggle("selected", b.dataset.qvibe === quizVibe));
+        document.querySelectorAll("[data-qbud]").forEach(b => b.classList.toggle("selected", b.dataset.qbud === quizBud));
         let recTier = "tier-499", recName = "Care Classic (₹499)", why = "Balanced chocolate, snacks & one heat patch.";
-        if (quizDay === "mild") { recTier = "tier-399"; recName = "Sweet Pick-Me-Up (₹399)"; why = "Light, sweet & easy pick for early day."; }
-        else if (quizDay === "rough") { recTier = "tier-899"; recName = "Period Survival Kit (₹899)"; why = "Pads, 2 heat patches, Silk, cookies, chips & cozy socks."; }
+        if (quizBud === "low") {
+          if (quizDay === "rough") { recTier = "tier-249"; recName = "Emergency Rescue Pack (₹249)"; why = "Overnight pads, heat patch & warming ginger tea."; }
+          else if (quizVibe === "chocolate") { recTier = "tier-199"; recName = "Midnight Choco Fix (₹199)"; why = "Silk, 5 Star Oreo & Lay's at a pocket price."; }
+          else { recTier = "tier-299"; recName = "Mini Craving Fix (₹299)"; why = "Silk, Lay's Magic Masala & chamomile tea."; }
+        } else if (quizBud === "high") {
+          if (quizDay === "rough") { recTier = "tier-1499"; recName = "Ultimate Care Vault (₹1,499)"; why = "Electric heating pad, 2x pads, Lindt, Ferrero, spa & candle."; }
+          else if (quizDay === "mod") { recTier = "tier-1299"; recName = "Complete Cycle Kit (₹1,299)"; why = "Full-week pads, 3x patches, hot bottle & gourmet treats."; }
+          else { recTier = "tier-999"; recName = "Weekend Luxury Box (₹999)"; why = "Lindt 70%, Ferrero, Biscoff, eye mask & soy candle."; }
+        } else {
+          if (quizDay === "mild") { recTier = "tier-399"; recName = "Sweet Pick-Me-Up (₹399)"; why = "Light, sweet & easy pick for early day."; }
+          else if (quizDay === "rough") { recTier = "tier-899"; recName = "Period Survival Kit (₹899)"; why = "Pads, 2 heat patches, Silk, cookies, chips & cozy socks."; }
+          else if (quizVibe === "tea") { recTier = "tier-699"; recName = "Ultimate Hug (₹699)"; why = "Cozy socks, 2x heat patches, chamomile tea & cookies."; }
+        }
         document.getElementById("quizResult").innerHTML = `
           <div><strong>Best match: ${recName}</strong><br />${why} · Vibe: ${quizVibe}</div>
           <button type="button" class="btn-solid" id="applyQuizBtn" style="padding:8px 14px;font-size:12.5px;">Apply pick</button>
@@ -5251,6 +5323,13 @@ const BLINKIT_CATS = [
         });
         document.querySelectorAll("[data-qday]").forEach(b => b.addEventListener("click", () => { quizDay = b.dataset.qday; renderQuiz(); }));
         document.querySelectorAll("[data-qvibe]").forEach(b => b.addEventListener("click", () => { quizVibe = b.dataset.qvibe; renderQuiz(); }));
+        document.querySelectorAll("[data-qbud]").forEach(b => b.addEventListener("click", () => { quizBud = b.dataset.qbud; renderQuiz(); }));
+        document.querySelectorAll("[data-nick]").forEach(b => b.addEventListener("click", () => { state.cardNick = b.dataset.nick || ""; saveDraft(); updateCard(); }));
+        document.getElementById("copyNoteBtn").addEventListener("click", () => {
+          const txt = state.note.trim() || "Got you chocolate & heat patches.";
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
+          toast("Note copied");
+        });
         document.getElementById("histSearch").addEventListener("input", e => { histQuery = e.target.value; renderHistory(); });
         document.getElementById("exportCsvBtn").addEventListener("click", exportOrdersCsv);
         document.getElementById("resetDraftBtn").addEventListener("click", () => {
