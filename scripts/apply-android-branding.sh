@@ -103,4 +103,11 @@ if [ -f "$RES_DIR/drawable/splash.xml" ]; then
 EOF
 fi
 
+
+# Ensure runtime GPS / coarse location permissions for "Use my current location"
+MANIFEST="android/app/src/main/AndroidManifest.xml"
+if [ -f "$MANIFEST" ] && ! grep -q "ACCESS_FINE_LOCATION" "$MANIFEST"; then
+  sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />|' "$MANIFEST" || true
+fi
+
 echo "SoftHour Android branding applied successfully!"

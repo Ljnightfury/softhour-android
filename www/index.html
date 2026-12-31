@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v30 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v32 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1745,6 +1745,23 @@
     .split-btns { display: inline-flex; gap: 4px; }
     .split-btns button { background: #FFFFFF; border: 1px solid var(--line-dark); border-radius: 5px; padding: 2px 7px; font-size: 10.5px; font-weight: 700; color: var(--ink); cursor: pointer; }
     .split-btns button:hover { border-color: var(--ink); background: var(--clay-wash); }
+    .gps-btn {
+      width: 100%; display: flex; align-items: center; gap: 11px; text-align: left;
+      background: var(--clay-wash); border: 1.5px solid var(--clay-border); border-radius: var(--r-sm);
+      padding: 11px 13px; margin: 0 0 12px; cursor: pointer; color: var(--ink);
+    }
+    .gps-btn:hover { border-color: var(--ink); background: #FFFFFF; }
+    .gps-btn:disabled { opacity: 0.7; cursor: wait; }
+    .gps-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #FFFFFF; display: grid; place-items: center; flex-shrink: 0; }
+    .gps-btn strong { display: block; font-size: 13px; color: var(--ink); line-height: 1.2; }
+    .gps-btn span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .gps-spin { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #FFFFFF; border-radius: 50%; animation: gpsSpin 0.7s linear infinite; }
+    @keyframes gpsSpin { to { transform: rotate(360deg); } }
+    .loc-err-banner { display: none; background: #FDF0EE; border: 1px solid #E5B9B2; color: #7C2318; border-radius: var(--r-sm); padding: 8px 11px; font-size: 12px; margin: -4px 0 12px; line-height: 1.35; }
+    .loc-err-banner.visible { display: block; }
+    .gps-auto-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-mid); margin: 0 0 12px; cursor: pointer; }
+    .gps-auto-row input { width: 15px; height: 15px; accent-color: var(--ink); }
+    .addr-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2099,47 +2116,47 @@
             <span class="story-label">Build combo</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Relief">
-            <span class="story-img-box"><img src="./assets/items/r-patch1.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-heatpatch.jpg" alt="" /></span>
             <span class="story-label">Heat relief</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Chocolate">
-            <span class="story-img-box"><img src="./assets/items/c-dark.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-silk.jpg" alt="" /></span>
             <span class="story-label">Chocolates</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Chips & Crisps">
-            <span class="story-img-box"><img src="./assets/items/s-chips.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-lays-blue.jpg" alt="" /></span>
             <span class="story-label">Chips</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Pads & Care">
-            <span class="story-img-box"><img src="./assets/items/r-pads.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-pads-teal.jpg" alt="" /></span>
             <span class="story-label">Pads &amp; care</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Instant Food">
-            <span class="story-img-box"><img src="./assets/items/t-ginger.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-maggi.jpg" alt="" /></span>
             <span class="story-label">Instant food</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Ice Cream">
-            <span class="story-img-box"><img src="./assets/items/c-cookie.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-icecream.jpg" alt="" /></span>
             <span class="story-label">Ice cream</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Tea & Drinks">
-            <span class="story-img-box"><img src="./assets/items/t-cham.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-chamomile-tin.jpg" alt="" /></span>
             <span class="story-label">Herbal tea</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Cozy">
-            <span class="story-img-box"><img src="./assets/items/z-socks.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-eyemask.jpg" alt="" /></span>
             <span class="story-label">Cozy picks</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Skincare & Spa">
-            <span class="story-img-box"><img src="./assets/items/z-scrunchie.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-sheetmask.jpg" alt="" /></span>
             <span class="story-label">Spa &amp; skin</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Bakery & Cakes">
-            <span class="story-img-box"><img src="./assets/items/c-cookie.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-croissant.jpg" alt="" /></span>
             <span class="story-label">Bakery</span>
           </button>
           <button type="button" class="story-tile" data-story-cat="Flowers & Keepsakes">
-            <span class="story-img-box"><img src="./assets/items/z-sprig.jpg" alt="" /></span>
+            <span class="story-img-box"><img src="./assets/items/real-roses.jpg" alt="" /></span>
             <span class="story-label">Flowers</span>
           </button>
           <button type="button" class="story-tile is-blinkit" data-story="blinkit">
@@ -2400,7 +2417,7 @@
               </div>
 
               <div class="field">
-                <label for="rAddr">Delivery address</label>
+                <div class="addr-label-row"><label for="rAddr">Delivery address</label><button type="button" class="text-btn" id="step3GpsBtn" style="font-size:11.5px;">⌖ Use current location</button></div>
                 <textarea class="ctrl" id="rAddr" rows="2" style="min-height:64px" placeholder="Flat no., building name, street, landmark"></textarea>
                 <span class="err-msg" id="err-rAddr">Add a complete street address (at least 10 characters).</span>
               </div>
@@ -2507,7 +2524,7 @@
                 <input type="checkbox" id="hideSlipBox" />
                 <span>
                   <strong>Hide product list on outer slip</strong>
-                  <span>Marks parcel as “SoftHour Gift Parcel” only — zero snack or care item names printed outside.</span>
+                  <span>Marks parcel as “Ferns N Petals Parcel” only — zero snack or care item names printed outside.</span>
                 </span>
               </label>
 
@@ -2669,6 +2686,15 @@
     <div class="sheet" role="dialog" aria-modal="true" aria-label="Delivery location">
       <div class="sum-heading"><h3>Delivery area</h3><button type="button" class="text-btn" id="closeLocBtn">Close</button></div>
       <div class="sheet-scroll">
+        <button type="button" class="gps-btn" id="useGpsBtn">
+          <span class="gps-icon" id="gpsIcon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.2" fill="currentColor"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line></svg></span>
+          <div>
+            <strong id="gpsBtnTitle">Use my current location</strong>
+            <span id="gpsBtnSub">Auto-detects your area, pincode &amp; nearest hub ETA</span>
+          </div>
+        </button>
+        <div class="loc-err-banner" id="locErrBanner" role="alert"></div>
+        <label class="gps-auto-row"><input type="checkbox" id="autoLocToggle" checked /><span>Auto-detect my location when opening SoftHour</span></label>
         <div id="locSavedWrap"></div>
         <div class="loc-section-label">Express delivery hubs</div>
         <div id="locList"></div>
@@ -2729,10 +2755,17 @@
       <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
       <div class="sheet-scroll">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="ver-pill">v30 Classic Edition</span>
+          <span class="ver-pill">v32 Classic Edition</span>
           <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
         </div>
         <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
+          <input type="checkbox" id="setAutoLocToggle" checked />
+          <span>
+            <strong>Auto-detect current location</strong>
+            <span>Automatically checks device GPS on open to match your nearest express hub.</span>
+          </span>
+        </label>
+        <label class="discreet-opt" style="margin-top:10px;padding-top:10px;">
           <input type="checkbox" id="stealthTitleToggle" />
           <span>
             <strong>Discreet tab title</strong>
@@ -2763,8 +2796,8 @@
           </div>
         </div>
         <div class="backup-box">
-          <div class="loc-section-label">What's new in v30</div>
-          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">14 ready combos (₹149–₹1,999), 180 products (368 pack options) across 14 aisles, Note Library, curated Collections, next-perk upsell, parcel weight, SVG note card download, Split-Pay calculator, Care Calendar, Allergy Shield, 1–5★ ratings, JSON backup, Undo toast &amp; hotkeys.</p>
+          <div class="loc-section-label">What's new in v32</div>
+          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">14 ready combos (₹149–₹1,999), 180 products (368 pack options) across 14 aisles, Note Library, curated Collections, next-perk upsell, parcel weight, SVG note card download, Split-Pay calculator, Care Calendar, Allergy Shield, 1–5★ ratings, Auto GPS current location, 54 studio packshots &amp; 100% real brands, JSON backup, Undo toast &amp; hotkeys.</p>
         </div>
       </div>
     </div>
@@ -2830,11 +2863,11 @@
       const RIGID_BOX_FEE = 40;
 
       const LOCATIONS = [
-        { area: "Indiranagar, Bengaluru", mins: 42 },
-        { area: "Koramangala, Bengaluru", mins: 38 },
-        { area: "Bandra West, Mumbai", mins: 48 },
-        { area: "Hauz Khas, New Delhi", mins: 44 },
-        { area: "Jubilee Hills, Hyderabad", mins: 50 }
+        { area: "Indiranagar, Bengaluru", mins: 42, lat: 12.9784, lng: 77.6408 },
+        { area: "Koramangala, Bengaluru", mins: 38, lat: 12.9352, lng: 77.6245 },
+        { area: "Bandra West, Mumbai", mins: 48, lat: 19.0596, lng: 72.8295 },
+        { area: "Hauz Khas, New Delhi", mins: 44, lat: 28.5494, lng: 77.2001 },
+        { area: "Jubilee Hills, Hyderabad", mins: 50, lat: 17.4326, lng: 78.4071 }
       ];
 
       const TIERS = [
@@ -3064,7 +3097,7 @@
             "Lindt Excellence 70% Dark Bar (100g)",
             "Ferrero Rocher (4 pcs gift box)",
             "Cadbury Dairy Milk Silk (60g)",
-            "Lotus Biscoff + SoftHour Choc-Chip Cookies",
+            "Lotus Biscoff + Theobroma Choc-Chip Cookies",
             "Sea-Salt Kettle Chips + Roasted Almonds",
             "Chamomile + Hibiscus Mint Tea Pair",
             "Oatmeal Ribbed Socks + Blush Satin Scrunchie",
@@ -3166,211 +3199,186 @@
       ];
 
       const CATALOG = [
-        // --- Chocolate (12) ---
-        { id: "c-dark", brand: "SoftHour Kitchen", cat: "Chocolate", sub: "Dark", veg: true, name: "70% Single-Origin Dark Chocolate", detail: "65g · bar", price: 140, mrp: 160, img: "./assets/items/c-dark.jpg", vars: [{ label: "65g bar", price: 140, mrp: 160 }, { label: "130g twin", price: 265, mrp: 320 }] },
-        { id: "c-silk", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk", detail: "60g · bar", price: 85, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "60g bar", price: 85, mrp: 95 }, { label: "150g big", price: 195, mrp: 220 }] },
-        { id: "c-silk-oreo", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk Oreo", detail: "60g · crunch", price: 90, mrp: 100, img: "./assets/items/c-praline.jpg", vars: [{ label: "60g bar", price: 90, mrp: 100 }, { label: "130g big", price: 190, mrp: 215 }] },
-        { id: "c-silk-bubbly", brand: "Cadbury", cat: "Chocolate", sub: "Silk", veg: true, name: "Dairy Milk Silk Bubbly", detail: "50g · airy", price: 85, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "50g bar", price: 85, mrp: 95 }, { label: "120g big", price: 185, mrp: 210 }] },
-        { id: "c-amul-55", brand: "Amul", cat: "Chocolate", sub: "Dark", veg: true, name: "Amul Dark Chocolate 55%", detail: "150g · bar", price: 135, mrp: 150, img: "./assets/items/c-dark.jpg", vars: [{ label: "150g bar", price: 135, mrp: 150 }, { label: "2× 150g", price: 255, mrp: 300 }] },
-        { id: "c-amul-75", brand: "Amul", cat: "Chocolate", sub: "Dark", veg: true, name: "Amul Bitter Chocolate 75%", detail: "150g · intense", price: 155, mrp: 175, img: "./assets/items/c-dark.jpg", vars: [{ label: "150g bar", price: 155, mrp: 175 }, { label: "2× 150g", price: 295, mrp: 350 }] },
-        { id: "c-lindt", brand: "Lindt", cat: "Chocolate", sub: "Imported", veg: true, name: "Excellence 70% Cocoa Dark", detail: "100g · Swiss", price: 425, mrp: 495, img: "./assets/items/c-dark.jpg", vars: [{ label: "100g bar", price: 425, mrp: 495 }] },
-        { id: "c-bournville", brand: "Cadbury", cat: "Chocolate", sub: "Dark", veg: true, name: "Bournville Cranberry Dark", detail: "80g · fruit", price: 115, mrp: 130, img: "./assets/items/c-dark.jpg", vars: [{ label: "80g bar", price: 115, mrp: 130 }, { label: "Rich Cocoa 80g", price: 110, mrp: 125 }] },
-        { id: "c-kitkat", brand: "Nestlé", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "KitKat 4-Finger Wafer", detail: "38.5g · crisp", price: 35, mrp: 40, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 35, mrp: 40 }, { label: "Pack of 4", price: 135, mrp: 160 }, { label: "Share Bag 12", price: 210, mrp: 245 }] },
-        { id: "c-ferrero", brand: "Ferrero", cat: "Chocolate", sub: "Imported", veg: true, name: "Ferrero Rocher Hazelnut", detail: "4 pcs · gift box", price: 175, mrp: 199, img: "./assets/items/c-praline.jpg", vars: [{ label: "4 pcs", price: 175, mrp: 199 }, { label: "16 pcs box", price: 549, mrp: 625 }] },
-        { id: "c-praline", brand: "SoftHour Kitchen", cat: "Chocolate", sub: "Nuts", veg: true, name: "Milk Hazelnut Praline Bar", detail: "70g · smooth", price: 110, mrp: 125, img: "./assets/items/c-praline.jpg", vars: [{ label: "70g bar", price: 110, mrp: 125 }, { label: "140g twin", price: 210, mrp: 250 }] },
-        { id: "c-almond", brand: "The Whole Truth", cat: "Chocolate", sub: "Nuts", veg: true, name: "Cocoa Almond Date Bar", detail: "52g · no sugar", price: 85, mrp: 95, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar (52g)", price: 85, mrp: 95 }, { label: "Pack of 3", price: 235, mrp: 285 }] },
-
-        // --- Cookies & Sweet (7) ---
-        { id: "c-cookie", brand: "SoftHour Bakery", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Choc-Chip Bakery Cookies", detail: "2 pcs · eggless", price: 95, mrp: 110, img: "./assets/items/c-cookie.jpg", vars: [{ label: "2 pcs", price: 95, mrp: 110 }, { label: "4 pcs box", price: 175, mrp: 220 }] },
-        { id: "ck-biscoff", brand: "Lotus", cat: "Cookies & Sweet", sub: "Imported", veg: true, name: "Lotus Biscoff Caramelised Biscuits", detail: "125g · pack", price: 195, mrp: 235, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "125g pack", price: 195, mrp: 235 }, { label: "250g pack", price: 365, mrp: 425 }] },
-        { id: "ck-darkfantasy", brand: "Sunfeast", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Dark Fantasy Choco Fills", detail: "75g · 6 pcs", price: 42, mrp: 50, img: "./assets/items/c-cookie.jpg", vars: [{ label: "6 pcs (75g)", price: 42, mrp: 50 }, { label: "24 pcs box", price: 145, mrp: 180 }] },
-        { id: "ck-hideseek", brand: "Parle", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Hide & Seek Choco Chip", detail: "120g · pack", price: 38, mrp: 45, img: "./assets/items/c-cookie.jpg", vars: [{ label: "120g pack", price: 38, mrp: 45 }, { label: "200g family", price: 62, mrp: 75 }] },
-        { id: "ck-nutella", brand: "Ferrero", cat: "Cookies & Sweet", sub: "Spreads", veg: true, name: "Nutella Hazelnut Spread Jar", detail: "180g · mini", price: 215, mrp: 250, img: "./assets/items/c-praline.jpg", vars: [{ label: "180g jar", price: 215, mrp: 250 }, { label: "350g jar", price: 375, mrp: 430 }] },
-        { id: "ck-brownie", brand: "Theobroma Style", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Dense Fudge Brownie Bites", detail: "2 pcs · eggless", price: 145, mrp: 170, img: "./assets/items/c-cookie.jpg", vars: [{ label: "2 pcs", price: 145, mrp: 170 }, { label: "4 pcs box", price: 265, mrp: 320 }] },
-        { id: "s-biscuit", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Classic Butter Biscuits", detail: "200g · eggless", price: 55, mrp: 65, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "200g pack", price: 55, mrp: 65 }, { label: "400g twin", price: 102, mrp: 125 }] },
-
-        // --- Chips & Crisps (8) ---
-        { id: "s-chips", brand: "SoftHour Pantry", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Sea-Salt Kettle Chips", detail: "75g · crisp", price: 60, mrp: 70, img: "./assets/items/s-chips.jpg", vars: [{ label: "75g bag", price: 60, mrp: 70 }, { label: "150g share", price: 110, mrp: 135 }] },
-        { id: "ch-lays-blue", brand: "Lay's", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "India's Magic Masala Chips", detail: "50g · bag", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "90g party", price: 45, mrp: 55 }, { label: "Pack of 3", price: 58, mrp: 75 }] },
-        { id: "ch-lays-yellow", brand: "Lay's", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Classic Salted Potato Chips", detail: "50g · bag", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "90g party", price: 45, mrp: 55 }] },
-        { id: "ch-doritos", brand: "Doritos", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Nacho Cheese Tortilla Chips", detail: "82g · crunch", price: 48, mrp: 55, img: "./assets/items/s-chips.jpg", vars: [{ label: "82g bag", price: 48, mrp: 55 }, { label: "153g share", price: 88, mrp: 105 }] },
-        { id: "ch-pringles", brand: "Pringles", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Sour Cream & Onion Can", detail: "107g · tin", price: 112, mrp: 130, img: "./assets/items/s-chips.jpg", vars: [{ label: "107g can", price: 112, mrp: 130 }, { label: "Original 107g", price: 110, mrp: 125 }] },
-        { id: "ch-kurkure", brand: "Kurkure", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Masala Munch Crunchy Puffs", detail: "75g · pack", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "75g pack", price: 20, mrp: 25 }, { label: "Chilli Chatka", price: 20, mrp: 25 }, { label: "Family 150g", price: 44, mrp: 55 }] },
-        { id: "ch-bingo", brand: "Bingo!", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Mad Angles Achaari Masti", detail: "66g · tangy", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "66g pack", price: 20, mrp: 25 }, { label: "130g big", price: 42, mrp: 50 }] },
-        { id: "ch-tooyumm", brand: "Too Yumm!", cat: "Chips & Crisps", sub: "Baked", veg: true, name: "Baked Multigrain Chips", detail: "80g · peri-peri", price: 38, mrp: 45, img: "./assets/items/s-chips.jpg", vars: [{ label: "Peri-Peri 80g", price: 38, mrp: 45 }, { label: "Dahi Papdi 80g", price: 38, mrp: 45 }] },
-
-        // --- Nuts & Savory (6) ---
-        { id: "s-chilli", brand: "SoftHour Pantry", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Chilli-Lime Roasted Almonds", detail: "90g · spicy", price: 120, mrp: 140, img: "./assets/items/s-chilli.jpg", vars: [{ label: "90g pouch", price: 120, mrp: 140 }, { label: "200g jar", price: 245, mrp: 295 }] },
-        { id: "s-mix", brand: "SoftHour Pantry", cat: "Nuts & Savory", sub: "Trail mix", veg: true, name: "Sweet & Salty Trail Mix", detail: "90g · nuts", price: 90, mrp: 105, img: "./assets/items/s-mix.jpg", vars: [{ label: "90g pouch", price: 90, mrp: 105 }, { label: "200g pouch", price: 185, mrp: 225 }] },
-        { id: "ns-makhana", brand: "Farmley", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Peri-Peri Roasted Makhana", detail: "65g · light", price: 95, mrp: 115, img: "./assets/items/s-mix.jpg", vars: [{ label: "Peri-Peri 65g", price: 95, mrp: 115 }, { label: "Cream & Onion", price: 95, mrp: 115 }] },
-        { id: "ns-cashew", brand: "Happilo", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Salted Roasted Cashews", detail: "100g · W240", price: 155, mrp: 185, img: "./assets/items/s-chilli.jpg", vars: [{ label: "100g pouch", price: 155, mrp: 185 }, { label: "200g jar", price: 295, mrp: 350 }] },
-        { id: "ns-peanuts", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Nut Cracker Masala Peanuts", detail: "200g · pack", price: 52, mrp: 60, img: "./assets/items/s-chilli.jpg", vars: [{ label: "200g pack", price: 52, mrp: 60 }, { label: "400g pack", price: 98, mrp: 115 }] },
-        { id: "ns-popcorn", brand: "4700BC", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Gourmet Caramel Popcorn Tin", detail: "60g · sweet", price: 85, mrp: 99, img: "./assets/items/s-mix.jpg", vars: [{ label: "Caramel 60g", price: 85, mrp: 99 }, { label: "Cheese 60g", price: 80, mrp: 95 }] },
-
-        // --- Instant Food (5) ---
-        { id: "in-maggi", brand: "Maggi", cat: "Instant Food", sub: "Noodles", veg: true, name: "2-Minute Masala Noodles", detail: "Pack of 2", price: 28, mrp: 32, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2-pack", price: 28, mrp: 32 }, { label: "4-pack", price: 54, mrp: 60 }, { label: "Cuppa 70g", price: 52, mrp: 60 }] },
-        { id: "in-ramyun", brand: "Nongshim", cat: "Instant Food", sub: "Noodles", veg: true, name: "Shin Ramyun Spicy Cup", detail: "68g · Korean", price: 115, mrp: 135, img: "./assets/items/t-ginger.jpg", vars: [{ label: "1 cup", price: 115, mrp: 135 }, { label: "2 cups", price: 218, mrp: 270 }] },
-        { id: "in-soup", brand: "Knorr", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Hot & Sour Cup-a-Soup", detail: "4 sachets", price: 48, mrp: 56, img: "./assets/items/t-cham.jpg", vars: [{ label: "Hot & Sour (4)", price: 48, mrp: 56 }, { label: "Sweet Corn (4)", price: 48, mrp: 56 }] },
-        { id: "in-mac", brand: "WickedGud", cat: "Instant Food", sub: "Noodles", veg: true, name: "Creamy Mac & Cheese Cup", detail: "60g · ready 3m", price: 68, mrp: 80, img: "./assets/items/s-mix.jpg", vars: [{ label: "1 cup", price: 68, mrp: 80 }, { label: "2 cups", price: 128, mrp: 160 }] },
-        { id: "in-cocoa", brand: "Cadbury", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Rich Hot Chocolate Mix", detail: "150g · tin", price: 165, mrp: 195, img: "./assets/items/t-tin.jpg", vars: [{ label: "150g tin", price: 165, mrp: 195 }, { label: "3× sachets", price: 65, mrp: 75 }] },
-
-        // --- Pads & Care (7) ---
-        { id: "r-pads", brand: "SoftHour Care", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Unscented Overnight Cotton Pads", detail: "6 pcs · XL+", price: 115, mrp: 130, img: "./assets/items/r-pads.jpg", vars: [{ label: "6 pads", price: 115, mrp: 130 }, { label: "14 pads", price: 245, mrp: 295 }] },
-        { id: "p-whisper", brand: "Whisper", cat: "Pads & Care", sub: "Whisper", veg: false, name: "Ultra Clean XL+ Wings Pads", detail: "15 pads · pack", price: 175, mrp: 199, img: "./assets/items/r-pads.jpg", vars: [{ label: "7 pads", price: 88, mrp: 99 }, { label: "15 pads", price: 175, mrp: 199 }, { label: "30 pads value", price: 325, mrp: 390 }] },
-        { id: "p-stayfree", brand: "Stayfree", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Secure Nights XL All-Night", detail: "14 pads · soft", price: 158, mrp: 185, img: "./assets/items/r-pads.jpg", vars: [{ label: "7 pads", price: 84, mrp: 95 }, { label: "14 pads", price: 158, mrp: 185 }] },
-        { id: "p-plush", brand: "Plush", cat: "Pads & Care", sub: "Cotton", veg: false, name: "100% Pure Cotton Rash-Free Pads", detail: "14 pads · box", price: 255, mrp: 299, img: "./assets/items/r-pads.jpg", vars: [{ label: "14 mixed", price: 255, mrp: 299 }, { label: "28 mixed", price: 475, mrp: 560 }] },
-        { id: "p-nua", brand: "Nua", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Zero-Rash Sanitary Pads Pack", detail: "12 pads · XL", price: 229, mrp: 270, img: "./assets/items/r-pads.jpg", vars: [{ label: "12 XL pads", price: 229, mrp: 270 }, { label: "12 Mixed", price: 215, mrp: 255 }] },
-        { id: "p-carmesi", brand: "Carmesi", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Sensitive All-Natural Pads", detail: "10 pads · pouch", price: 189, mrp: 225, img: "./assets/items/r-pads.jpg", vars: [{ label: "10 Regular", price: 175, mrp: 210 }, { label: "10 XL", price: 189, mrp: 225 }] },
-        { id: "p-tampons", brand: "Pee Safe", cat: "Pads & Care", sub: "Tampons", veg: false, name: "Organic Cotton Tampons", detail: "16 pcs · box", price: 245, mrp: 295, img: "./assets/items/r-pads.jpg", vars: [{ label: "Regular (16)", price: 245, mrp: 295 }, { label: "Super (16)", price: 265, mrp: 315 }] },
-
-        // --- Relief (6) ---
-        { id: "r-patch1", brand: "SoftHour Care", cat: "Relief", sub: "Patches", veg: false, name: "Self-Heating Cramp Patch", detail: "1 pc · ~8 hrs", price: 90, mrp: 110, img: "./assets/items/r-patch1.jpg", vars: [{ label: "1 patch", price: 90, mrp: 110 }, { label: "3 patches", price: 240, mrp: 320 }] },
-        { id: "r-patch2", brand: "Sirona", cat: "Relief", sub: "Patches", veg: false, name: "Feminine Pain Relief Patch Duo", detail: "2 pcs · twin", price: 165, mrp: 220, img: "./assets/items/r-patch2.jpg", vars: [{ label: "2 patches", price: 165, mrp: 220 }, { label: "5 patches box", price: 365, mrp: 499 }] },
-        { id: "r-bottle", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, name: "Mini Hot Water Bottle (Knit)", detail: "500ml · sleeve", price: 240, mrp: 299, img: "./assets/items/r-bottle.jpg", vars: [{ label: "500ml Mini", price: 240, mrp: 299 }, { label: "1L Standard", price: 340, mrp: 420 }] },
-        { id: "rl-rollon", brand: "Nua", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Cramp Comfort Roll-On", detail: "10ml · herbal", price: 199, mrp: 245, img: "./assets/items/r-bottle.jpg", vars: [{ label: "10ml pocket", price: 199, mrp: 245 }] },
-        { id: "rl-balm", brand: "Tiger Balm", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Red Pain Relief Balm", detail: "21ml · jar", price: 120, mrp: 140, img: "./assets/items/t-tin.jpg", vars: [{ label: "Red 21ml", price: 120, mrp: 140 }, { label: "White 21ml", price: 118, mrp: 138 }] },
-        { id: "rl-liners", brand: "Carmesi", cat: "Relief", sub: "Hygiene", veg: false, name: "Intimate Wet Wipes Pack", detail: "10 wipes · mild", price: 89, mrp: 110, img: "./assets/items/r-pads.jpg", vars: [{ label: "10 wipes", price: 89, mrp: 110 }, { label: "30 wipes", price: 225, mrp: 275 }] },
-
-        // --- Tea & Drinks (6) ---
-        { id: "t-cham", brand: "Twinings", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Chamomile Infusion Sachets", detail: "4 bags · calm", price: 75, mrp: 90, img: "./assets/items/t-cham.jpg", vars: [{ label: "4 sachets", price: 75, mrp: 90 }, { label: "10 sachets", price: 175, mrp: 215 }, { label: "25 bags box", price: 385, mrp: 450 }] },
-        { id: "t-ginger", brand: "Girnar", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Ginger-Honey Herbal Tea", detail: "4 bags · warm", price: 80, mrp: 95, img: "./assets/items/t-ginger.jpg", vars: [{ label: "4 bags", price: 80, mrp: 95 }, { label: "10 bags box", price: 185, mrp: 225 }] },
-        { id: "t-tin", brand: "SoftHour Tea", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Hibiscus Mint Loose-Leaf Jar", detail: "Ceramic tin", price: 150, mrp: 180, img: "./assets/items/t-tin.jpg", vars: [{ label: "50g tin", price: 150, mrp: 180 }, { label: "100g refill", price: 265, mrp: 320 }] },
-        { id: "td-tulsi", brand: "Organic India", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Tulsi Ginger Green Tea", detail: "10 bags · box", price: 125, mrp: 150, img: "./assets/items/t-cham.jpg", vars: [{ label: "10 bags", price: 125, mrp: 150 }, { label: "25 bags", price: 235, mrp: 275 }] },
-        { id: "td-coconut", brand: "Paper Boat", cat: "Tea & Drinks", sub: "Hydration", veg: true, name: "Tender Coconut Water", detail: "2× 200ml", price: 80, mrp: 95, img: "./assets/items/t-tin.jpg", vars: [{ label: "2× 200ml", price: 80, mrp: 95 }, { label: "4× 200ml", price: 150, mrp: 190 }] },
-        { id: "td-ors", brand: "Electral", cat: "Tea & Drinks", sub: "Hydration", veg: true, name: "Apple Hydration Drink Pack", detail: "2× 200ml tetra", price: 58, mrp: 68, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2 packs", price: 58, mrp: 68 }, { label: "4 packs", price: 112, mrp: 136 }] },
-
-        // --- Ice Cream (3) ---
-        { id: "ic-brownie", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, name: "Choco Brownie Fudge Tub", detail: "700ml · cold", price: 255, mrp: 299, img: "./assets/items/c-cookie.jpg", vars: [{ label: "100ml cup", price: 65, mrp: 75 }, { label: "700ml tub", price: 255, mrp: 299 }] },
-        { id: "ic-amul", brand: "Amul", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, name: "Belgian Chocolate Tub", detail: "500ml · cold", price: 195, mrp: 225, img: "./assets/items/c-dark.jpg", vars: [{ label: "125ml cup", price: 55, mrp: 65 }, { label: "500ml tub", price: 195, mrp: 225 }] },
-        { id: "ic-london", brand: "London Dairy", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, name: "Cookies & Cream Tub", detail: "500ml · cold", price: 325, mrp: 380, img: "./assets/items/c-praline.jpg", vars: [{ label: "125ml cup", price: 115, mrp: 135 }, { label: "500ml tub", price: 325, mrp: 380 }] },
-
-        // --- Cozy (4) ---
-        { id: "z-socks", brand: "SoftHour Home", cat: "Cozy", sub: "Wear", veg: false, name: "Oatmeal Ribbed Cozy Socks", detail: "Free size · knit", price: 180, mrp: 220, img: "./assets/items/z-socks.jpg", vars: [{ label: "1 pair", price: 180, mrp: 220 }, { label: "2 pairs", price: 330, mrp: 440 }] },
-        { id: "z-scrunchie", brand: "SoftHour Home", cat: "Cozy", sub: "Accessories", veg: false, name: "Blush Satin Hair Scrunchie", detail: "Gentle hold", price: 75, mrp: 99, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "1 scrunchie", price: 75, mrp: 99 }, { label: "Set of 3", price: 195, mrp: 280 }] },
-        { id: "z-sprig", brand: "SoftHour Gift", cat: "Cozy", sub: "Gift finish", veg: false, name: "Dried Chamomile Ribbon Sprig", detail: "Box accent", price: 45, mrp: 55, img: "./assets/items/z-sprig.jpg", vars: [{ label: "1 sprig", price: 45, mrp: 55 }] },
-        { id: "z-lip", brand: "Nivea", cat: "Cozy", sub: "Skincare", veg: false, name: "Berry Shine Lip Balm + Hand Mini", detail: "Twin pocket care", price: 165, mrp: 199, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "Lip balm only", price: 115, mrp: 140 }, { label: "Balm + cream", price: 165, mrp: 199 }] },
-        // --- v15 Extra 16 Products (Total: 80 products) ---
-        { id: "c-toblerone", brand: "Toblerone", cat: "Chocolate", sub: "Imported", veg: true, name: "Swiss Milk Chocolate with Honey", detail: "100g · triangle", price: 185, mrp: 215, img: "./assets/items/c-almond.jpg", vars: [{ label: "50g mini", price: 98, mrp: 115 }, { label: "100g bar", price: 185, mrp: 215 }] },
-        { id: "c-5star", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "5 Star Oreo Bar", detail: "42g · caramel", price: 32, mrp: 40, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 32, mrp: 40 }, { label: "Pack of 4", price: 118, mrp: 150 }] },
-        { id: "c-snickers", brand: "Snickers", cat: "Chocolate", sub: "Nuts", veg: true, name: "Peanut Chocolate Bar", detail: "45g · chewy", price: 45, mrp: 50, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 45, mrp: 50 }, { label: "Pack of 4", price: 165, mrp: 200 }, { label: "Almond 45g", price: 52, mrp: 60 }] },
-        { id: "ck-oreo", brand: "Cadbury Oreo", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Oreo Sandwich Cookies", detail: "120g · pack", price: 35, mrp: 40, img: "./assets/items/c-cookie.jpg", vars: [{ label: "Vanilla 120g", price: 35, mrp: 40 }, { label: "Choco 120g", price: 38, mrp: 45 }, { label: "Family 300g", price: 82, mrp: 95 }] },
-        { id: "ck-lava", brand: "SoftHour Bakery", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Molten Choco Lava Cup", detail: "1 pc · eggless", price: 99, mrp: 120, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 cup", price: 99, mrp: 120 }, { label: "2 cups duo", price: 185, mrp: 240 }] },
-        { id: "ck-granola", brand: "Yoga Bar", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Honey Oats Energy Bar", detail: "38g · fibre", price: 38, mrp: 45, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 38, mrp: 45 }, { label: "Pack of 3", price: 108, mrp: 135 }] },
-        { id: "ch-actii", brand: "Act II", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Instant Butter Popcorn", detail: "90g · pouch", price: 30, mrp: 35, img: "./assets/items/s-mix.jpg", vars: [{ label: "Golden Sizzle", price: 30, mrp: 35 }, { label: "Chilli Surprise", price: 30, mrp: 35 }, { label: "Pack of 3", price: 84, mrp: 105 }] },
-        { id: "ch-cheetos", brand: "Cheetos", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Masala Balls Crunchy Pack", detail: "50g · bag", price: 30, mrp: 35, img: "./assets/items/s-chips.jpg", vars: [{ label: "1 bag", price: 30, mrp: 35 }, { label: "Pack of 2", price: 56, mrp: 70 }] },
-        { id: "ns-bhujia", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Classic Aloo Bhujia Sev", detail: "200g · pack", price: 55, mrp: 65, img: "./assets/items/s-chilli.jpg", vars: [{ label: "200g pack", price: 55, mrp: 65 }, { label: "400g pack", price: 105, mrp: 125 }] },
-        { id: "ns-pbcup", brand: "Pintola", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Peanut Butter Dark Choco Cup", detail: "2 pcs · protein", price: 78, mrp: 95, img: "./assets/items/c-praline.jpg", vars: [{ label: "2 cups", price: 78, mrp: 95 }, { label: "6 cups box", price: 215, mrp: 285 }] },
-        { id: "in-yippee", brand: "Sunfeast", cat: "Instant Food", sub: "Noodles", veg: true, name: "YiPPee! Magic Masala", detail: "2-pack · 140g", price: 28, mrp: 32, img: "./assets/items/t-ginger.jpg", vars: [{ label: "2-pack", price: 28, mrp: 32 }, { label: "4-pack", price: 54, mrp: 60 }] },
-        { id: "in-chai", brand: "Girnar", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Instant Masala Chai Premix", detail: "5 sachets", price: 95, mrp: 115, img: "./assets/items/t-cham.jpg", vars: [{ label: "Cardamom (5)", price: 95, mrp: 115 }, { label: "Masala (10)", price: 175, mrp: 215 }] },
-        { id: "td-coke", brand: "Coca-Cola", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Mini Cola / Sprite Can", detail: "180ml · chilled", price: 25, mrp: 30, img: "./assets/items/t-tin.jpg", vars: [{ label: "Coke 180ml", price: 25, mrp: 30 }, { label: "Sprite 180ml", price: 25, mrp: 30 }, { label: "2× Coke Zero", price: 65, mrp: 80 }] },
-        { id: "td-shake", brand: "Raw Pressery", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Almond Dark Choco Shake", detail: "200ml · dairy-free", price: 65, mrp: 80, img: "./assets/items/c-dark.jpg", vars: [{ label: "200ml bottle", price: 65, mrp: 80 }, { label: "Pack of 2", price: 120, mrp: 160 }] },
-        { id: "z-candle", brand: "SoftHour Home", cat: "Cozy", sub: "Gift finish", veg: false, name: "Scented Soy Mini Candle", detail: "60g · glass jar", price: 195, mrp: 240, img: "./assets/items/t-tin.jpg", vars: [{ label: "Warm Vanilla", price: 195, mrp: 240 }, { label: "Calm Lavender", price: 195, mrp: 240 }] },
-        { id: "z-eyemask", brand: "SoftHour Home", cat: "Cozy", sub: "Wear", veg: false, name: "Weighted Silk Sleep Eye Mask", detail: "Navy / blush", price: 225, mrp: 279, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "Classic Navy", price: 225, mrp: 279 }, { label: "Soft Blush", price: 225, mrp: 279 }] },
-        // --- v16 Extra 20 Products (Total: 100 products across 11 aisles) ---
-        { id: "c-mars", brand: "Mars", cat: "Chocolate", sub: "Imported", veg: true, name: "Caramel Nougat Chocolate Bar", detail: "51g · chewy", price: 50, mrp: 60, img: "./assets/items/c-dark.jpg", vars: [{ label: "51g bar", price: 50, mrp: 60 }, { label: "Pack of 3", price: 140, mrp: 180 }] },
-        { id: "c-bounty", brand: "Bounty", cat: "Chocolate", sub: "Imported", veg: true, name: "Coconut Milk Chocolate Bar", detail: "57g · twin pieces", price: 55, mrp: 65, img: "./assets/items/c-praline.jpg", vars: [{ label: "57g twin", price: 55, mrp: 65 }, { label: "Pack of 3", price: 155, mrp: 195 }] },
-        { id: "c-hershey", brand: "Hershey's", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Kisses Creamy Milk Pouch", detail: "36g · melts", price: 55, mrp: 65, img: "./assets/items/c-praline.jpg", vars: [{ label: "36g pouch", price: 55, mrp: 65 }, { label: "100g share", price: 145, mrp: 175 }] },
-        { id: "c-munch", brand: "Nestlé", cat: "Chocolate", sub: "Nuts", veg: true, name: "Munch Nuts Wafer Bar", detail: "32g · crunchy", price: 25, mrp: 30, img: "./assets/items/c-almond.jpg", vars: [{ label: "32g bar", price: 25, mrp: 30 }, { label: "Pack of 5", price: 115, mrp: 140 }] },
-        { id: "ck-chocopie", brand: "Lotte", cat: "Cookies & Sweet", sub: "Choco-filled", veg: true, name: "Choco Pie Marshmallow Box", detail: "6 pcs · soft", price: 95, mrp: 110, img: "./assets/items/c-cookie.jpg", vars: [{ label: "6 pcs box", price: 95, mrp: 110 }, { label: "12 pcs box", price: 175, mrp: 210 }] },
-        { id: "ck-bourbon", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Bourbon Choco Cream Biscuits", detail: "150g · pack", price: 35, mrp: 40, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "150g pack", price: 35, mrp: 40 }, { label: "300g twin", price: 66, mrp: 80 }] },
-        { id: "ch-makino", brand: "Makino", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Jalapeño Corn Nacho Crisps", detail: "60g · crunch", price: 40, mrp: 45, img: "./assets/items/s-chips.jpg", vars: [{ label: "60g bag", price: 40, mrp: 45 }, { label: "150g party", price: 88, mrp: 105 }] },
-        { id: "ch-stax", brand: "Lay's", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Stax Sour Cream & Onion Can", detail: "100g · stacked", price: 110, mrp: 130, img: "./assets/items/s-chips.jpg", vars: [{ label: "Sour Cream", price: 110, mrp: 130 }, { label: "Cheddar", price: 110, mrp: 130 }] },
-        { id: "ns-moongdal", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Crispy Salted Moong Dal", detail: "200g · namkeen", price: 58, mrp: 68, img: "./assets/items/s-mix.jpg", vars: [{ label: "200g pack", price: 58, mrp: 68 }, { label: "400g pack", price: 110, mrp: 130 }] },
-        { id: "in-cupnoodle", brand: "Nissin", cat: "Instant Food", sub: "Noodles", veg: true, name: "Cup Noodles Masala Ready Cup", detail: "70g · just hot water", price: 50, mrp: 55, img: "./assets/items/t-ginger.jpg", vars: [{ label: "Masala 70g", price: 50, mrp: 55 }, { label: "Spiced Italian", price: 55, mrp: 60 }] },
-        { id: "p-sofy", brand: "Sofy", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Bodyfit Antibacterial XL+ Pads", detail: "15 pcs · deep absorb", price: 145, mrp: 170, img: "./assets/items/r-pads.jpg", vars: [{ label: "15 pcs XL+", price: 145, mrp: 170 }, { label: "30 pcs jumbo", price: 275, mrp: 325 }] },
-        { id: "rl-tummy", brand: "Pee Safe", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Herbal Cramp Relief Massage Oil", detail: "50ml · eucalyptus", price: 175, mrp: 215, img: "./assets/items/r-bottle.jpg", vars: [{ label: "50ml bottle", price: 175, mrp: 215 }, { label: "100ml bottle", price: 320, mrp: 399 }] },
-        { id: "td-coldbrew", brand: "Blue Tokai", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Classic Bold Cold Brew Can", detail: "250ml · lightly sweet", price: 120, mrp: 140, img: "./assets/items/t-tin.jpg", vars: [{ label: "250ml can", price: 120, mrp: 140 }, { label: "Pack of 2", price: 225, mrp: 280 }] },
-        { id: "ic-cornetto", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, name: "Double Chocolate Cornetto", detail: "105ml · waffle cone", price: 45, mrp: 55, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 cone", price: 45, mrp: 55 }, { label: "Pack of 2", price: 85, mrp: 110 }] },
-        { id: "sp-sheetmask", brand: "Garnier", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Hydra Bomb Serum Sheet Mask", detail: "1 sheet · soothing", price: 99, mrp: 115, img: "./assets/items/z-sprig.jpg", vars: [{ label: "Chamomile", price: 99, mrp: 115 }, { label: "Green Tea", price: 99, mrp: 115 }, { label: "Pack of 2", price: 185, mrp: 230 }] },
-        { id: "sp-eyepatch", brand: "Plum", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Cooling Under-Eye Gel Patches", detail: "1 pair · de-puff", price: 145, mrp: 175, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "1 pair", price: 145, mrp: 175 }, { label: "3 pairs", price: 395, mrp: 495 }] },
-        { id: "sp-bathsalt", brand: "Kimirica", cat: "Skincare & Spa", sub: "Bath", veg: false, name: "Lavender Epsom Foot & Bath Salt", detail: "150g · muscle relax", price: 199, mrp: 245, img: "./assets/items/t-tin.jpg", vars: [{ label: "150g pouch", price: 199, mrp: 245 }, { label: "300g jar", price: 365, mrp: 450 }] },
-        { id: "sp-mist", brand: "Forest Essentials", cat: "Skincare & Spa", sub: "Mist", veg: false, name: "Mini Rosewater Face Mist", detail: "50ml · refreshing", price: 245, mrp: 295, img: "./assets/items/z-sprig.jpg", vars: [{ label: "50ml spray", price: 245, mrp: 295 }] },
-        { id: "sp-pillow", brand: "SoftHour Home", cat: "Skincare & Spa", sub: "Mist", veg: false, name: "Calm Lavender Pillow Spray", detail: "50ml · sleep aid", price: 185, mrp: 229, img: "./assets/items/t-cham.jpg", vars: [{ label: "50ml mist", price: 185, mrp: 229 }, { label: "100ml mist", price: 325, mrp: 399 }] },
-        { id: "sp-handcream", brand: "The Body Shop", cat: "Skincare & Spa", sub: "Body", veg: false, name: "Shea Butter Hand Cream", detail: "30ml · rich repair", price: 215, mrp: 260, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "30ml tube", price: 215, mrp: 260 }, { label: "Rose 30ml", price: 215, mrp: 260 }] },
-        // --- v17 Extra 20 Products (Total: 120 products across 12 aisles) ---
-        { id: "bk-croissant", brand: "Bauli", cat: "Bakery & Cakes", sub: "Pastries", veg: true, pop: true, name: "Moonfils Choco Cream Croissant", detail: "45g · soft puff", price: 30, mrp: 35, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 pc choco", price: 30, mrp: 35 }, { label: "Pack of 3", price: 84, mrp: 105 }] },
-        { id: "bk-muffin", brand: "Britannia", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Gobbles Choco Fudge Muffin", detail: "50g · eggless", price: 25, mrp: 30, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 muffin", price: 25, mrp: 30 }, { label: "Pack of 4", price: 92, mrp: 120 }] },
-        { id: "bk-barcake", brand: "Britannia", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Fudge It Chocolate Bar Cake", detail: "130g · sliced", price: 50, mrp: 60, img: "./assets/items/c-dark.jpg", vars: [{ label: "130g loaf", price: 50, mrp: 60 }, { label: "260g family", price: 95, mrp: 120 }] },
-        { id: "bk-cheesecake", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Desserts", cold: true, veg: true, pop: true, name: "Mini Blueberry Cheesecake Jar", detail: "110g · eggless", price: 165, mrp: 199, img: "./assets/items/c-praline.jpg", vars: [{ label: "Blueberry 110g", price: 165, mrp: 199 }, { label: "Biscoff 110g", price: 175, mrp: 210 }] },
-        { id: "bk-tiramisu", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Desserts", cold: true, veg: true, name: "Coffee Tiramisu Cup", detail: "100g · chilled", price: 155, mrp: 190, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 cup", price: 155, mrp: 190 }, { label: "Twin cups", price: 295, mrp: 380 }] },
-        { id: "bk-rusk", brand: "Britannia", cat: "Bakery & Cakes", sub: "Tea-time", veg: true, name: "Toastea Elaichi Milk Rusk", detail: "200g · crisp", price: 42, mrp: 50, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "200g pack", price: 42, mrp: 50 }, { label: "400g pack", price: 78, mrp: 98 }] },
-        { id: "bk-donut", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Pastries", veg: true, name: "Dark Glaze Mini Donuts", detail: "Box of 2", price: 110, mrp: 135, img: "./assets/items/c-cookie.jpg", vars: [{ label: "Box of 2", price: 110, mrp: 135 }, { label: "Box of 4", price: 205, mrp: 270 }] },
-        { id: "bk-walnutcake", brand: "Theobroma Style", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Dense Banana Walnut Tea Cake", detail: "180g · eggless", price: 145, mrp: 175, img: "./assets/items/c-almond.jpg", vars: [{ label: "180g slice", price: 145, mrp: 175 }, { label: "350g loaf", price: 265, mrp: 330 }] },
-        { id: "c-milkybar", brand: "Nestlé", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Milkybar Creamy White Chocolate", detail: "26g · smooth", price: 22, mrp: 25, img: "./assets/items/c-praline.jpg", vars: [{ label: "1 bar", price: 22, mrp: 25 }, { label: "Pack of 4", price: 82, mrp: 100 }] },
-        { id: "c-fuse", brand: "Cadbury", cat: "Chocolate", sub: "Nuts", veg: true, name: "Fuse Peanut & Caramel Bar", detail: "45g · chunky", price: 38, mrp: 45, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 38, mrp: 45 }, { label: "Pack of 3", price: 108, mrp: 135 }] },
-        { id: "ck-jimjam", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Jim Jam Cream Biscuits", detail: "138g · jam top", price: 36, mrp: 42, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "138g pack", price: 36, mrp: 42 }, { label: "Pack of 2", price: 68, mrp: 84 }] },
-        { id: "ck-goodday", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Good Day Cashew Cookies", detail: "200g · butter", price: 42, mrp: 50, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "Cashew 200g", price: 42, mrp: 50 }, { label: "Choco-chip 200g", price: 45, mrp: 55 }] },
-        { id: "ch-puffcorn", brand: "Kurkure", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Yummy Cheese Puffcorn", detail: "52g · melts", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "1 bag", price: 20, mrp: 25 }, { label: "Pack of 3", price: 56, mrp: 75 }] },
-        { id: "ns-trail", brand: "Happilo", cat: "Nuts & Savory", sub: "Trail mix", veg: true, name: "Healthy Berry & Nut Mix", detail: "200g · resealable", price: 189, mrp: 235, img: "./assets/items/s-mix.jpg", vars: [{ label: "100g pouch", price: 105, mrp: 130 }, { label: "200g pouch", price: 189, mrp: 235 }] },
-        { id: "in-pasta", brand: "Maggi", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Pazzta Cheese Macaroni", detail: "75g · 5 mins", price: 32, mrp: 38, img: "./assets/items/t-ginger.jpg", vars: [{ label: "Cheese 75g", price: 32, mrp: 38 }, { label: "Masala Penne", price: 32, mrp: 38 }] },
-        { id: "p-azahr", brand: "Azah", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Organic Cotton Ultra-Soft Pads", detail: "15 pcs · rash-free", price: 210, mrp: 249, img: "./assets/items/r-pads.jpg", vars: [{ label: "15 pcs L", price: 210, mrp: 249 }, { label: "15 pcs XL", price: 225, mrp: 265 }] },
-        { id: "rl-heatingpad", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, pop: true, name: "Velvet Electric Heating Pad", detail: "Rechargeable · pouch", price: 349, mrp: 449, img: "./assets/items/r-bottle.jpg", vars: [{ label: "Classic Navy", price: 349, mrp: 449 }, { label: "Plush Charcoal", price: 369, mrp: 469 }] },
-        { id: "td-greentea", brand: "Tetley", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Lemon & Honey Green Tea", detail: "10 bags · light", price: 78, mrp: 95, img: "./assets/items/t-cham.jpg", vars: [{ label: "10 bags", price: 78, mrp: 95 }, { label: "25 bags", price: 165, mrp: 199 }] },
-        { id: "ic-baskin", brand: "Baskin Robbins", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, pop: true, name: "Cotton Candy / Chocoholic Tub", detail: "125ml · single cup", price: 105, mrp: 125, img: "./assets/items/c-praline.jpg", vars: [{ label: "Cotton Candy", price: 105, mrp: 125 }, { label: "Chocoholic", price: 115, mrp: 135 }] },
-        { id: "sp-lipscrub", brand: "mCaffeine", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Choco Lip Scrub + Balm Duo", detail: "12g · smoothing", price: 185, mrp: 229, img: "./assets/items/c-dark.jpg", vars: [{ label: "Scrub only", price: 115, mrp: 145 }, { label: "Scrub + Balm", price: 185, mrp: 229 }] },
-        // --- v20 Extra 20 Products (Total: 140 products across 12 aisles) ---
-        { id: "c-perk", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Perk Crisp Wafer Chocolate", detail: "28g · light crunch", price: 20, mrp: 25, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 20, mrp: 25 }, { label: "Pack of 5", price: 92, mrp: 120 }] },
-        { id: "c-galaxy", brand: "Galaxy", cat: "Chocolate", sub: "Imported", veg: true, pop: true, name: "Smooth Milk Chocolate Bar", detail: "56g · silky", price: 70, mrp: 85, img: "./assets/items/c-praline.jpg", vars: [{ label: "56g bar", price: 70, mrp: 85 }, { label: "110g bar", price: 135, mrp: 165 }] },
-        { id: "c-gems", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Gems Colourful Choco Pouch", detail: "40g · fun crunch", price: 30, mrp: 35, img: "./assets/items/c-praline.jpg", vars: [{ label: "40g pouch", price: 30, mrp: 35 }, { label: "79g jar", price: 65, mrp: 75 }] },
-        { id: "ck-littlehearts", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Little Hearts Sugar Biscuits", detail: "75g · puff", price: 25, mrp: 30, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "75g pack", price: 25, mrp: 30 }, { label: "Pack of 3", price: 70, mrp: 90 }] },
-        { id: "ck-chococake", brand: "Sunfeast", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Bounce Choco Twist Cream", detail: "120g · bite", price: 28, mrp: 35, img: "./assets/items/c-cookie.jpg", vars: [{ label: "120g pack", price: 28, mrp: 35 }, { label: "Twin pack", price: 54, mrp: 70 }] },
-        { id: "ch-unclechipps", brand: "Uncle Chipps", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Spicy Treat Potato Chips", detail: "50g · classic", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "Pack of 3", price: 56, mrp: 75 }] },
-        { id: "ch-kettle", brand: "Kettle Studio", cat: "Chips & Crisps", sub: "Salted", veg: true, pop: true, name: "Mature Cheddar & Red Onion", detail: "113g · gourmet", price: 99, mrp: 120, img: "./assets/items/s-chips.jpg", vars: [{ label: "45g bag", price: 45, mrp: 55 }, { label: "113g share", price: 99, mrp: 120 }] },
-        { id: "ns-pistachio", brand: "Farmley", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Roasted Salted Pistachios", detail: "100g · in-shell", price: 185, mrp: 229, img: "./assets/items/s-chilli.jpg", vars: [{ label: "100g pack", price: 185, mrp: 229 }, { label: "200g pack", price: 349, mrp: 440 }] },
-        { id: "ns-khatta", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Khatta Meetha Mix Namkeen", detail: "200g · sweet-tangy", price: 50, mrp: 60, img: "./assets/items/s-mix.jpg", vars: [{ label: "200g pack", price: 50, mrp: 60 }, { label: "400g pack", price: 95, mrp: 115 }] },
-        { id: "in-buldak", brand: "Samyang", cat: "Instant Food", sub: "Noodles", veg: true, pop: true, name: "Carbonara Buldak Cup Noodles", detail: "80g · creamy spicy", price: 165, mrp: 199, img: "./assets/items/t-ginger.jpg", vars: [{ label: "Carbonara cup", price: 165, mrp: 199 }, { label: "Cheese pouch", price: 145, mrp: 175 }] },
-        { id: "in-oatmeal", brand: "Quaker", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Homestyle Masala Oats Cup", detail: "40g · 3 mins", price: 35, mrp: 42, img: "./assets/items/t-cham.jpg", vars: [{ label: "40g cup", price: 35, mrp: 42 }, { label: "Pack of 3", price: 99, mrp: 126 }] },
-        { id: "p-panty", brand: "Carefree", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Breathe Aloe Panty Liners", detail: "20 pcs · daily fresh", price: 135, mrp: 160, img: "./assets/items/r-pads.jpg", vars: [{ label: "20 liners", price: 135, mrp: 160 }, { label: "40 liners", price: 255, mrp: 310 }] },
-        { id: "rl-vicks", brand: "Vicks", cat: "Relief", sub: "Balm & Oil", veg: false, name: "VapoRub Soothing Mini Jar", detail: "25ml · eucalyptus", price: 92, mrp: 110, img: "./assets/items/r-patch1.jpg", vars: [{ label: "25ml jar", price: 92, mrp: 110 }, { label: "50ml jar", price: 165, mrp: 199 }] },
-        { id: "rl-gelbag", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, name: "Microwave Warm Grain Compress", detail: "Reusable · lavender", price: 295, mrp: 379, img: "./assets/items/r-bottle.jpg", vars: [{ label: "Lavender fill", price: 295, mrp: 379 }, { label: "Unscented", price: 279, mrp: 359 }] },
-        { id: "td-hotchoco", brand: "Hershey's", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Chocolate Flavoured Milkshake", detail: "180ml · chilled", price: 35, mrp: 42, img: "./assets/items/c-dark.jpg", vars: [{ label: "180ml pack", price: 35, mrp: 42 }, { label: "Pack of 3", price: 98, mrp: 126 }] },
-        { id: "td-matcha", brand: "Vahdam", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Mint Matcha / Earl Grey Sachets", detail: "10 bags · calm lift", price: 145, mrp: 185, img: "./assets/items/t-cham.jpg", vars: [{ label: "Earl Grey (10)", price: 145, mrp: 185 }, { label: "Turmeric Latte", price: 165, mrp: 210 }] },
-        { id: "ic-magnum", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, pop: true, name: "Magnum Almond Ice Cream Bar", detail: "80ml · Belgian coat", price: 85, mrp: 99, img: "./assets/items/c-almond.jpg", vars: [{ label: "Almond 80ml", price: 85, mrp: 99 }, { label: "Truffle 80ml", price: 85, mrp: 99 }] },
-        { id: "z-clawclip", brand: "SoftHour Home", cat: "Cozy", sub: "Accessories", veg: false, name: "Matte Tortoiseshell Claw Clip", detail: "Large · no-snag", price: 115, mrp: 149, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "1 large clip", price: 115, mrp: 149 }, { label: "Duo set", price: 199, mrp: 280 }] },
-        { id: "sp-cleanser", brand: "Dot & Key", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Mini Cica Soothing Gel Mask", detail: "25g · cooling", price: 165, mrp: 199, img: "./assets/items/z-sprig.jpg", vars: [{ label: "25g mini", price: 165, mrp: 199 }, { label: "60g jar", price: 345, mrp: 420 }] },
-        { id: "bk-waffle", brand: "Belgian Waffle", cat: "Bakery & Cakes", sub: "Desserts", veg: true, name: "Triple Choco Crispy Waffle Pack", detail: "1 pc · eggless", price: 149, mrp: 180, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 waffle", price: 149, mrp: 180 }, { label: "2 waffles", price: 279, mrp: 360 }] },
-        // --- v24 Extra 20 Products (Total: 160 products across 13 aisles) ---
-        { id: "fk-roses", brand: "SoftHour Florals", cat: "Flowers & Keepsakes", sub: "Bouquets", veg: false, pop: true, name: "Fresh Mini Red Rose Bouquet", detail: "3 stems · kraft wrap", price: 185, mrp: 229, img: "./assets/items/z-sprig.jpg", vars: [{ label: "3 stems mini", price: 185, mrp: 229 }, { label: "6 stems classic", price: 325, mrp: 399 }] },
-        { id: "fk-sunflower", brand: "SoftHour Florals", cat: "Flowers & Keepsakes", sub: "Bouquets", veg: false, name: "Single Bright Sunflower Stem", detail: "Ribbon-tied", price: 125, mrp: 155, img: "./assets/items/z-sprig.jpg", vars: [{ label: "1 stem", price: 125, mrp: 155 }, { label: "2 stems duo", price: 229, mrp: 290 }] },
-        { id: "fk-polaroid", brand: "SoftHour Keepsakes", cat: "Flowers & Keepsakes", sub: "Cards", veg: false, pop: true, name: "Mini Blank Polaroid Photo Card", detail: "Set of 2 · matte", price: 65, mrp: 85, img: "./assets/items/t-cham.jpg", vars: [{ label: "2 frame cards", price: 65, mrp: 85 }, { label: "5 frame pack", price: 139, mrp: 180 }] },
-        { id: "fk-waxseal", brand: "SoftHour Keepsakes", cat: "Flowers & Keepsakes", sub: "Cards", veg: false, name: "Gold Wax Seal Gift Envelope", detail: "Brass emblem", price: 55, mrp: 75, img: "./assets/items/z-sprig.jpg", vars: [{ label: "Navy envelope", price: 55, mrp: 75 }, { label: "Ivory envelope", price: 55, mrp: 75 }] },
-        { id: "fk-plushbear", brand: "SoftHour Home", cat: "Flowers & Keepsakes", sub: "Plush", veg: false, name: "Pocket Oat Teddy Keychain", detail: "12cm · soft fleece", price: 199, mrp: 249, img: "./assets/items/z-socks.jpg", vars: [{ label: "12cm oat", price: 199, mrp: 249 }, { label: "18cm hug", price: 325, mrp: 399 }] },
-        { id: "fk-sachet", brand: "SoftHour Home", cat: "Flowers & Keepsakes", sub: "Scent", veg: false, name: "Dried Lavender Wardrobe Sachet", detail: "Cotton pouch", price: 95, mrp: 125, img: "./assets/items/t-cham.jpg", vars: [{ label: "1 pouch", price: 95, mrp: 125 }, { label: "Pair of 2", price: 175, mrp: 240 }] },
-        { id: "c-moments", brand: "Ferrero", cat: "Chocolate", sub: "Nuts", veg: true, name: "Ferrero Moments Gift Pack", detail: "8 pcs · hazelnut", price: 165, mrp: 199, img: "./assets/items/c-praline.jpg", vars: [{ label: "8 pcs box", price: 165, mrp: 199 }, { label: "16 pcs box", price: 299, mrp: 375 }] },
-        { id: "c-crispello", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Crispello Crispy Wafer Bar", detail: "35g · snap", price: 35, mrp: 42, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 35, mrp: 42 }, { label: "Pack of 4", price: 128, mrp: 160 }] },
-        { id: "ck-parleg", brand: "Parle", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Parle-G Gold Milk Biscuits", detail: "250g · comfort", price: 30, mrp: 35, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "250g pack", price: 30, mrp: 35 }, { label: "500g pack", price: 58, mrp: 68 }] },
-        { id: "ch-tedhe", brand: "Bingo!", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Tedhe Medhe Masala Sticks", detail: "82g · tangy", price: 20, mrp: 25, img: "./assets/items/s-chilli.jpg", vars: [{ label: "1 bag", price: 20, mrp: 25 }, { label: "Pack of 3", price: 56, mrp: 75 }] },
-        { id: "ch-sev", brand: "Balaji", cat: "Chips & Crisps", sub: "Salted", veg: true, name: "Ratlami Sev Crunch Pack", detail: "180g · crisp", price: 42, mrp: 50, img: "./assets/items/s-mix.jpg", vars: [{ label: "180g pack", price: 42, mrp: 50 }, { label: "360g pack", price: 80, mrp: 98 }] },
-        { id: "ns-chana", brand: "Farmley", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Tangy Roasted Chickpea Mix", detail: "150g · protein", price: 95, mrp: 118, img: "./assets/items/s-mix.jpg", vars: [{ label: "150g pouch", price: 95, mrp: 118 }, { label: "300g pouch", price: 175, mrp: 225 }] },
-        { id: "in-kimchi", brand: "Knorr", cat: "Instant Food", sub: "Noodles", veg: true, name: "Korean Ramen Jjajangmyeon", detail: "90g · thick sauce", price: 65, mrp: 78, img: "./assets/items/t-ginger.jpg", vars: [{ label: "1 pouch", price: 65, mrp: 78 }, { label: "Pack of 2", price: 122, mrp: 156 }] },
-        { id: "p-nua-heat", brand: "Nua", cat: "Pads & Care", sub: "Overnight", veg: false, name: "Period Care Cramp Patch + Liner", detail: "Combo mini", price: 185, mrp: 220, img: "./assets/items/r-pads.jpg", vars: [{ label: "3 patches + 4", price: 185, mrp: 220 }, { label: "6 patches + 8", price: 345, mrp: 420 }] },
-        { id: "rl-amrutanjan", brand: "Amrutanjan", cat: "Relief", sub: "Balm & Oil", veg: false, name: "Back & Body Comfy Roll-On", detail: "10ml · fast relief", price: 99, mrp: 120, img: "./assets/items/r-patch1.jpg", vars: [{ label: "10ml roll-on", price: 99, mrp: 120 }, { label: "Pack of 2", price: 185, mrp: 240 }] },
-        { id: "td-amulkool", brand: "Amul", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Kool Kesar / Badam Milk", detail: "180ml · chilled", price: 25, mrp: 30, img: "./assets/items/t-tin.jpg", vars: [{ label: "Kesar 180ml", price: 25, mrp: 30 }, { label: "Rose 180ml", price: 25, mrp: 30 }, { label: "Pack of 3", price: 70, mrp: 90 }] },
-        { id: "td-sleepyowl", brand: "Sleepy Owl", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Hazelnut Cold Brew Bottle", detail: "200ml · ready sip", price: 110, mrp: 130, img: "./assets/items/t-tin.jpg", vars: [{ label: "Classic 200ml", price: 110, mrp: 130 }, { label: "Hazelnut 200ml", price: 115, mrp: 135 }] },
-        { id: "ic-epigamia", brand: "Epigamia", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, name: "Wild Raspberry Yogurt Cup", detail: "85g · chilled", price: 55, mrp: 65, img: "./assets/items/c-praline.jpg", vars: [{ label: "Raspberry 85g", price: 55, mrp: 65 }, { label: "Belgian Choco", price: 60, mrp: 72 }] },
-        { id: "sp-plix", brand: "Plix", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Pineapple Glow Clay Mask Mini", detail: "25g · gentle", price: 145, mrp: 179, img: "./assets/items/z-sprig.jpg", vars: [{ label: "25g mini", price: 145, mrp: 179 }, { label: "50g jar", price: 265, mrp: 325 }] },
-        { id: "bk-browniemini", brand: "Theobroma Style", cat: "Bakery & Cakes", sub: "Desserts", veg: true, name: "Walnut Brownie Single Slice", detail: "85g · fudgy", price: 115, mrp: 139, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 slice", price: 115, mrp: 139 }, { label: "Box of 2", price: 215, mrp: 278 }] },
-        // --- v28 Extra 20 Products (Total: 180 products across 14 aisles) ---
-        { id: "hw-fastup", brand: "Fast&Up", cat: "Hydration & Wellness", sub: "Electrolytes", veg: true, pop: true, name: "Reload Berry Hydration Tube", detail: "10 effervescent tabs", price: 145, mrp: 175, img: "./assets/items/t-tin.jpg", vars: [{ label: "Berry (10 tabs)", price: 145, mrp: 175 }, { label: "Lime (10 tabs)", price: 145, mrp: 175 }] },
-        { id: "hw-liquidiv", brand: "Gatorade", cat: "Hydration & Wellness", sub: "Electrolytes", cold: true, veg: true, name: "Blue Bolt Electrolyte Drink", detail: "250ml · chilled", price: 35, mrp: 45, img: "./assets/items/t-tin.jpg", vars: [{ label: "250ml bottle", price: 35, mrp: 45 }, { label: "Pack of 2", price: 66, mrp: 90 }] },
-        { id: "hw-lozenge", brand: "Strepsils", cat: "Hydration & Wellness", sub: "Soothing", veg: true, name: "Honey & Lemon Throat Drops", detail: "8 lozenges strip", price: 28, mrp: 35, img: "./assets/items/t-cham.jpg", vars: [{ label: "1 strip (8)", price: 28, mrp: 35 }, { label: "2 strips (16)", price: 52, mrp: 70 }] },
-        { id: "hw-gummy", brand: "Nyumi", cat: "Hydration & Wellness", sub: "Wellness", veg: true, pop: true, name: "Restful Sleep Chamomile Gummies", detail: "10 pcs trial pack", price: 215, mrp: 265, img: "./assets/items/z-sprig.jpg", vars: [{ label: "10 gummies", price: 215, mrp: 265 }, { label: "30 gummies jar", price: 525, mrp: 650 }] },
-        { id: "hw-gingerchew", brand: "Veda5", cat: "Hydration & Wellness", sub: "Soothing", veg: true, name: "Soft Ginger Honey Comfort Chews", detail: "15 pieces pouch", price: 95, mrp: 120, img: "./assets/items/t-ginger.jpg", vars: [{ label: "15 chews", price: 95, mrp: 120 }, { label: "30 chews", price: 175, mrp: 240 }] },
-        { id: "hw-yakult", brand: "Yakult", cat: "Hydration & Wellness", sub: "Probiotic", cold: true, veg: true, name: "Probiotic Light Cultured Drink", detail: "Pack of 5 × 65ml", price: 85, mrp: 99, img: "./assets/items/t-tin.jpg", vars: [{ label: "5-pack Classic", price: 85, mrp: 99 }, { label: "5-pack Light", price: 90, mrp: 105 }] },
-        { id: "hw-vitwater", brand: "Raw Pressery", cat: "Hydration & Wellness", sub: "Electrolytes", cold: true, veg: true, name: "Fresh Valencia Orange Juice", detail: "250ml · cold-pressed", price: 85, mrp: 105, img: "./assets/items/t-tin.jpg", vars: [{ label: "250ml bottle", price: 85, mrp: 105 }, { label: "Pack of 2", price: 160, mrp: 210 }] },
-        { id: "hw-vedica", brand: "Bisleri", cat: "Hydration & Wellness", sub: "Electrolytes", cold: true, veg: true, name: "Vedica Himalayan Spring Water", detail: "500ml · mineral", price: 30, mrp: 35, img: "./assets/items/t-tin.jpg", vars: [{ label: "500ml bottle", price: 30, mrp: 35 }, { label: "1L bottle", price: 55, mrp: 65 }] },
-        { id: "c-hershey-dark", brand: "Hershey's", cat: "Chocolate", sub: "Dark", veg: true, name: "Exotic Dark Raspberry & Goji", detail: "100g · pouch", price: 165, mrp: 199, img: "./assets/items/c-dark.jpg", vars: [{ label: "100g pouch", price: 165, mrp: 199 }, { label: "Almond 100g", price: 165, mrp: 199 }] },
-        { id: "c-kinder", brand: "Kinder", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Kinder Bueno Crispy Hazelnut", detail: "43g · twin bar", price: 70, mrp: 85, img: "./assets/items/c-praline.jpg", vars: [{ label: "1 twin bar", price: 70, mrp: 85 }, { label: "Pack of 3", price: 199, mrp: 255 }] },
-        { id: "ck-mcvities", brand: "McVitie's", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Dark Chocolate Digestive Pack", detail: "100g · wheat", price: 48, mrp: 60, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "100g pack", price: 48, mrp: 60 }, { label: "200g pack", price: 90, mrp: 115 }] },
-        { id: "ch-lays-cream", brand: "Lay's", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "American Style Cream & Onion", detail: "50g · crisp", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "90g party", price: 48, mrp: 55 }] },
-        { id: "ns-dates", brand: "Lion", cat: "Nuts & Savory", sub: "Light", veg: true, name: "Seedless Soft Arabian Dates", detail: "250g · iron-rich", price: 125, mrp: 155, img: "./assets/items/s-mix.jpg", vars: [{ label: "250g box", price: 125, mrp: 155 }, { label: "500g box", price: 235, mrp: 295 }] },
-        { id: "in-poha", brand: "MTR", cat: "Instant Food", sub: "Warm cup", veg: true, name: "3-Minute Magic Masala Poha Cup", detail: "60g · hot water", price: 38, mrp: 45, img: "./assets/items/t-cham.jpg", vars: [{ label: "Poha 60g", price: 38, mrp: 45 }, { label: "Upma 60g", price: 38, mrp: 45 }] },
-        { id: "p-sirona-cup", brand: "Sirona", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Discreet Disposal Sanitary Bags", detail: "30 pcs · fragrant", price: 120, mrp: 149, img: "./assets/items/r-pads.jpg", vars: [{ label: "30 bags", price: 120, mrp: 149 }, { label: "60 bags", price: 225, mrp: 289 }] },
-        { id: "rl-eyecompress", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, name: "Self-Heating Steam Eye Mask", detail: "Pack of 2 · rose", price: 165, mrp: 199, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "2 masks", price: 165, mrp: 199 }, { label: "5 masks box", price: 365, mrp: 475 }] },
-        { id: "td-roohafza", brand: "Paper Boat", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Aamras / Lychee Fruit Drink", detail: "250ml · chilled", price: 32, mrp: 38, img: "./assets/items/t-tin.jpg", vars: [{ label: "Aamras 250ml", price: 32, mrp: 38 }, { label: "Lychee 250ml", price: 32, mrp: 38 }] },
-        { id: "ic-feast", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, name: "Choco Feast Crunch Ice Bar", detail: "70ml · classic", price: 35, mrp: 42, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 35, mrp: 42 }, { label: "Pack of 2", price: 66, mrp: 84 }] },
-        { id: "sp-momsco", brand: "The Moms Co.", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Natural Lip Balm Vanilla Bean", detail: "5g · shea butter", price: 145, mrp: 179, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "Vanilla 5g", price: 145, mrp: 179 }, { label: "Rose 5g", price: 145, mrp: 179 }] },
-        { id: "bk-cinnabon", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Pastries", veg: true, name: "Warm Cinnamon Sugar Roll", detail: "1 pc · eggless", price: 125, mrp: 155, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 roll", price: 125, mrp: 155 }, { label: "Box of 2", price: 235, mrp: 310 }] }
+        {"id":"c-dark","brand":"Amul","cat":"Chocolate","sub":"Dark","veg":true,"name":"Amul Single-Origin Dark 70%","detail":"65g · bar","price":140,"mrp":160,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"65g bar","price":140,"mrp":160},{"label":"130g twin","price":265,"mrp":320}]},
+        {"id":"c-silk","brand":"Cadbury","cat":"Chocolate","sub":"Silk","veg":true,"name":"Dairy Milk Silk","detail":"60g · bar","price":85,"mrp":95,"img":"./assets/items/real-silk.jpg","vars":[{"label":"60g bar","price":85,"mrp":95},{"label":"150g big","price":195,"mrp":220}]},
+        {"id":"c-silk-oreo","brand":"Cadbury","cat":"Chocolate","sub":"Silk","veg":true,"name":"Dairy Milk Silk Oreo","detail":"60g · crunch","price":90,"mrp":100,"img":"./assets/items/real-silk.jpg","vars":[{"label":"60g bar","price":90,"mrp":100},{"label":"130g big","price":190,"mrp":215}]},
+        {"id":"c-silk-bubbly","brand":"Cadbury","cat":"Chocolate","sub":"Silk","veg":true,"name":"Dairy Milk Silk Bubbly","detail":"50g · airy","price":85,"mrp":95,"img":"./assets/items/real-silk.jpg","vars":[{"label":"50g bar","price":85,"mrp":95},{"label":"120g big","price":185,"mrp":210}]},
+        {"id":"c-amul-55","brand":"Amul","cat":"Chocolate","sub":"Dark","veg":true,"name":"Amul Dark Chocolate 55%","detail":"150g · bar","price":135,"mrp":150,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"150g bar","price":135,"mrp":150},{"label":"2× 150g","price":255,"mrp":300}]},
+        {"id":"c-amul-75","brand":"Amul","cat":"Chocolate","sub":"Dark","veg":true,"name":"Amul Bitter Chocolate 75%","detail":"150g · intense","price":155,"mrp":175,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"150g bar","price":155,"mrp":175},{"label":"2× 150g","price":295,"mrp":350}]},
+        {"id":"c-lindt","brand":"Lindt","cat":"Chocolate","sub":"Imported","veg":true,"name":"Excellence 70% Cocoa Dark","detail":"100g · Swiss","price":425,"mrp":495,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"100g bar","price":425,"mrp":495}]},
+        {"id":"c-bournville","brand":"Cadbury","cat":"Chocolate","sub":"Dark","veg":true,"name":"Bournville Cranberry Dark","detail":"80g · fruit","price":115,"mrp":130,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"80g bar","price":115,"mrp":130},{"label":"Rich Cocoa 80g","price":110,"mrp":125}]},
+        {"id":"c-kitkat","brand":"Nestlé","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"KitKat 4-Finger Wafer","detail":"38.5g · crisp","price":35,"mrp":40,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":35,"mrp":40},{"label":"Pack of 4","price":135,"mrp":160},{"label":"Share Bag 12","price":210,"mrp":245}]},
+        {"id":"c-ferrero","brand":"Ferrero","cat":"Chocolate","sub":"Imported","veg":true,"name":"Ferrero Rocher Hazelnut","detail":"4 pcs · gift box","price":175,"mrp":199,"img":"./assets/items/real-ferrero.jpg","vars":[{"label":"4 pcs","price":175,"mrp":199},{"label":"16 pcs box","price":549,"mrp":625}]},
+        {"id":"c-praline","brand":"Ferrero","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Ferrero Rocher Hazelnut Bar","detail":"70g · smooth","price":110,"mrp":125,"img":"./assets/items/real-ferrero.jpg","vars":[{"label":"70g bar","price":110,"mrp":125},{"label":"140g twin","price":210,"mrp":250}]},
+        {"id":"c-almond","brand":"The Whole Truth","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Cocoa Almond Date Bar","detail":"52g · no sugar","price":85,"mrp":95,"img":"./assets/items/c-almond.jpg","vars":[{"label":"1 bar (52g)","price":85,"mrp":95},{"label":"Pack of 3","price":235,"mrp":285}]},
+        {"id":"c-cookie","brand":"Theobroma","cat":"Cookies & Sweet","sub":"Bakery","veg":true,"name":"Choc-Chip Bakery Cookies","detail":"2 pcs · eggless","price":95,"mrp":110,"img":"./assets/items/c-cookie.jpg","vars":[{"label":"2 pcs","price":95,"mrp":110},{"label":"4 pcs box","price":175,"mrp":220}]},
+        {"id":"ck-biscoff","brand":"Lotus","cat":"Cookies & Sweet","sub":"Imported","veg":true,"name":"Lotus Biscoff Caramelised Biscuits","detail":"125g · pack","price":195,"mrp":235,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"125g pack","price":195,"mrp":235},{"label":"250g pack","price":365,"mrp":425}]},
+        {"id":"ck-darkfantasy","brand":"Sunfeast","cat":"Cookies & Sweet","sub":"Choco-filled","veg":true,"name":"Dark Fantasy Choco Fills","detail":"75g · 6 pcs","price":42,"mrp":50,"img":"./assets/items/real-oreo.jpg","vars":[{"label":"6 pcs (75g)","price":42,"mrp":50},{"label":"24 pcs box","price":145,"mrp":180}]},
+        {"id":"ck-hideseek","brand":"Parle","cat":"Cookies & Sweet","sub":"Choco-filled","veg":true,"name":"Hide & Seek Choco Chip","detail":"120g · pack","price":38,"mrp":45,"img":"./assets/items/real-oreo.jpg","vars":[{"label":"120g pack","price":38,"mrp":45},{"label":"200g family","price":62,"mrp":75}]},
+        {"id":"ck-nutella","brand":"Ferrero","cat":"Cookies & Sweet","sub":"Spreads","veg":true,"name":"Nutella Hazelnut Spread Jar","detail":"180g · mini","price":215,"mrp":250,"img":"./assets/items/real-nutella.jpg","vars":[{"label":"180g jar","price":215,"mrp":250},{"label":"350g jar","price":375,"mrp":430}]},
+        {"id":"ck-brownie","brand":"Theobroma","cat":"Cookies & Sweet","sub":"Bakery","veg":true,"name":"Overload Fudge Brownie Bites","detail":"2 pcs · eggless","price":145,"mrp":170,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"2 pcs","price":145,"mrp":170},{"label":"4 pcs box","price":265,"mrp":320}]},
+        {"id":"s-biscuit","brand":"Britannia","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Classic Butter Biscuits","detail":"200g · eggless","price":55,"mrp":65,"img":"./assets/items/s-biscuit.jpg","vars":[{"label":"200g pack","price":55,"mrp":65},{"label":"400g twin","price":102,"mrp":125}]},
+        {"id":"s-chips","brand":"Kettle Studio","cat":"Chips & Crisps","sub":"Salted","veg":true,"name":"Himalayan Pink Salt Kettle Chips","detail":"75g · crisp","price":60,"mrp":70,"img":"./assets/items/real-lays-yellow.jpg","vars":[{"label":"75g bag","price":60,"mrp":70},{"label":"150g share","price":110,"mrp":135}]},
+        {"id":"ch-lays-blue","brand":"Lay's","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"India's Magic Masala Chips","detail":"50g · bag","price":20,"mrp":25,"img":"./assets/items/real-lays-blue.jpg","vars":[{"label":"50g bag","price":20,"mrp":25},{"label":"90g party","price":45,"mrp":55},{"label":"Pack of 3","price":58,"mrp":75}]},
+        {"id":"ch-lays-yellow","brand":"Lay's","cat":"Chips & Crisps","sub":"Salted","veg":true,"name":"Classic Salted Potato Chips","detail":"50g · bag","price":20,"mrp":25,"img":"./assets/items/real-lays-yellow.jpg","vars":[{"label":"50g bag","price":20,"mrp":25},{"label":"90g party","price":45,"mrp":55}]},
+        {"id":"ch-doritos","brand":"Doritos","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"Nacho Cheese Tortilla Chips","detail":"82g · crunch","price":48,"mrp":55,"img":"./assets/items/real-doritos.jpg","vars":[{"label":"82g bag","price":48,"mrp":55},{"label":"153g share","price":88,"mrp":105}]},
+        {"id":"ch-pringles","brand":"Pringles","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"Sour Cream & Onion Can","detail":"107g · tin","price":112,"mrp":130,"img":"./assets/items/real-pringles.jpg","vars":[{"label":"107g can","price":112,"mrp":130},{"label":"Original 107g","price":110,"mrp":125}]},
+        {"id":"ch-kurkure","brand":"Kurkure","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"Masala Munch Crunchy Puffs","detail":"75g · pack","price":20,"mrp":25,"img":"./assets/items/real-lays-blue.jpg","vars":[{"label":"75g pack","price":20,"mrp":25},{"label":"Chilli Chatka","price":20,"mrp":25},{"label":"Family 150g","price":44,"mrp":55}]},
+        {"id":"ch-bingo","brand":"Bingo!","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"Mad Angles Achaari Masti","detail":"66g · tangy","price":20,"mrp":25,"img":"./assets/items/real-lays-blue.jpg","vars":[{"label":"66g pack","price":20,"mrp":25},{"label":"130g big","price":42,"mrp":50}]},
+        {"id":"ch-tooyumm","brand":"Too Yumm!","cat":"Chips & Crisps","sub":"Baked","veg":true,"name":"Baked Multigrain Chips","detail":"80g · peri-peri","price":38,"mrp":45,"img":"./assets/items/s-chips.jpg","vars":[{"label":"Peri-Peri 80g","price":38,"mrp":45},{"label":"Dahi Papdi 80g","price":38,"mrp":45}]},
+        {"id":"s-chilli","brand":"Happilo","cat":"Nuts & Savory","sub":"Roasted","veg":true,"name":"Chilli-Lime Roasted Almonds","detail":"90g · spicy","price":120,"mrp":140,"img":"./assets/items/s-chilli.jpg","vars":[{"label":"90g pouch","price":120,"mrp":140},{"label":"200g jar","price":245,"mrp":295}]},
+        {"id":"s-mix","brand":"Nutraj","cat":"Nuts & Savory","sub":"Trail mix","veg":true,"name":"Sweet & Salty Trail Mix","detail":"90g · nuts","price":90,"mrp":105,"img":"./assets/items/s-mix.jpg","vars":[{"label":"90g pouch","price":90,"mrp":105},{"label":"200g pouch","price":185,"mrp":225}]},
+        {"id":"ns-makhana","brand":"Farmley","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Peri-Peri Roasted Makhana","detail":"65g · light","price":95,"mrp":115,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"Peri-Peri 65g","price":95,"mrp":115},{"label":"Cream & Onion","price":95,"mrp":115}]},
+        {"id":"ns-cashew","brand":"Happilo","cat":"Nuts & Savory","sub":"Roasted","veg":true,"name":"Salted Roasted Cashews","detail":"100g · W240","price":155,"mrp":185,"img":"./assets/items/s-chilli.jpg","vars":[{"label":"100g pouch","price":155,"mrp":185},{"label":"200g jar","price":295,"mrp":350}]},
+        {"id":"ns-peanuts","brand":"Haldiram's","cat":"Nuts & Savory","sub":"Spicy","veg":true,"name":"Nut Cracker Masala Peanuts","detail":"200g · pack","price":52,"mrp":60,"img":"./assets/items/real-redsnack.jpg","vars":[{"label":"200g pack","price":52,"mrp":60},{"label":"400g pack","price":98,"mrp":115}]},
+        {"id":"ns-popcorn","brand":"4700BC","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Gourmet Caramel Popcorn Tin","detail":"60g · sweet","price":85,"mrp":99,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"Caramel 60g","price":85,"mrp":99},{"label":"Cheese 60g","price":80,"mrp":95}]},
+        {"id":"in-maggi","brand":"Maggi","cat":"Instant Food","sub":"Noodles","veg":true,"name":"2-Minute Masala Noodles","detail":"Pack of 2","price":28,"mrp":32,"img":"./assets/items/real-maggi.jpg","vars":[{"label":"2-pack","price":28,"mrp":32},{"label":"4-pack","price":54,"mrp":60},{"label":"Cuppa 70g","price":52,"mrp":60}]},
+        {"id":"in-ramyun","brand":"Nongshim","cat":"Instant Food","sub":"Noodles","veg":true,"name":"Shin Ramyun Spicy Cup","detail":"68g · Korean","price":115,"mrp":135,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"1 cup","price":115,"mrp":135},{"label":"2 cups","price":218,"mrp":270}]},
+        {"id":"in-soup","brand":"Knorr","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"Hot & Sour Cup-a-Soup","detail":"4 sachets","price":48,"mrp":56,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"Hot & Sour (4)","price":48,"mrp":56},{"label":"Sweet Corn (4)","price":48,"mrp":56}]},
+        {"id":"in-mac","brand":"WickedGud","cat":"Instant Food","sub":"Noodles","veg":true,"name":"Creamy Mac & Cheese Cup","detail":"60g · ready 3m","price":68,"mrp":80,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"1 cup","price":68,"mrp":80},{"label":"2 cups","price":128,"mrp":160}]},
+        {"id":"in-cocoa","brand":"Cadbury","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"Rich Hot Chocolate Mix","detail":"150g · tin","price":165,"mrp":195,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"150g tin","price":165,"mrp":195},{"label":"3× sachets","price":65,"mrp":75}]},
+        {"id":"r-pads","brand":"Nua","cat":"Pads & Care","sub":"Overnight","veg":false,"name":"Unscented Overnight Cotton Pads","detail":"6 pcs · XL+","price":115,"mrp":130,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"6 pads","price":115,"mrp":130},{"label":"14 pads","price":245,"mrp":295}]},
+        {"id":"p-whisper","brand":"Whisper","cat":"Pads & Care","sub":"Whisper","veg":false,"name":"Ultra Clean XL+ Wings Pads","detail":"15 pads · pack","price":175,"mrp":199,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"7 pads","price":88,"mrp":99},{"label":"15 pads","price":175,"mrp":199},{"label":"30 pads value","price":325,"mrp":390}]},
+        {"id":"p-stayfree","brand":"Stayfree","cat":"Pads & Care","sub":"Overnight","veg":false,"name":"Secure Nights XL All-Night","detail":"14 pads · soft","price":158,"mrp":185,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"7 pads","price":84,"mrp":95},{"label":"14 pads","price":158,"mrp":185}]},
+        {"id":"p-plush","brand":"Plush","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"100% Pure Cotton Rash-Free Pads","detail":"14 pads · box","price":255,"mrp":299,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"14 mixed","price":255,"mrp":299},{"label":"28 mixed","price":475,"mrp":560}]},
+        {"id":"p-nua","brand":"Nua","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"Zero-Rash Sanitary Pads Pack","detail":"12 pads · XL","price":229,"mrp":270,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"12 XL pads","price":229,"mrp":270},{"label":"12 Mixed","price":215,"mrp":255}]},
+        {"id":"p-carmesi","brand":"Carmesi","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"Sensitive All-Natural Pads","detail":"10 pads · pouch","price":189,"mrp":225,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"10 Regular","price":175,"mrp":210},{"label":"10 XL","price":189,"mrp":225}]},
+        {"id":"p-tampons","brand":"Pee Safe","cat":"Pads & Care","sub":"Tampons","veg":false,"name":"Organic Cotton Tampons","detail":"16 pcs · box","price":245,"mrp":295,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"Regular (16)","price":245,"mrp":295},{"label":"Super (16)","price":265,"mrp":315}]},
+        {"id":"r-patch1","brand":"Sirona","cat":"Relief","sub":"Patches","veg":false,"name":"Self-Heating Cramp Relief Patch","detail":"1 pc · ~8 hrs","price":90,"mrp":110,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"1 patch","price":90,"mrp":110},{"label":"3 patches","price":240,"mrp":320}]},
+        {"id":"r-patch2","brand":"Sirona","cat":"Relief","sub":"Patches","veg":false,"name":"Feminine Pain Relief Patch Duo","detail":"2 pcs · twin","price":165,"mrp":220,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"2 patches","price":165,"mrp":220},{"label":"5 patches box","price":365,"mrp":499}]},
+        {"id":"r-bottle","brand":"Dr. Trust","cat":"Relief","sub":"Warmth","veg":false,"name":"Mini Hot Water Bottle (Knit)","detail":"500ml · sleeve","price":240,"mrp":299,"img":"./assets/items/real-hotbottle.jpg","vars":[{"label":"500ml Mini","price":240,"mrp":299},{"label":"1L Standard","price":340,"mrp":420}]},
+        {"id":"rl-rollon","brand":"Nua","cat":"Relief","sub":"Balm & Oil","veg":false,"name":"Cramp Comfort Roll-On","detail":"10ml · herbal","price":199,"mrp":245,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"10ml pocket","price":199,"mrp":245}]},
+        {"id":"rl-balm","brand":"Tiger Balm","cat":"Relief","sub":"Balm & Oil","veg":false,"name":"Red Pain Relief Balm","detail":"21ml · jar","price":120,"mrp":140,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"Red 21ml","price":120,"mrp":140},{"label":"White 21ml","price":118,"mrp":138}]},
+        {"id":"rl-liners","brand":"Carmesi","cat":"Relief","sub":"Hygiene","veg":false,"name":"Intimate Wet Wipes Pack","detail":"10 wipes · mild","price":89,"mrp":110,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"10 wipes","price":89,"mrp":110},{"label":"30 wipes","price":225,"mrp":275}]},
+        {"id":"t-cham","brand":"Twinings","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Chamomile Infusion Sachets","detail":"4 bags · calm","price":75,"mrp":90,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"4 sachets","price":75,"mrp":90},{"label":"10 sachets","price":175,"mrp":215},{"label":"25 bags box","price":385,"mrp":450}]},
+        {"id":"t-ginger","brand":"Girnar","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Ginger-Honey Herbal Tea","detail":"4 bags · warm","price":80,"mrp":95,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"4 bags","price":80,"mrp":95},{"label":"10 bags box","price":185,"mrp":225}]},
+        {"id":"t-tin","brand":"Vahdam","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Hibiscus Mint Loose-Leaf Tea Tin","detail":"Ceramic tin","price":150,"mrp":180,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"50g tin","price":150,"mrp":180},{"label":"100g refill","price":265,"mrp":320}]},
+        {"id":"td-tulsi","brand":"Organic India","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Tulsi Ginger Green Tea","detail":"10 bags · box","price":125,"mrp":150,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"10 bags","price":125,"mrp":150},{"label":"25 bags","price":235,"mrp":275}]},
+        {"id":"td-coconut","brand":"Paper Boat","cat":"Tea & Drinks","sub":"Hydration","veg":true,"name":"Tender Coconut Water","detail":"2× 200ml","price":80,"mrp":95,"img":"./assets/items/real-coconut.jpg","vars":[{"label":"2× 200ml","price":80,"mrp":95},{"label":"4× 200ml","price":150,"mrp":190}]},
+        {"id":"td-ors","brand":"Electral","cat":"Tea & Drinks","sub":"Hydration","veg":true,"name":"Apple Hydration Drink Pack","detail":"2× 200ml tetra","price":58,"mrp":68,"img":"./assets/items/real-coconut.jpg","vars":[{"label":"2 packs","price":58,"mrp":68},{"label":"4 packs","price":112,"mrp":136}]},
+        {"id":"ic-brownie","brand":"Kwality Wall's","cat":"Ice Cream","sub":"Tubs","cold":true,"veg":true,"name":"Choco Brownie Fudge Tub","detail":"700ml · cold","price":255,"mrp":299,"img":"./assets/items/real-icecream.jpg","vars":[{"label":"100ml cup","price":65,"mrp":75},{"label":"700ml tub","price":255,"mrp":299}]},
+        {"id":"ic-amul","brand":"Amul","cat":"Ice Cream","sub":"Tubs","cold":true,"veg":true,"name":"Belgian Chocolate Tub","detail":"500ml · cold","price":195,"mrp":225,"img":"./assets/items/real-icecream.jpg","vars":[{"label":"125ml cup","price":55,"mrp":65},{"label":"500ml tub","price":195,"mrp":225}]},
+        {"id":"ic-london","brand":"London Dairy","cat":"Ice Cream","sub":"Premium","cold":true,"veg":true,"name":"Cookies & Cream Tub","detail":"500ml · cold","price":325,"mrp":380,"img":"./assets/items/real-icecream.jpg","vars":[{"label":"125ml cup","price":115,"mrp":135},{"label":"500ml tub","price":325,"mrp":380}]},
+        {"id":"z-socks","brand":"Jockey","cat":"Cozy","sub":"Wear","veg":false,"name":"Combed Cotton Ribbed Crew Socks","detail":"Free size · knit","price":180,"mrp":220,"img":"./assets/items/z-socks.jpg","vars":[{"label":"1 pair","price":180,"mrp":220},{"label":"2 pairs","price":330,"mrp":440}]},
+        {"id":"z-scrunchie","brand":"Accessorize","cat":"Cozy","sub":"Accessories","veg":false,"name":"Blush Satin Hair Scrunchie","detail":"Gentle hold","price":75,"mrp":99,"img":"./assets/items/z-scrunchie.jpg","vars":[{"label":"1 scrunchie","price":75,"mrp":99},{"label":"Set of 3","price":195,"mrp":280}]},
+        {"id":"z-sprig","brand":"Ferns N Petals","cat":"Cozy","sub":"Gift finish","veg":false,"name":"Dried Chamomile Ribbon Sprig","detail":"Box accent","price":45,"mrp":55,"img":"./assets/items/z-sprig.jpg","vars":[{"label":"1 sprig","price":45,"mrp":55}]},
+        {"id":"z-lip","brand":"Nivea","cat":"Cozy","sub":"Skincare","veg":false,"name":"Berry Shine Lip Balm + Hand Mini","detail":"Twin pocket care","price":165,"mrp":199,"img":"./assets/items/z-scrunchie.jpg","vars":[{"label":"Lip balm only","price":115,"mrp":140},{"label":"Balm + cream","price":165,"mrp":199}]},
+        {"id":"c-toblerone","brand":"Toblerone","cat":"Chocolate","sub":"Imported","veg":true,"name":"Swiss Milk Chocolate with Honey","detail":"100g · triangle","price":185,"mrp":215,"img":"./assets/items/real-toblerone.jpg","vars":[{"label":"50g mini","price":98,"mrp":115},{"label":"100g bar","price":185,"mrp":215}]},
+        {"id":"c-5star","brand":"Cadbury","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"5 Star Oreo Bar","detail":"42g · caramel","price":32,"mrp":40,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":32,"mrp":40},{"label":"Pack of 4","price":118,"mrp":150}]},
+        {"id":"c-snickers","brand":"Snickers","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Peanut Chocolate Bar","detail":"45g · chewy","price":45,"mrp":50,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":45,"mrp":50},{"label":"Pack of 4","price":165,"mrp":200},{"label":"Almond 45g","price":52,"mrp":60}]},
+        {"id":"ck-oreo","brand":"Cadbury Oreo","cat":"Cookies & Sweet","sub":"Choco-filled","veg":true,"name":"Oreo Sandwich Cookies","detail":"120g · pack","price":35,"mrp":40,"img":"./assets/items/real-oreo.jpg","vars":[{"label":"Vanilla 120g","price":35,"mrp":40},{"label":"Choco 120g","price":38,"mrp":45},{"label":"Family 300g","price":82,"mrp":95}]},
+        {"id":"ck-lava","brand":"Sweet Truth","cat":"Cookies & Sweet","sub":"Bakery","veg":true,"name":"Molten Choco Lava Cake Cup","detail":"1 pc · eggless","price":99,"mrp":120,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"1 cup","price":99,"mrp":120},{"label":"2 cups duo","price":185,"mrp":240}]},
+        {"id":"ck-granola","brand":"Yoga Bar","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Honey Oats Energy Bar","detail":"38g · fibre","price":38,"mrp":45,"img":"./assets/items/c-almond.jpg","vars":[{"label":"1 bar","price":38,"mrp":45},{"label":"Pack of 3","price":108,"mrp":135}]},
+        {"id":"ch-actii","brand":"Act II","cat":"Chips & Crisps","sub":"Salted","veg":true,"name":"Instant Butter Popcorn","detail":"90g · pouch","price":30,"mrp":35,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"Golden Sizzle","price":30,"mrp":35},{"label":"Chilli Surprise","price":30,"mrp":35},{"label":"Pack of 3","price":84,"mrp":105}]},
+        {"id":"ch-cheetos","brand":"Cheetos","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"Masala Balls Crunchy Pack","detail":"50g · bag","price":30,"mrp":35,"img":"./assets/items/real-doritos.jpg","vars":[{"label":"1 bag","price":30,"mrp":35},{"label":"Pack of 2","price":56,"mrp":70}]},
+        {"id":"ns-bhujia","brand":"Haldiram's","cat":"Nuts & Savory","sub":"Spicy","veg":true,"name":"Classic Aloo Bhujia Sev","detail":"200g · pack","price":55,"mrp":65,"img":"./assets/items/real-redsnack.jpg","vars":[{"label":"200g pack","price":55,"mrp":65},{"label":"400g pack","price":105,"mrp":125}]},
+        {"id":"ns-pbcup","brand":"Pintola","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Peanut Butter Dark Choco Cup","detail":"2 pcs · protein","price":78,"mrp":95,"img":"./assets/items/real-nutella.jpg","vars":[{"label":"2 cups","price":78,"mrp":95},{"label":"6 cups box","price":215,"mrp":285}]},
+        {"id":"in-yippee","brand":"Sunfeast","cat":"Instant Food","sub":"Noodles","veg":true,"name":"YiPPee! Magic Masala","detail":"2-pack · 140g","price":28,"mrp":32,"img":"./assets/items/real-maggi.jpg","vars":[{"label":"2-pack","price":28,"mrp":32},{"label":"4-pack","price":54,"mrp":60}]},
+        {"id":"in-chai","brand":"Girnar","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"Instant Masala Chai Premix","detail":"5 sachets","price":95,"mrp":115,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"Cardamom (5)","price":95,"mrp":115},{"label":"Masala (10)","price":175,"mrp":215}]},
+        {"id":"td-coke","brand":"Coca-Cola","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Mini Cola / Sprite Can","detail":"180ml · chilled","price":25,"mrp":30,"img":"./assets/items/real-cola.jpg","vars":[{"label":"Coke 180ml","price":25,"mrp":30},{"label":"Sprite 180ml","price":25,"mrp":30},{"label":"2× Coke Zero","price":65,"mrp":80}]},
+        {"id":"td-shake","brand":"Raw Pressery","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Almond Dark Choco Shake","detail":"200ml · dairy-free","price":65,"mrp":80,"img":"./assets/items/real-coldbrew.jpg","vars":[{"label":"200ml bottle","price":65,"mrp":80},{"label":"Pack of 2","price":120,"mrp":160}]},
+        {"id":"z-candle","brand":"Bath & Body Works","cat":"Cozy","sub":"Gift finish","veg":false,"name":"Warm Vanilla Soy Mini Candle","detail":"60g · glass jar","price":195,"mrp":240,"img":"./assets/items/real-candle.jpg","vars":[{"label":"Warm Vanilla","price":195,"mrp":240},{"label":"Calm Lavender","price":195,"mrp":240}]},
+        {"id":"z-eyemask","brand":"Miniso","cat":"Cozy","sub":"Wear","veg":false,"name":"Silk Sleep Eye Mask (Navy)","detail":"Navy / blush","price":225,"mrp":279,"img":"./assets/items/real-eyemask.jpg","vars":[{"label":"Classic Navy","price":225,"mrp":279},{"label":"Soft Blush","price":225,"mrp":279}]},
+        {"id":"c-mars","brand":"Mars","cat":"Chocolate","sub":"Imported","veg":true,"name":"Caramel Nougat Chocolate Bar","detail":"51g · chewy","price":50,"mrp":60,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"51g bar","price":50,"mrp":60},{"label":"Pack of 3","price":140,"mrp":180}]},
+        {"id":"c-bounty","brand":"Bounty","cat":"Chocolate","sub":"Imported","veg":true,"name":"Coconut Milk Chocolate Bar","detail":"57g · twin pieces","price":55,"mrp":65,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"57g twin","price":55,"mrp":65},{"label":"Pack of 3","price":155,"mrp":195}]},
+        {"id":"c-hershey","brand":"Hershey's","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Kisses Creamy Milk Pouch","detail":"36g · melts","price":55,"mrp":65,"img":"./assets/items/real-ferrero.jpg","vars":[{"label":"36g pouch","price":55,"mrp":65},{"label":"100g share","price":145,"mrp":175}]},
+        {"id":"c-munch","brand":"Nestlé","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Munch Nuts Wafer Bar","detail":"32g · crunchy","price":25,"mrp":30,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"32g bar","price":25,"mrp":30},{"label":"Pack of 5","price":115,"mrp":140}]},
+        {"id":"ck-chocopie","brand":"Lotte","cat":"Cookies & Sweet","sub":"Choco-filled","veg":true,"name":"Choco Pie Marshmallow Box","detail":"6 pcs · soft","price":95,"mrp":110,"img":"./assets/items/real-oreo.jpg","vars":[{"label":"6 pcs box","price":95,"mrp":110},{"label":"12 pcs box","price":175,"mrp":210}]},
+        {"id":"ck-bourbon","brand":"Britannia","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Bourbon Choco Cream Biscuits","detail":"150g · pack","price":35,"mrp":40,"img":"./assets/items/real-oreo.jpg","vars":[{"label":"150g pack","price":35,"mrp":40},{"label":"300g twin","price":66,"mrp":80}]},
+        {"id":"ch-makino","brand":"Makino","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"Jalapeño Corn Nacho Crisps","detail":"60g · crunch","price":40,"mrp":45,"img":"./assets/items/real-doritos.jpg","vars":[{"label":"60g bag","price":40,"mrp":45},{"label":"150g party","price":88,"mrp":105}]},
+        {"id":"ch-stax","brand":"Lay's","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"Stax Sour Cream & Onion Can","detail":"100g · stacked","price":110,"mrp":130,"img":"./assets/items/real-pringles.jpg","vars":[{"label":"Sour Cream","price":110,"mrp":130},{"label":"Cheddar","price":110,"mrp":130}]},
+        {"id":"ns-moongdal","brand":"Haldiram's","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Crispy Salted Moong Dal","detail":"200g · namkeen","price":58,"mrp":68,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"200g pack","price":58,"mrp":68},{"label":"400g pack","price":110,"mrp":130}]},
+        {"id":"in-cupnoodle","brand":"Nissin","cat":"Instant Food","sub":"Noodles","veg":true,"name":"Cup Noodles Masala Ready Cup","detail":"70g · just hot water","price":50,"mrp":55,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"Masala 70g","price":50,"mrp":55},{"label":"Spiced Italian","price":55,"mrp":60}]},
+        {"id":"p-sofy","brand":"Sofy","cat":"Pads & Care","sub":"Overnight","veg":false,"name":"Bodyfit Antibacterial XL+ Pads","detail":"15 pcs · deep absorb","price":145,"mrp":170,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"15 pcs XL+","price":145,"mrp":170},{"label":"30 pcs jumbo","price":275,"mrp":325}]},
+        {"id":"rl-tummy","brand":"Pee Safe","cat":"Relief","sub":"Balm & Oil","veg":false,"name":"Herbal Cramp Relief Massage Oil","detail":"50ml · eucalyptus","price":175,"mrp":215,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"50ml bottle","price":175,"mrp":215},{"label":"100ml bottle","price":320,"mrp":399}]},
+        {"id":"td-coldbrew","brand":"Blue Tokai","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Classic Bold Cold Brew Can","detail":"250ml · lightly sweet","price":120,"mrp":140,"img":"./assets/items/real-coldbrew.jpg","vars":[{"label":"250ml can","price":120,"mrp":140},{"label":"Pack of 2","price":225,"mrp":280}]},
+        {"id":"ic-cornetto","brand":"Kwality Wall's","cat":"Ice Cream","sub":"Premium","cold":true,"veg":true,"name":"Double Chocolate Cornetto","detail":"105ml · waffle cone","price":45,"mrp":55,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"1 cone","price":45,"mrp":55},{"label":"Pack of 2","price":85,"mrp":110}]},
+        {"id":"sp-sheetmask","brand":"Garnier","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Hydra Bomb Serum Sheet Mask","detail":"1 sheet · soothing","price":99,"mrp":115,"img":"./assets/items/real-sheetmask.jpg","vars":[{"label":"Chamomile","price":99,"mrp":115},{"label":"Green Tea","price":99,"mrp":115},{"label":"Pack of 2","price":185,"mrp":230}]},
+        {"id":"sp-eyepatch","brand":"Plum","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Cooling Under-Eye Gel Patches","detail":"1 pair · de-puff","price":145,"mrp":175,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"1 pair","price":145,"mrp":175},{"label":"3 pairs","price":395,"mrp":495}]},
+        {"id":"sp-bathsalt","brand":"Kimirica","cat":"Skincare & Spa","sub":"Bath","veg":false,"name":"Lavender Epsom Foot & Bath Salt","detail":"150g · muscle relax","price":199,"mrp":245,"img":"./assets/items/real-bathsalt.jpg","vars":[{"label":"150g pouch","price":199,"mrp":245},{"label":"300g jar","price":365,"mrp":450}]},
+        {"id":"sp-mist","brand":"Forest Essentials","cat":"Skincare & Spa","sub":"Mist","veg":false,"name":"Mini Rosewater Face Mist","detail":"50ml · refreshing","price":245,"mrp":295,"img":"./assets/items/real-sheetmask.jpg","vars":[{"label":"50ml spray","price":245,"mrp":295}]},
+        {"id":"sp-pillow","brand":"Nykaa","cat":"Skincare & Spa","sub":"Mist","veg":false,"name":"Calm Lavender Pillow Mist","detail":"50ml · sleep aid","price":185,"mrp":229,"img":"./assets/items/real-bathsalt.jpg","vars":[{"label":"50ml mist","price":185,"mrp":229},{"label":"100ml mist","price":325,"mrp":399}]},
+        {"id":"sp-handcream","brand":"The Body Shop","cat":"Skincare & Spa","sub":"Body","veg":false,"name":"Shea Butter Hand Cream","detail":"30ml · rich repair","price":215,"mrp":260,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"30ml tube","price":215,"mrp":260},{"label":"Rose 30ml","price":215,"mrp":260}]},
+        {"id":"bk-croissant","brand":"Bauli","cat":"Bakery & Cakes","sub":"Pastries","veg":true,"pop":true,"name":"Moonfils Choco Cream Croissant","detail":"45g · soft puff","price":30,"mrp":35,"img":"./assets/items/real-croissant.jpg","vars":[{"label":"1 pc choco","price":30,"mrp":35},{"label":"Pack of 3","price":84,"mrp":105}]},
+        {"id":"bk-muffin","brand":"Britannia","cat":"Bakery & Cakes","sub":"Cakes","veg":true,"name":"Gobbles Choco Fudge Muffin","detail":"50g · eggless","price":25,"mrp":30,"img":"./assets/items/real-croissant.jpg","vars":[{"label":"1 muffin","price":25,"mrp":30},{"label":"Pack of 4","price":92,"mrp":120}]},
+        {"id":"bk-barcake","brand":"Britannia","cat":"Bakery & Cakes","sub":"Cakes","veg":true,"name":"Fudge It Chocolate Bar Cake","detail":"130g · sliced","price":50,"mrp":60,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"130g loaf","price":50,"mrp":60},{"label":"260g family","price":95,"mrp":120}]},
+        {"id":"bk-cheesecake","brand":"Theobroma","cat":"Bakery & Cakes","sub":"Desserts","cold":true,"veg":true,"pop":true,"name":"Blueberry Cheesecake Jar","detail":"110g · eggless","price":165,"mrp":199,"img":"./assets/items/real-cheesecake.jpg","vars":[{"label":"Blueberry 110g","price":165,"mrp":199},{"label":"Biscoff 110g","price":175,"mrp":210}]},
+        {"id":"bk-tiramisu","brand":"Theobroma","cat":"Bakery & Cakes","sub":"Desserts","cold":true,"veg":true,"name":"Classic Coffee Tiramisu Cup","detail":"100g · chilled","price":155,"mrp":190,"img":"./assets/items/real-cheesecake.jpg","vars":[{"label":"1 cup","price":155,"mrp":190},{"label":"Twin cups","price":295,"mrp":380}]},
+        {"id":"bk-rusk","brand":"Britannia","cat":"Bakery & Cakes","sub":"Tea-time","veg":true,"name":"Toastea Elaichi Milk Rusk","detail":"200g · crisp","price":42,"mrp":50,"img":"./assets/items/s-biscuit.jpg","vars":[{"label":"200g pack","price":42,"mrp":50},{"label":"400g pack","price":78,"mrp":98}]},
+        {"id":"bk-donut","brand":"Dunkin'","cat":"Bakery & Cakes","sub":"Pastries","veg":true,"name":"Dark Glaze Mini Donuts","detail":"Box of 2","price":110,"mrp":135,"img":"./assets/items/real-croissant.jpg","vars":[{"label":"Box of 2","price":110,"mrp":135},{"label":"Box of 4","price":205,"mrp":270}]},
+        {"id":"bk-walnutcake","brand":"Theobroma","cat":"Bakery & Cakes","sub":"Cakes","veg":true,"name":"Dense Banana Walnut Tea Cake","detail":"180g · eggless","price":145,"mrp":175,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"180g slice","price":145,"mrp":175},{"label":"350g loaf","price":265,"mrp":330}]},
+        {"id":"c-milkybar","brand":"Nestlé","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Milkybar Creamy White Chocolate","detail":"26g · smooth","price":22,"mrp":25,"img":"./assets/items/real-silk.jpg","vars":[{"label":"1 bar","price":22,"mrp":25},{"label":"Pack of 4","price":82,"mrp":100}]},
+        {"id":"c-fuse","brand":"Cadbury","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Fuse Peanut & Caramel Bar","detail":"45g · chunky","price":38,"mrp":45,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":38,"mrp":45},{"label":"Pack of 3","price":108,"mrp":135}]},
+        {"id":"ck-jimjam","brand":"Britannia","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Jim Jam Cream Biscuits","detail":"138g · jam top","price":36,"mrp":42,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"138g pack","price":36,"mrp":42},{"label":"Pack of 2","price":68,"mrp":84}]},
+        {"id":"ck-goodday","brand":"Britannia","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Good Day Cashew Cookies","detail":"200g · butter","price":42,"mrp":50,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"Cashew 200g","price":42,"mrp":50},{"label":"Choco-chip 200g","price":45,"mrp":55}]},
+        {"id":"ch-puffcorn","brand":"Kurkure","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"Yummy Cheese Puffcorn","detail":"52g · melts","price":20,"mrp":25,"img":"./assets/items/real-doritos.jpg","vars":[{"label":"1 bag","price":20,"mrp":25},{"label":"Pack of 3","price":56,"mrp":75}]},
+        {"id":"ns-trail","brand":"Happilo","cat":"Nuts & Savory","sub":"Trail mix","veg":true,"name":"Healthy Berry & Nut Mix","detail":"200g · resealable","price":189,"mrp":235,"img":"./assets/items/s-mix.jpg","vars":[{"label":"100g pouch","price":105,"mrp":130},{"label":"200g pouch","price":189,"mrp":235}]},
+        {"id":"in-pasta","brand":"Maggi","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"Pazzta Cheese Macaroni","detail":"75g · 5 mins","price":32,"mrp":38,"img":"./assets/items/real-maggi.jpg","vars":[{"label":"Cheese 75g","price":32,"mrp":38},{"label":"Masala Penne","price":32,"mrp":38}]},
+        {"id":"p-azahr","brand":"Azah","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"Organic Cotton Ultra-Soft Pads","detail":"15 pcs · rash-free","price":210,"mrp":249,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"15 pcs L","price":210,"mrp":249},{"label":"15 pcs XL","price":225,"mrp":265}]},
+        {"id":"rl-heatingpad","brand":"Agaro","cat":"Relief","sub":"Warmth","veg":false,"pop":true,"name":"Velvet Electric Heating Pad","detail":"Rechargeable · pouch","price":349,"mrp":449,"img":"./assets/items/real-hotbottle.jpg","vars":[{"label":"Classic Navy","price":349,"mrp":449},{"label":"Plush Charcoal","price":369,"mrp":469}]},
+        {"id":"td-greentea","brand":"Tetley","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Lemon & Honey Green Tea","detail":"10 bags · light","price":78,"mrp":95,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"10 bags","price":78,"mrp":95},{"label":"25 bags","price":165,"mrp":199}]},
+        {"id":"ic-baskin","brand":"Baskin Robbins","cat":"Ice Cream","sub":"Tubs","cold":true,"veg":true,"pop":true,"name":"Cotton Candy / Chocoholic Tub","detail":"125ml · single cup","price":105,"mrp":125,"img":"./assets/items/real-icecream.jpg","vars":[{"label":"Cotton Candy","price":105,"mrp":125},{"label":"Chocoholic","price":115,"mrp":135}]},
+        {"id":"sp-lipscrub","brand":"mCaffeine","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Choco Lip Scrub + Balm Duo","detail":"12g · smoothing","price":185,"mrp":229,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"Scrub only","price":115,"mrp":145},{"label":"Scrub + Balm","price":185,"mrp":229}]},
+        {"id":"c-perk","brand":"Cadbury","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Perk Crisp Wafer Chocolate","detail":"28g · light crunch","price":20,"mrp":25,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":20,"mrp":25},{"label":"Pack of 5","price":92,"mrp":120}]},
+        {"id":"c-galaxy","brand":"Galaxy","cat":"Chocolate","sub":"Imported","veg":true,"pop":true,"name":"Smooth Milk Chocolate Bar","detail":"56g · silky","price":70,"mrp":85,"img":"./assets/items/real-silk.jpg","vars":[{"label":"56g bar","price":70,"mrp":85},{"label":"110g bar","price":135,"mrp":165}]},
+        {"id":"c-gems","brand":"Cadbury","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Gems Colourful Choco Pouch","detail":"40g · fun crunch","price":30,"mrp":35,"img":"./assets/items/real-ferrero.jpg","vars":[{"label":"40g pouch","price":30,"mrp":35},{"label":"79g jar","price":65,"mrp":75}]},
+        {"id":"ck-littlehearts","brand":"Britannia","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Little Hearts Sugar Biscuits","detail":"75g · puff","price":25,"mrp":30,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"75g pack","price":25,"mrp":30},{"label":"Pack of 3","price":70,"mrp":90}]},
+        {"id":"ck-chococake","brand":"Sunfeast","cat":"Cookies & Sweet","sub":"Bakery","veg":true,"name":"Bounce Choco Twist Cream","detail":"120g · bite","price":28,"mrp":35,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"120g pack","price":28,"mrp":35},{"label":"Twin pack","price":54,"mrp":70}]},
+        {"id":"ch-unclechipps","brand":"Uncle Chipps","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"Spicy Treat Potato Chips","detail":"50g · classic","price":20,"mrp":25,"img":"./assets/items/real-lays-blue.jpg","vars":[{"label":"50g bag","price":20,"mrp":25},{"label":"Pack of 3","price":56,"mrp":75}]},
+        {"id":"ch-kettle","brand":"Kettle Studio","cat":"Chips & Crisps","sub":"Salted","veg":true,"pop":true,"name":"Mature Cheddar & Red Onion","detail":"113g · gourmet","price":99,"mrp":120,"img":"./assets/items/real-lays-yellow.jpg","vars":[{"label":"45g bag","price":45,"mrp":55},{"label":"113g share","price":99,"mrp":120}]},
+        {"id":"ns-pistachio","brand":"Farmley","cat":"Nuts & Savory","sub":"Roasted","veg":true,"name":"Roasted Salted Pistachios","detail":"100g · in-shell","price":185,"mrp":229,"img":"./assets/items/s-chilli.jpg","vars":[{"label":"100g pack","price":185,"mrp":229},{"label":"200g pack","price":349,"mrp":440}]},
+        {"id":"ns-khatta","brand":"Haldiram's","cat":"Nuts & Savory","sub":"Spicy","veg":true,"name":"Khatta Meetha Mix Namkeen","detail":"200g · sweet-tangy","price":50,"mrp":60,"img":"./assets/items/real-redsnack.jpg","vars":[{"label":"200g pack","price":50,"mrp":60},{"label":"400g pack","price":95,"mrp":115}]},
+        {"id":"in-buldak","brand":"Samyang","cat":"Instant Food","sub":"Noodles","veg":true,"pop":true,"name":"Carbonara Buldak Cup Noodles","detail":"80g · creamy spicy","price":165,"mrp":199,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"Carbonara cup","price":165,"mrp":199},{"label":"Cheese pouch","price":145,"mrp":175}]},
+        {"id":"in-oatmeal","brand":"Quaker","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"Homestyle Masala Oats Cup","detail":"40g · 3 mins","price":35,"mrp":42,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"40g cup","price":35,"mrp":42},{"label":"Pack of 3","price":99,"mrp":126}]},
+        {"id":"p-panty","brand":"Carefree","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"Breathe Aloe Panty Liners","detail":"20 pcs · daily fresh","price":135,"mrp":160,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"20 liners","price":135,"mrp":160},{"label":"40 liners","price":255,"mrp":310}]},
+        {"id":"rl-vicks","brand":"Vicks","cat":"Relief","sub":"Balm & Oil","veg":false,"name":"VapoRub Soothing Mini Jar","detail":"25ml · eucalyptus","price":92,"mrp":110,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"25ml jar","price":92,"mrp":110},{"label":"50ml jar","price":165,"mrp":199}]},
+        {"id":"rl-gelbag","brand":"Flamingo","cat":"Relief","sub":"Warmth","veg":false,"name":"Microwave Warm Grain Compress","detail":"Reusable · lavender","price":295,"mrp":379,"img":"./assets/items/real-hotbottle.jpg","vars":[{"label":"Lavender fill","price":295,"mrp":379},{"label":"Unscented","price":279,"mrp":359}]},
+        {"id":"td-hotchoco","brand":"Hershey's","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Chocolate Flavoured Milkshake","detail":"180ml · chilled","price":35,"mrp":42,"img":"./assets/items/real-coldbrew.jpg","vars":[{"label":"180ml pack","price":35,"mrp":42},{"label":"Pack of 3","price":98,"mrp":126}]},
+        {"id":"td-matcha","brand":"Vahdam","cat":"Tea & Drinks","sub":"Herbal tea","veg":true,"name":"Mint Matcha / Earl Grey Sachets","detail":"10 bags · calm lift","price":145,"mrp":185,"img":"./assets/items/real-chamomile-tin.jpg","vars":[{"label":"Earl Grey (10)","price":145,"mrp":185},{"label":"Turmeric Latte","price":165,"mrp":210}]},
+        {"id":"ic-magnum","brand":"Kwality Wall's","cat":"Ice Cream","sub":"Premium","cold":true,"veg":true,"pop":true,"name":"Magnum Almond Ice Cream Bar","detail":"80ml · Belgian coat","price":85,"mrp":99,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"Almond 80ml","price":85,"mrp":99},{"label":"Truffle 80ml","price":85,"mrp":99}]},
+        {"id":"z-clawclip","brand":"Miniso","cat":"Cozy","sub":"Accessories","veg":false,"name":"Matte Tortoiseshell Claw Clip","detail":"Large · no-snag","price":115,"mrp":149,"img":"./assets/items/z-scrunchie.jpg","vars":[{"label":"1 large clip","price":115,"mrp":149},{"label":"Duo set","price":199,"mrp":280}]},
+        {"id":"sp-cleanser","brand":"Dot & Key","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Mini Cica Soothing Gel Mask","detail":"25g · cooling","price":165,"mrp":199,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"25g mini","price":165,"mrp":199},{"label":"60g jar","price":345,"mrp":420}]},
+        {"id":"bk-waffle","brand":"Belgian Waffle","cat":"Bakery & Cakes","sub":"Desserts","veg":true,"name":"Triple Choco Crispy Waffle Pack","detail":"1 pc · eggless","price":149,"mrp":180,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"1 waffle","price":149,"mrp":180},{"label":"2 waffles","price":279,"mrp":360}]},
+        {"id":"fk-roses","brand":"Ferns N Petals","cat":"Flowers & Keepsakes","sub":"Bouquets","veg":false,"pop":true,"name":"Fresh Mini Red Rose Bouquet","detail":"3 stems · kraft wrap","price":185,"mrp":229,"img":"./assets/items/real-roses.jpg","vars":[{"label":"3 stems mini","price":185,"mrp":229},{"label":"6 stems classic","price":325,"mrp":399}]},
+        {"id":"fk-sunflower","brand":"Ferns N Petals","cat":"Flowers & Keepsakes","sub":"Bouquets","veg":false,"name":"Single Bright Sunflower Stem","detail":"Ribbon-tied","price":125,"mrp":155,"img":"./assets/items/real-roses.jpg","vars":[{"label":"1 stem","price":125,"mrp":155},{"label":"2 stems duo","price":229,"mrp":290}]},
+        {"id":"fk-polaroid","brand":"IGP","cat":"Flowers & Keepsakes","sub":"Cards","veg":false,"pop":true,"name":"Mini Polaroid Keepsake Frame Card","detail":"Set of 2 · matte","price":65,"mrp":85,"img":"./assets/items/real-candle.jpg","vars":[{"label":"2 frame cards","price":65,"mrp":85},{"label":"5 frame pack","price":139,"mrp":180}]},
+        {"id":"fk-waxseal","brand":"IGP","cat":"Flowers & Keepsakes","sub":"Cards","veg":false,"name":"Gold Wax Seal Gift Envelope","detail":"Brass emblem","price":55,"mrp":75,"img":"./assets/items/real-roses.jpg","vars":[{"label":"Navy envelope","price":55,"mrp":75},{"label":"Ivory envelope","price":55,"mrp":75}]},
+        {"id":"fk-plushbear","brand":"Miniso","cat":"Flowers & Keepsakes","sub":"Plush","veg":false,"name":"Pocket Oat Teddy Keychain","detail":"12cm · soft fleece","price":199,"mrp":249,"img":"./assets/items/real-teddy.jpg","vars":[{"label":"12cm oat","price":199,"mrp":249},{"label":"18cm hug","price":325,"mrp":399}]},
+        {"id":"fk-sachet","brand":"Chumbak","cat":"Flowers & Keepsakes","sub":"Scent","veg":false,"name":"Dried Lavender Wardrobe Sachet","detail":"Cotton pouch","price":95,"mrp":125,"img":"./assets/items/real-bathsalt.jpg","vars":[{"label":"1 pouch","price":95,"mrp":125},{"label":"Pair of 2","price":175,"mrp":240}]},
+        {"id":"c-moments","brand":"Ferrero","cat":"Chocolate","sub":"Nuts","veg":true,"name":"Ferrero Moments Gift Pack","detail":"8 pcs · hazelnut","price":165,"mrp":199,"img":"./assets/items/real-ferrero.jpg","vars":[{"label":"8 pcs box","price":165,"mrp":199},{"label":"16 pcs box","price":299,"mrp":375}]},
+        {"id":"c-crispello","brand":"Cadbury","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Crispello Crispy Wafer Bar","detail":"35g · snap","price":35,"mrp":42,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 bar","price":35,"mrp":42},{"label":"Pack of 4","price":128,"mrp":160}]},
+        {"id":"ck-parleg","brand":"Parle","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Parle-G Gold Milk Biscuits","detail":"250g · comfort","price":30,"mrp":35,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"250g pack","price":30,"mrp":35},{"label":"500g pack","price":58,"mrp":68}]},
+        {"id":"ch-tedhe","brand":"Bingo!","cat":"Chips & Crisps","sub":"Spicy","veg":true,"name":"Tedhe Medhe Masala Sticks","detail":"82g · tangy","price":20,"mrp":25,"img":"./assets/items/real-lays-blue.jpg","vars":[{"label":"1 bag","price":20,"mrp":25},{"label":"Pack of 3","price":56,"mrp":75}]},
+        {"id":"ch-sev","brand":"Balaji","cat":"Chips & Crisps","sub":"Salted","veg":true,"name":"Ratlami Sev Crunch Pack","detail":"180g · crisp","price":42,"mrp":50,"img":"./assets/items/real-redsnack.jpg","vars":[{"label":"180g pack","price":42,"mrp":50},{"label":"360g pack","price":80,"mrp":98}]},
+        {"id":"ns-chana","brand":"Farmley","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Tangy Roasted Chickpea Mix","detail":"150g · protein","price":95,"mrp":118,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"150g pouch","price":95,"mrp":118},{"label":"300g pouch","price":175,"mrp":225}]},
+        {"id":"in-kimchi","brand":"Knorr","cat":"Instant Food","sub":"Noodles","veg":true,"name":"Korean Ramen Jjajangmyeon","detail":"90g · thick sauce","price":65,"mrp":78,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"1 pouch","price":65,"mrp":78},{"label":"Pack of 2","price":122,"mrp":156}]},
+        {"id":"p-nua-heat","brand":"Nua","cat":"Pads & Care","sub":"Overnight","veg":false,"name":"Period Care Cramp Patch + Liner","detail":"Combo mini","price":185,"mrp":220,"img":"./assets/items/real-pads-pink.jpg","vars":[{"label":"3 patches + 4","price":185,"mrp":220},{"label":"6 patches + 8","price":345,"mrp":420}]},
+        {"id":"rl-amrutanjan","brand":"Amrutanjan","cat":"Relief","sub":"Balm & Oil","veg":false,"name":"Back & Body Comfy Roll-On","detail":"10ml · fast relief","price":99,"mrp":120,"img":"./assets/items/real-heatpatch.jpg","vars":[{"label":"10ml roll-on","price":99,"mrp":120},{"label":"Pack of 2","price":185,"mrp":240}]},
+        {"id":"td-amulkool","brand":"Amul","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Kool Kesar / Badam Milk","detail":"180ml · chilled","price":25,"mrp":30,"img":"./assets/items/real-coconut.jpg","vars":[{"label":"Kesar 180ml","price":25,"mrp":30},{"label":"Rose 180ml","price":25,"mrp":30},{"label":"Pack of 3","price":70,"mrp":90}]},
+        {"id":"td-sleepyowl","brand":"Sleepy Owl","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Hazelnut Cold Brew Bottle","detail":"200ml · ready sip","price":110,"mrp":130,"img":"./assets/items/real-coldbrew.jpg","vars":[{"label":"Classic 200ml","price":110,"mrp":130},{"label":"Hazelnut 200ml","price":115,"mrp":135}]},
+        {"id":"ic-epigamia","brand":"Epigamia","cat":"Ice Cream","sub":"Tubs","cold":true,"veg":true,"name":"Wild Raspberry Yogurt Cup","detail":"85g · chilled","price":55,"mrp":65,"img":"./assets/items/real-cheesecake.jpg","vars":[{"label":"Raspberry 85g","price":55,"mrp":65},{"label":"Belgian Choco","price":60,"mrp":72}]},
+        {"id":"sp-plix","brand":"Plix","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Pineapple Glow Clay Mask Mini","detail":"25g · gentle","price":145,"mrp":179,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"25g mini","price":145,"mrp":179},{"label":"50g jar","price":265,"mrp":325}]},
+        {"id":"bk-browniemini","brand":"Theobroma","cat":"Bakery & Cakes","sub":"Desserts","veg":true,"name":"Walnut Brownie Single Slice","detail":"85g · fudgy","price":115,"mrp":139,"img":"./assets/items/real-brownie.jpg","vars":[{"label":"1 slice","price":115,"mrp":139},{"label":"Box of 2","price":215,"mrp":278}]},
+        {"id":"hw-fastup","brand":"Fast&Up","cat":"Hydration & Wellness","sub":"Electrolytes","veg":true,"pop":true,"name":"Reload Berry Hydration Tube","detail":"10 effervescent tabs","price":145,"mrp":175,"img":"./assets/items/real-hydration.jpg","vars":[{"label":"Berry (10 tabs)","price":145,"mrp":175},{"label":"Lime (10 tabs)","price":145,"mrp":175}]},
+        {"id":"hw-liquidiv","brand":"Gatorade","cat":"Hydration & Wellness","sub":"Electrolytes","cold":true,"veg":true,"name":"Blue Bolt Electrolyte Drink","detail":"250ml · chilled","price":35,"mrp":45,"img":"./assets/items/real-hydration.jpg","vars":[{"label":"250ml bottle","price":35,"mrp":45},{"label":"Pack of 2","price":66,"mrp":90}]},
+        {"id":"hw-lozenge","brand":"Strepsils","cat":"Hydration & Wellness","sub":"Soothing","veg":true,"name":"Honey & Lemon Throat Drops","detail":"8 lozenges strip","price":28,"mrp":35,"img":"./assets/items/real-hydration.jpg","vars":[{"label":"1 strip (8)","price":28,"mrp":35},{"label":"2 strips (16)","price":52,"mrp":70}]},
+        {"id":"hw-gummy","brand":"Nyumi","cat":"Hydration & Wellness","sub":"Wellness","veg":true,"pop":true,"name":"Restful Sleep Chamomile Gummies","detail":"10 pcs trial pack","price":215,"mrp":265,"img":"./assets/items/real-bathsalt.jpg","vars":[{"label":"10 gummies","price":215,"mrp":265},{"label":"30 gummies jar","price":525,"mrp":650}]},
+        {"id":"hw-gingerchew","brand":"Veda5","cat":"Hydration & Wellness","sub":"Soothing","veg":true,"name":"Soft Ginger Honey Comfort Chews","detail":"15 pieces pouch","price":95,"mrp":120,"img":"./assets/items/real-makhana.jpg","vars":[{"label":"15 chews","price":95,"mrp":120},{"label":"30 chews","price":175,"mrp":240}]},
+        {"id":"hw-yakult","brand":"Yakult","cat":"Hydration & Wellness","sub":"Probiotic","cold":true,"veg":true,"name":"Probiotic Light Cultured Drink","detail":"Pack of 5 × 65ml","price":85,"mrp":99,"img":"./assets/items/real-hydration.jpg","vars":[{"label":"5-pack Classic","price":85,"mrp":99},{"label":"5-pack Light","price":90,"mrp":105}]},
+        {"id":"hw-vitwater","brand":"Raw Pressery","cat":"Hydration & Wellness","sub":"Electrolytes","cold":true,"veg":true,"name":"Fresh Valencia Orange Juice","detail":"250ml · cold-pressed","price":85,"mrp":105,"img":"./assets/items/real-coconut.jpg","vars":[{"label":"250ml bottle","price":85,"mrp":105},{"label":"Pack of 2","price":160,"mrp":210}]},
+        {"id":"hw-vedica","brand":"Bisleri","cat":"Hydration & Wellness","sub":"Electrolytes","cold":true,"veg":true,"name":"Vedica Himalayan Spring Water","detail":"500ml · mineral","price":30,"mrp":35,"img":"./assets/items/real-coconut.jpg","vars":[{"label":"500ml bottle","price":30,"mrp":35},{"label":"1L bottle","price":55,"mrp":65}]},
+        {"id":"c-hershey-dark","brand":"Hershey's","cat":"Chocolate","sub":"Dark","veg":true,"name":"Exotic Dark Raspberry & Goji","detail":"100g · pouch","price":165,"mrp":199,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"100g pouch","price":165,"mrp":199},{"label":"Almond 100g","price":165,"mrp":199}]},
+        {"id":"c-kinder","brand":"Kinder","cat":"Chocolate","sub":"Under ₹100","veg":true,"name":"Kinder Bueno Crispy Hazelnut","detail":"43g · twin bar","price":70,"mrp":85,"img":"./assets/items/real-kitkat.jpg","vars":[{"label":"1 twin bar","price":70,"mrp":85},{"label":"Pack of 3","price":199,"mrp":255}]},
+        {"id":"ck-mcvities","brand":"McVitie's","cat":"Cookies & Sweet","sub":"Classic","veg":true,"name":"Dark Chocolate Digestive Pack","detail":"100g · wheat","price":48,"mrp":60,"img":"./assets/items/real-biscoff.jpg","vars":[{"label":"100g pack","price":48,"mrp":60},{"label":"200g pack","price":90,"mrp":115}]},
+        {"id":"ch-lays-cream","brand":"Lay's","cat":"Chips & Crisps","sub":"Cheese","veg":true,"name":"American Style Cream & Onion","detail":"50g · crisp","price":20,"mrp":25,"img":"./assets/items/real-lays-yellow.jpg","vars":[{"label":"50g bag","price":20,"mrp":25},{"label":"90g party","price":48,"mrp":55}]},
+        {"id":"ns-dates","brand":"Lion","cat":"Nuts & Savory","sub":"Light","veg":true,"name":"Seedless Soft Arabian Dates","detail":"250g · iron-rich","price":125,"mrp":155,"img":"./assets/items/s-mix.jpg","vars":[{"label":"250g box","price":125,"mrp":155},{"label":"500g box","price":235,"mrp":295}]},
+        {"id":"in-poha","brand":"MTR","cat":"Instant Food","sub":"Warm cup","veg":true,"name":"3-Minute Magic Masala Poha Cup","detail":"60g · hot water","price":38,"mrp":45,"img":"./assets/items/real-ramencup.jpg","vars":[{"label":"Poha 60g","price":38,"mrp":45},{"label":"Upma 60g","price":38,"mrp":45}]},
+        {"id":"p-sirona-cup","brand":"Sirona","cat":"Pads & Care","sub":"Cotton","veg":false,"name":"Discreet Disposal Sanitary Bags","detail":"30 pcs · fragrant","price":120,"mrp":149,"img":"./assets/items/real-pads-teal.jpg","vars":[{"label":"30 bags","price":120,"mrp":149},{"label":"60 bags","price":225,"mrp":289}]},
+        {"id":"rl-eyecompress","brand":"Nua","cat":"Relief","sub":"Warmth","veg":false,"name":"Self-Heating Steam Eye Mask","detail":"Pack of 2 · rose","price":165,"mrp":199,"img":"./assets/items/real-eyemask.jpg","vars":[{"label":"2 masks","price":165,"mrp":199},{"label":"5 masks box","price":365,"mrp":475}]},
+        {"id":"td-roohafza","brand":"Paper Boat","cat":"Tea & Drinks","sub":"Hydration","cold":true,"veg":true,"name":"Aamras / Lychee Fruit Drink","detail":"250ml · chilled","price":32,"mrp":38,"img":"./assets/items/real-cola.jpg","vars":[{"label":"Aamras 250ml","price":32,"mrp":38},{"label":"Lychee 250ml","price":32,"mrp":38}]},
+        {"id":"ic-feast","brand":"Kwality Wall's","cat":"Ice Cream","sub":"Premium","cold":true,"veg":true,"name":"Choco Feast Crunch Ice Bar","detail":"70ml · classic","price":35,"mrp":42,"img":"./assets/items/real-darkbar.jpg","vars":[{"label":"1 bar","price":35,"mrp":42},{"label":"Pack of 2","price":66,"mrp":84}]},
+        {"id":"sp-momsco","brand":"The Moms Co.","cat":"Skincare & Spa","sub":"Face","veg":false,"name":"Natural Lip Balm Vanilla Bean","detail":"5g · shea butter","price":145,"mrp":179,"img":"./assets/items/real-eyepatch.jpg","vars":[{"label":"Vanilla 5g","price":145,"mrp":179},{"label":"Rose 5g","price":145,"mrp":179}]},
+        {"id":"bk-cinnabon","brand":"The Baker's Dozen","cat":"Bakery & Cakes","sub":"Pastries","veg":true,"name":"Warm Cinnamon Sugar Roll","detail":"1 pc · eggless","price":125,"mrp":155,"img":"./assets/items/real-croissant.jpg","vars":[{"label":"1 roll","price":125,"mrp":155},{"label":"Box of 2","price":235,"mrp":310}]}
       ];
 
       const SUB_FILTERS = {
@@ -3563,6 +3571,8 @@ const BLINKIT_CATS = [
         cardStockId: "ivory",
         hideSlip: false,
         stealthTitle: false,
+        autoLocate: true,
+        gpsCoords: null,
         riderTip: 0,
         customDate: "",
         saveRecipient: true,
@@ -3644,7 +3654,109 @@ const BLINKIT_CATS = [
         document.getElementById("heroArrival").textContent = `Arrives by ${etaClockText()}`;
       }
 
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+      function nearestHub(lat, lng) {
+        let best = LOCATIONS[0], bestKm = Infinity;
+        for (let i = 0; i < LOCATIONS.length; i++) {
+          const d = haversineKm(lat, lng, LOCATIONS[i].lat, LOCATIONS[i].lng);
+          if (d < bestKm) { bestKm = d; best = LOCATIONS[i]; }
+        }
+        return { hub: best, km: bestKm };
+      }
+      let gpsBusy = false;
+      const GPS_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.2" fill="currentColor"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line></svg>';
+      function setGpsUi(busy, title, sub, errMsg) {
+        gpsBusy = !!busy;
+        const btn = document.getElementById("useGpsBtn");
+        const icon = document.getElementById("gpsIcon");
+        const tEl = document.getElementById("gpsBtnTitle");
+        const sEl = document.getElementById("gpsBtnSub");
+        const eEl = document.getElementById("locErrBanner");
+        if (btn) btn.disabled = !!busy;
+        if (icon) icon.innerHTML = busy ? '<span class="gps-spin"></span>' : GPS_SVG;
+        if (tEl && title) tEl.textContent = title;
+        if (sEl && sub) sEl.textContent = sub;
+        if (eEl) {
+          if (errMsg) { eEl.textContent = errMsg; eEl.classList.add("visible"); }
+          else { eEl.textContent = ""; eEl.classList.remove("visible"); }
+        }
+      }
+      function reverseGeocodeNominatim(lat, lng) {
+        if (typeof fetch !== "function") return Promise.reject(new Error("no fetch"));
+        const url = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lng) + "&zoom=16&addressdetails=1";
+        return fetch(url, { headers: { "Accept": "application/json" } }).then(res => {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        });
+      }
+      function detectCurrentLocation(silent) {
+        if (gpsBusy) return;
+        if (!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") {
+          if (!silent) setGpsUi(false, "Location unavailable", "Pick a hub or type your pincode below", "This device or browser does not support GPS location.");
+          return;
+        }
+        if (!silent) setGpsUi(true, "Detecting your location…", "Please allow location access if prompted", "");
+        navigator.geolocation.getCurrentPosition(pos => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          state.gpsCoords = { lat: lat, lng: lng };
+          const near = nearestHub(lat, lng);
+          const eta = near.km <= 15 ? Math.max(25, Math.min(55, Math.round(28 + near.km * 2.2))) : 45;
+          const distNote = near.km <= 25 ? (near.km.toFixed(1) + " km from " + near.hub.area.split(",")[0]) : "GPS matched";
+          reverseGeocodeNominatim(lat, lng).then(data => {
+            const a = (data && data.address) || {};
+            const areaPart = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.town || a.village || a.county || "";
+            const cityPart = a.city || a.town || a.state_district || a.state || "";
+            const pin = a.postcode || "";
+            const label = [areaPart, cityPart].filter(Boolean).join(", ") || (pin ? ("Pincode " + pin) : ("GPS: " + lat.toFixed(4) + ", " + lng.toFixed(4)));
+            const fullAddr = (data && data.display_name) ? data.display_name.split(",").slice(0, 5).map(x => x.trim()).join(", ") : label;
+            state.location = label.slice(0, 42);
+            state.etaMins = eta;
+            if (!silent || !state.rAddr.trim()) {
+              state.rAddr = fullAddr;
+              const rAddrEl = document.getElementById("rAddr");
+              if (rAddrEl) rAddrEl.value = state.rAddr;
+              markErr("rAddr", false);
+            }
+            saveDraft(); renderLocation(); renderSummaries();
+            setGpsUi(false, "Detected: " + state.location, distNote + " · ETA " + eta + " mins", "");
+            if (!silent) { closeLoc(); toast("Location set: " + state.location); }
+          }).catch(() => {
+            const fallback = "GPS: " + lat.toFixed(4) + ", " + lng.toFixed(4);
+            state.location = fallback;
+            state.etaMins = eta;
+            if (!silent && !state.rAddr.trim()) {
+              state.rAddr = fallback;
+              const rAddrEl = document.getElementById("rAddr");
+              if (rAddrEl) rAddrEl.value = state.rAddr;
+            }
+            saveDraft(); renderLocation(); renderSummaries();
+            setGpsUi(false, fallback, distNote + " (address lookup offline — edit manually below)", "");
+            if (!silent) toast("GPS saved (offline address lookup)");
+          });
+        }, err => {
+          const code = err && err.code;
+          let msg = "Could not detect your location. Please allow location access or pick a hub below.";
+          if (code === 1) msg = "Location permission denied. Enable Location in phone/browser settings, or enter your area below.";
+          else if (code === 2) msg = "GPS position unavailable right now. Check that device Location/GPS is turned on.";
+          else if (code === 3) msg = "Location request timed out. Try again outdoors or pick an express hub below.";
+          if (!silent) {
+            setGpsUi(false, "Use my current location", "Auto-detects your area, pincode & nearest hub ETA", msg);
+            toast("Location permission needed");
+          }
+        }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      }
       function renderLocSheet() {
+        const at = document.getElementById("autoLocToggle");
+        if (at) at.checked = state.autoLocate !== false;
         const sw = document.getElementById("locSavedWrap");
         if (sw) {
           if (recipients.length) {
@@ -4799,13 +4911,14 @@ const BLINKIT_CATS = [
       }
       function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      const BASE_TITLE = "SoftHour v30 — Period Care & Comfort Gift Boxes";
+      const BASE_TITLE = "SoftHour v32 — Period Care & Comfort Gift Boxes";
       function applyStealthTitle() {
         document.title = state.stealthTitle ? "SH Express · Delivery" : BASE_TITLE;
       }
       function renderSettings() {
         const st = document.getElementById("stealthTitleToggle");
         if (st) st.checked = !!state.stealthTitle;
+        const sat = document.getElementById("setAutoLocToggle"); if (sat) sat.checked = state.autoLocate !== false;
         const hs = document.getElementById("setHubSel");
         if (hs) {
           hs.innerHTML = LOCATIONS.map(l => `<option value="${esc(l.area)}" ${state.location === l.area ? "selected" : ""}>${esc(l.area)} (${l.mins} mins)</option>`).join("");
@@ -5458,6 +5571,17 @@ const BLINKIT_CATS = [
         });
 
         document.getElementById("openLocBtn").addEventListener("click", openLoc);
+        document.getElementById("useGpsBtn").addEventListener("click", () => detectCurrentLocation(false));
+        document.getElementById("step3GpsBtn").addEventListener("click", () => detectCurrentLocation(false));
+        document.getElementById("autoLocToggle").addEventListener("change", e => {
+          state.autoLocate = e.target.checked; saveDraft();
+          toast(e.target.checked ? "Auto-locate enabled" : "Auto-locate turned off");
+        });
+        document.getElementById("setAutoLocToggle").addEventListener("change", e => {
+          state.autoLocate = e.target.checked; saveDraft();
+          const at = document.getElementById("autoLocToggle"); if (at) at.checked = e.target.checked;
+          toast(e.target.checked ? "Auto-locate enabled" : "Auto-locate turned off");
+        });
         document.getElementById("closeLocBtn").addEventListener("click", closeLoc);
         document.getElementById("locBg").addEventListener("click", e => { if (e.target.id === "locBg") closeLoc(); });
         const saveCustomLoc = () => {
@@ -5853,6 +5977,12 @@ const BLINKIT_CATS = [
       renderOccasions();
       renderNotes();
       applyStealthTitle();
+      try {
+        if (state.autoLocate !== false && !sessionStorage.getItem("sh_loc_auto_v1")) {
+          sessionStorage.setItem("sh_loc_auto_v1", "1");
+          setTimeout(() => detectCurrentLocation(true), 600);
+        }
+      } catch (e) {}
       updateStoreStatus();
       renderSchedule();
       renderPayMethods();
