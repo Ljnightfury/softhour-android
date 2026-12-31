@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v25 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v26 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1728,6 +1728,15 @@
     .kbd-item { display: flex; align-items: center; gap: 6px; }
     .kbd-item kbd { font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--paper-tint); border: 1px solid var(--line-dark); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
     .ver-pill { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; background: var(--gold-wash); border: 1px solid var(--gold-border); color: #5B4318; padding: 2px 8px; border-radius: var(--r-pill); }
+    body.sheet-open .toast { bottom: 18px; }
+    .note-lib-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .note-lib-tab { background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; color: var(--muted); cursor: pointer; }
+    .note-lib-tab.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .note-lib-list { display: flex; flex-direction: column; gap: 6px; }
+    .note-lib-item { text-align: left; background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 9px 11px; font-size: 12.5px; color: var(--ink); cursor: pointer; }
+    .note-lib-item:hover { border-color: var(--ink); background: #FFFFFF; }
+    .fav-col-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 11.5px; color: var(--muted); }
+    .fav-col-btn { background: var(--gold-wash); border: 1px solid var(--gold-border); color: #5B4318; border-radius: var(--r-pill); padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2239,6 +2248,13 @@
                 <button type="button" class="diet-pill" id="coldOnlyBtn" aria-pressed="false">Cold pack</button>
               </div>
 
+              <div class="fav-col-bar">
+                <span>Collections:</span>
+                <button type="button" class="fav-col-btn" data-col-load="rescue">Period Rescue</button>
+                <button type="button" class="fav-col-btn" data-col-load="office">Office Desk</button>
+                <button type="button" class="fav-col-btn" data-col-load="datenight">Movie Night</button>
+                <button type="button" class="fav-col-btn" data-col-load="pamper">Sunday Spa</button>
+              </div>
               <div class="fav-bar" id="favBar">
                 <strong>Saved combos:</strong>
                 <div id="favPills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
@@ -2429,7 +2445,7 @@
               <div class="field">
                 <label for="noteInput">
                   <span>Note card message</span>
-                  <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="copyNoteBtn">Copy</button><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
+                  <span style="display:inline-flex;gap:12px;align-items:baseline;"><button type="button" class="note-shuffle" id="openNoteLibBtn">Browse notes</button><button type="button" class="note-shuffle" id="copyNoteBtn">Copy</button><button type="button" class="note-shuffle" id="shuffleNoteBtn">↻ Another line</button><small class="tabular" id="charCount">0 / 220</small></span>
                 </label>
                 <div class="occ-row" id="occRow" aria-label="Gift occasion"></div>
                 <div class="quick-notes" id="quickNotes"></div>
@@ -2704,7 +2720,7 @@
       <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
       <div class="sheet-scroll">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="ver-pill">v25 Classic Edition</span>
+          <span class="ver-pill">v26 Classic Edition</span>
           <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
         </div>
         <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
@@ -2741,6 +2757,17 @@
           <div class="loc-section-label">What's new in v25</div>
           <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.45;">12 ready combos (₹149–₹1,799), 160 products (328 pack options) across 13 aisles, 3-question quiz, allergy shield, Care Calendar, 4 cotton card stocks, 1–5★ order ratings, JSON backup, Undo toast &amp; keyboard shortcuts.</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-bg" id="noteLibBg" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Note library">
+      <div class="sum-heading"><h3>Note library</h3><button type="button" class="text-btn" id="closeNoteLibBtn">Close</button></div>
+      <div class="sheet-scroll">
+        <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">Tap any message to print it on her cotton card (auto-inserts her name if entered).</p>
+        <div class="note-lib-row" id="noteLibTabs"></div>
+        <div class="note-lib-list" id="noteLibList"></div>
       </div>
     </div>
   </div>
@@ -4578,7 +4605,7 @@ const BLINKIT_CATS = [
       }
 
       function closeAllSheets(exceptId) {
-        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg"].forEach(id => {
+        ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg"].forEach(id => {
           if (id === exceptId) return;
           const el = document.getElementById(id);
           if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
@@ -4601,7 +4628,7 @@ const BLINKIT_CATS = [
       function syncSheetLock() {
         const sheetOpen = document.getElementById("sheetBg").classList.contains("open");
         const histOpen = document.getElementById("histBg").classList.contains("open");
-        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg"].some(id => {
+        const anyOpen = ["sheetBg","histBg","locBg","cmpBg","qvBg","faqBg","planBg","setBg","noteLibBg"].some(id => {
           const el = document.getElementById(id);
           return el && el.classList.contains("open");
         });
@@ -4668,7 +4695,7 @@ const BLINKIT_CATS = [
       }
       function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      const BASE_TITLE = "SoftHour v25 — Period Care & Comfort Gift Boxes";
+      const BASE_TITLE = "SoftHour v26 — Period Care & Comfort Gift Boxes";
       function applyStealthTitle() {
         document.title = state.stealthTitle ? "SH Express · Delivery" : BASE_TITLE;
       }
@@ -4680,6 +4707,41 @@ const BLINKIT_CATS = [
           hs.innerHTML = LOCATIONS.map(l => `<option value="${esc(l.area)}" ${state.location === l.area ? "selected" : ""}>${esc(l.area)} (${l.mins} mins)</option>`).join("");
         }
       }
+      const COLLECTIONS = {
+        rescue: { label: "Period Rescue", items: { "r-pads": 1, "r-patch2": 1, "t-ginger": 1, "c-dark": 1 } },
+        office: { label: "Office Desk", items: { "c-almond": 1, "ch-tooyumm": 1, "t-cham": 1, "z-lip": 1 } },
+        datenight: { label: "Movie Night", items: { "ch-actii": 1, "c-silk": 1, "ch-doritos": 1, "td-coke": 2 } },
+        pamper: { label: "Sunday Spa", items: { "sp-sheetmask": 1, "sp-eyepatch": 1, "z-candle": 1, "t-tin": 1, "z-socks": 1 } }
+      };
+      const NOTE_LIB = {
+        "Sweet": ["Saw these and wanted today to feel lighter.", "You deserve a slow evening with zero chores.", "Open this slowly — chocolate first, rules later.", "Always proud of you. Rest up tonight."],
+        "Funny": ["Emergency chocolate drop. Proceed with caution.", "Official permission to ignore every message for 2 hours.", "Sending carbs & heat patches because I value my peace too.", "Doctor's note: eat all the cookies immediately."],
+        "Short": ["Thinking of you. Rest up!", "Heat patch first, everything else tomorrow.", "No cooking tonight.", "Left this at your door — eat well."],
+        "Long distance": ["Wish I could hand this to you in person.", "Sending warmth from miles away. Call after snacks.", "Counting days till I can do this properly."],
+        "Apology": ["Sorry about earlier — peace offering attached.", "My bad. Please eat the chocolate before replying.", "Truce? Left your favourites at the door."]
+      };
+      let noteLibCat = "Sweet";
+      function renderNoteLib() {
+        const tabs = document.getElementById("noteLibTabs");
+        const list = document.getElementById("noteLibList");
+        if (!tabs || !list) return;
+        tabs.innerHTML = Object.keys(NOTE_LIB).map(c =>
+          `<button type="button" class="note-lib-tab ${noteLibCat === c ? "active" : ""}" data-nlcat="${esc(c)}">${esc(c)}</button>`
+        ).join("");
+        list.innerHTML = (NOTE_LIB[noteLibCat] || []).map((msg, i) =>
+          `<button type="button" class="note-lib-item" data-nlmsg="${i}">${esc(msg)}</button>`
+        ).join("");
+        tabs.querySelectorAll("[data-nlcat]").forEach(b => b.addEventListener("click", () => { noteLibCat = b.dataset.nlcat; renderNoteLib(); }));
+        list.querySelectorAll("[data-nlmsg]").forEach(b => b.addEventListener("click", () => {
+          const raw = NOTE_LIB[noteLibCat][Number(b.dataset.nlmsg)];
+          const nm = (state.rName || "").trim().split(" ")[0];
+          state.note = (nm && !raw.includes(nm) && raw.length < 185) ? `${nm} — ${raw}` : raw;
+          document.getElementById("noteInput").value = state.note;
+          saveDraft(); updateCard(); closeNoteLib(); toast("Note added to card");
+        }));
+      }
+      function openNoteLib() { closeAllSheets("noteLibBg"); renderNoteLib(); document.getElementById("noteLibBg").classList.add("open"); document.getElementById("noteLibBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
+      function closeNoteLib() { document.getElementById("noteLibBg").classList.remove("open"); document.getElementById("noteLibBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openSet() { closeAllSheets("setBg"); renderSettings(); document.getElementById("setBg").classList.add("open"); document.getElementById("setBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closeSet() { document.getElementById("setBg").classList.remove("open"); document.getElementById("setBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
       function openLoc() { closeAllSheets("locBg"); renderLocSheet(); document.getElementById("locBg").classList.add("open"); document.getElementById("locBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
@@ -5588,6 +5650,16 @@ const BLINKIT_CATS = [
         document.querySelectorAll("[data-qvibe]").forEach(b => b.addEventListener("click", () => { quizVibe = b.dataset.qvibe; renderQuiz(); }));
         document.querySelectorAll("[data-qbud]").forEach(b => b.addEventListener("click", () => { quizBud = b.dataset.qbud; renderQuiz(); }));
         document.querySelectorAll("[data-nick]").forEach(b => b.addEventListener("click", () => { state.cardNick = b.dataset.nick || ""; saveDraft(); updateCard(); }));
+        document.getElementById("openNoteLibBtn").addEventListener("click", openNoteLib);
+        document.getElementById("closeNoteLibBtn").addEventListener("click", closeNoteLib);
+        document.getElementById("noteLibBg").addEventListener("click", e => { if (e.target.id === "noteLibBg") closeNoteLib(); });
+        document.querySelectorAll("[data-col-load]").forEach(b => b.addEventListener("click", () => {
+          const col = COLLECTIONS[b.dataset.colLoad];
+          if (!col) return;
+          state.mode = "custom"; state.customItems = { ...col.items };
+          saveDraft(); renderMode(); renderCatalog(); renderSummaries();
+          toast(`Loaded "${col.label}" collection`);
+        }));
         document.getElementById("copyNoteBtn").addEventListener("click", () => {
           const txt = state.note.trim() || "Got you chocolate & heat patches.";
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
@@ -5619,7 +5691,7 @@ const BLINKIT_CATS = [
         document.getElementById("setClearRvBtn").addEventListener("click", () => { recentIds = []; writeJSON("softhour_recent_v1", recentIds); renderRecentlyViewed(); toast("Cleared recently viewed"); });
         document.getElementById("setResetAllBtn").addEventListener("click", () => { document.getElementById("resetDraftBtn").click(); closeSet(); });
         document.addEventListener("keydown", e => {
-          if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); closeSet(); return; }
+          if (e.key === "Escape") { closeSheet(); closeHist(); closeLoc(); closeFaq(); closeQuickView(); closeCompareSheet(); closePlan(); closeSet(); closeNoteLib(); return; }
           const tag = (e.target && e.target.tagName) || "";
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
           const k = e.key.toLowerCase();
@@ -5631,7 +5703,8 @@ const BLINKIT_CATS = [
           else if (k === "/") { e.preventDefault(); setMode("custom", true); setTimeout(() => { const inp = document.getElementById("itemSearch"); if (inp) inp.focus(); }, 120); }
         });
         window.addEventListener("popstate", () => {
-          if (document.getElementById("setBg").classList.contains("open")) closeSet();
+          if (document.getElementById("noteLibBg").classList.contains("open")) closeNoteLib();
+          else if (document.getElementById("setBg").classList.contains("open")) closeSet();
           else if (document.getElementById("planBg").classList.contains("open")) closePlan();
           else if (document.getElementById("cmpBg").classList.contains("open")) closeCompareSheet();
           else if (document.getElementById("qvBg").classList.contains("open")) closeQuickView();
