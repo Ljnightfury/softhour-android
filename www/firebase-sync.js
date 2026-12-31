@@ -107,7 +107,7 @@ function sanitizeSlices(raw) {
     plannerJson: capJsonString(JSON.stringify(planner), 4500) || "{}",
     chatJson: capJsonString(JSON.stringify(chat), 55000) || "[]",
     blinkitJson: capJsonString(JSON.stringify(reqs), 18000) || "[]",
-    appVersion: String(raw.appVersion || "v36").slice(0, 20),
+    appVersion: String(raw.appVersion || "v37").slice(0, 20),
     deviceLabel: deviceLabelText()
   };
   // Trim oldest orders/chat if somehow still near limits

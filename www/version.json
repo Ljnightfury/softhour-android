@@ -1,8 +1,8 @@
 {
-  "versionCode": 36,
-  "label": "v36",
-  "releasedAt": "2026-12-31T15:25:00Z",
-  "notes": "Smart AI v2: multi-turn memory (cheaper/bigger/more options), Hinglish & typo understanding, voice mic input, live bag add/remove, combo compare cards, and Gemini 2.5 Flash support.",
+  "versionCode": 37,
+  "label": "v37",
+  "releasedAt": "2026-12-31T15:35:00Z",
+  "notes": "18 new studio product packshots, in-bag qty & pack-size selector, allergen/cold-chain strip, dynamic smart add-ons, and shareable #box= gift links.",
   "minNativeShell": 1,
   "pwaUrl": "https://ljnightfury.github.io/softhour-android/",
   "apkUrl": "https://github.com/Ljnightfury/softhour-android/releases/download/latest/SoftHour.apk"

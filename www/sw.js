@@ -1,4 +1,4 @@
-const CACHE_NAME = "softhour-v40";
+const CACHE_NAME = "softhour-v41";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -62,6 +62,23 @@ const PRECACHE_URLS = [
   "./assets/items/real-silk.jpg",
   "./assets/items/real-teddy.jpg",
   "./assets/items/real-toblerone.jpg",
+  "./assets/items/real-cornetto.jpg",
+  "./assets/items/real-cupnoodle.jpg",
+  "./assets/items/real-donut.jpg",
+  "./assets/items/real-envelope.jpg",
+  "./assets/items/real-handcream.jpg",
+  "./assets/items/real-hotchoco.jpg",
+  "./assets/items/real-lavender-sachet.jpg",
+  "./assets/items/real-lipbalm.jpg",
+  "./assets/items/real-muffin.jpg",
+  "./assets/items/real-polaroid.jpg",
+  "./assets/items/real-popcorn.jpg",
+  "./assets/items/real-rollon.jpg",
+  "./assets/items/real-scrunchie.jpg",
+  "./assets/items/real-socks.jpg",
+  "./assets/items/real-sunflower.jpg",
+  "./assets/items/real-tampons.jpg",
+  "./assets/items/real-waffle.jpg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/favicon.png"
