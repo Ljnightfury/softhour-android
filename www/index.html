@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour — Period Care &amp; Comfort Delivery</title>
+  <title>SoftHour v20 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1823,6 +1823,10 @@
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes sheetUp { from { transform: translateY(48px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
 
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
     @media print {
       .site-head, .mob-dock, .rcp-actions, .site-foot, .track button, .cancel-bar, .remind-box, .offline-bar, .toast { display: none !important; }
       body { background: #fff !important; }
@@ -1948,6 +1952,7 @@
     .rv-pill img { width: 26px; height: 26px; object-fit: cover; border-radius: 5px; }
 
     .cmp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    @media (min-width: 640px) { .cmp-hint { display: none; } }
     .cmp-table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 480px; }
     .cmp-table th, .cmp-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .cmp-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--paper-tint); font-weight: 700; }
@@ -2002,7 +2007,7 @@
             <div class="store-status" id="storeStatusLine"><span class="store-dot" id="storeDot"></span><span id="storeStatusText">Open now · Express dispatch till 11:30 PM IST</span></div>
             <h1 class="hero-h1">Send her something comforting.</h1>
             <p class="hero-lead">
-              Choose a ready box at ₹299 to ₹999 (6 curated combos) — or mix her exact favourites item by item. Wrapped neatly with a printed cotton note card and dropped off fast.
+              Choose a ready box at ₹199 to ₹1,499 (10 curated combos) — or mix her exact favourites item by item. Wrapped neatly with a printed cotton note card and dropped off fast.
             </p>
             <div class="hero-cta-group">
               <button type="button" class="btn-solid" id="heroReadyCta">Shop ready boxes</button>
@@ -2122,18 +2127,18 @@
             <div class="mode-switch" role="tablist" aria-label="Box mode">
               <button type="button" class="mode-btn active" id="modePresetBtn" role="tab" aria-selected="true">
                 Ready boxes
-                <small>₹249 – ₹1,299 · 8 combos</small>
+                <small>₹199 – ₹1,499 · 10 combos</small>
               </button>
               <button type="button" class="mode-btn" id="modeCustomBtn" role="tab" aria-selected="false">
                 Build your own
-                <small>120 products · 245+ options</small>
+                <small>140 products · 285+ options</small>
               </button>
             </div>
 
             <div id="presetSection">
               <div class="preset-head-row">
-                <p class="step-sub" style="margin:0;">8 ready combos — free delivery &amp; cotton note card included.</p>
-                <button type="button" class="text-btn" id="openCompareBtn">Compare all 8</button>
+                <p class="step-sub" style="margin:0;">10 ready combos — free delivery &amp; cotton note card included.</p>
+                <button type="button" class="text-btn" id="openCompareBtn">Compare all 10</button>
               </div>
               <div class="combo-offers-bar" id="comboOffersBar">
                 <button type="button" class="offer-pill" data-offer-code="FIRST50"><strong>FIRST50</strong> ₹50 off ₹399+</button>
@@ -2446,7 +2451,7 @@
     <section class="how-sec">
       <div class="wrap">
         <div class="how-grid">
-          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹249 to ₹1,299 (8 curated combos) — or hand-pick from 120 products (245+ pack options) and Blinkit requests.</p></div>
+          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹199 to ₹1,499 (10 curated combos) — or hand-pick from 140 products (285+ pack options) and Blinkit requests.</p></div>
           <div class="how-card"><span class="how-num">02</span><strong>Add her note &amp; preference</strong><p>Write a quick line for the 350gsm cotton card and pick eggless or surprise-call rules.</p></div>
           <div class="how-card"><span class="how-num">03</span><strong>Discreet drop-off in ~45 mins</strong><p>Arrives sealed inside an unbranded brown kraft carry bag with live status tracking.</p></div>
         </div>
@@ -2583,9 +2588,9 @@
 
   <div class="sheet-bg" id="cmpBg" aria-hidden="true">
     <div class="sheet" style="max-width:680px;" role="dialog" aria-modal="true" aria-label="Compare ready boxes">
-      <div class="sum-heading"><h3>Compare all 8 combos</h3><button type="button" class="text-btn" id="closeCmpBtn">Close</button></div>
+      <div class="sum-heading"><h3>Compare all 10 combos</h3><button type="button" class="text-btn" id="closeCmpBtn">Close</button></div>
       <div class="sheet-scroll">
-        <div class="cmp-scroll" id="cmpBody"></div>
+        <p style="margin:0 0 8px;font-size:11px;color:var(--muted);" class="cmp-hint">Swipe horizontally to compare Heat, Pads, Tea &amp; Cozy columns.</p><div class="cmp-scroll" id="cmpBody"></div>
       </div>
     </div>
   </div>
@@ -2679,6 +2684,25 @@
       ];
 
       const TIERS = [
+        {
+          id: "tier-199",
+          price: 199,
+          mrp: 245,
+          name: "Midnight Choco Fix",
+          label: "Mini · 4 items",
+          popular: false,
+          badge: "Starter",
+          short: "Instant pocket treat: Dairy Milk Silk, 5 Star Oreo, Lay's Salted & mini note card.",
+          img: "./assets/tier_399.jpg",
+          tags: ["Silk", "5 Star", "Lay's", "Card"],
+          has: { heat: "—", pads: "—", tea: "—", cozy: "—" },
+          items: [
+            "Cadbury Dairy Milk Silk (60g)",
+            "Cadbury 5 Star Oreo Bar (42g)",
+            "Lay's Classic Salted Chips (50g)",
+            "Mini Cotton Note Card"
+          ]
+        },
         {
           id: "tier-249",
           price: 249,
@@ -2854,6 +2878,36 @@
             "Warm Vanilla Soy Candle (60g)",
             "350gsm Cotton Note Card & Navy Ribbon"
           ]
+        },
+        {
+          id: "tier-1499",
+          price: 1499,
+          mrp: 1990,
+          name: "Ultimate Care Vault",
+          label: "Grand · 16 items",
+          popular: false,
+          badge: "Grand gift",
+          short: "Everything she could wish for: rechargeable velvet heating pad, 2x pads, 3x patches, Lindt, Ferrero, Biscoff, Nutella, chips, teas, socks, eye mask, sheet mask & candle.",
+          img: "./assets/tier_699.jpg",
+          tags: ["Electric pad", "2x pads", "Lindt + Ferrero", "Spa + Candle"],
+          has: { heat: "Electric + 3", pads: "2 packs", tea: "2 teas", cozy: "Full spa" },
+          items: [
+            "Velvet Rechargeable Electric Heating Pad",
+            "Whisper Ultra Clean XL+ (14 pcs)",
+            "Plush Pure Cotton Pads (14 pcs)",
+            "3x Self-Heating Cramp Patches",
+            "Lindt Excellence 70% Dark Bar (100g)",
+            "Ferrero Rocher (4 pcs gift box)",
+            "Nutella Hazelnut Spread Mini (180g)",
+            "Lotus Biscoff Caramelised Biscuits (125g)",
+            "Sea-Salt Kettle Chips + Chilli-Lime Almonds",
+            "Twinings Chamomile + Hibiscus Mint Tea",
+            "Garnier Hydra Bomb Chamomile Sheet Mask",
+            "Sleeping Silk Eye Mask + Satin Scrunchie",
+            "Oatmeal Ribbed Cozy Socks",
+            "Warm Vanilla Soy Candle (60g)",
+            "350gsm Cotton Card, Navy Ribbon & Gold Seal"
+          ]
         }
       ];
 
@@ -2999,7 +3053,28 @@
         { id: "rl-heatingpad", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, pop: true, name: "Velvet Electric Heating Pad", detail: "Rechargeable · pouch", price: 349, mrp: 449, img: "./assets/items/r-bottle.jpg", vars: [{ label: "Classic Navy", price: 349, mrp: 449 }, { label: "Plush Charcoal", price: 369, mrp: 469 }] },
         { id: "td-greentea", brand: "Tetley", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Lemon & Honey Green Tea", detail: "10 bags · light", price: 78, mrp: 95, img: "./assets/items/t-cham.jpg", vars: [{ label: "10 bags", price: 78, mrp: 95 }, { label: "25 bags", price: 165, mrp: 199 }] },
         { id: "ic-baskin", brand: "Baskin Robbins", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, pop: true, name: "Cotton Candy / Chocoholic Tub", detail: "125ml · single cup", price: 105, mrp: 125, img: "./assets/items/c-praline.jpg", vars: [{ label: "Cotton Candy", price: 105, mrp: 125 }, { label: "Chocoholic", price: 115, mrp: 135 }] },
-        { id: "sp-lipscrub", brand: "mCaffeine", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Choco Lip Scrub + Balm Duo", detail: "12g · smoothing", price: 185, mrp: 229, img: "./assets/items/c-dark.jpg", vars: [{ label: "Scrub only", price: 115, mrp: 145 }, { label: "Scrub + Balm", price: 185, mrp: 229 }] }
+        { id: "sp-lipscrub", brand: "mCaffeine", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Choco Lip Scrub + Balm Duo", detail: "12g · smoothing", price: 185, mrp: 229, img: "./assets/items/c-dark.jpg", vars: [{ label: "Scrub only", price: 115, mrp: 145 }, { label: "Scrub + Balm", price: 185, mrp: 229 }] },
+        // --- v20 Extra 20 Products (Total: 140 products across 12 aisles) ---
+        { id: "c-perk", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Perk Crisp Wafer Chocolate", detail: "28g · light crunch", price: 20, mrp: 25, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 bar", price: 20, mrp: 25 }, { label: "Pack of 5", price: 92, mrp: 120 }] },
+        { id: "c-galaxy", brand: "Galaxy", cat: "Chocolate", sub: "Imported", veg: true, pop: true, name: "Smooth Milk Chocolate Bar", detail: "56g · silky", price: 70, mrp: 85, img: "./assets/items/c-praline.jpg", vars: [{ label: "56g bar", price: 70, mrp: 85 }, { label: "110g bar", price: 135, mrp: 165 }] },
+        { id: "c-gems", brand: "Cadbury", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Gems Colourful Choco Pouch", detail: "40g · fun crunch", price: 30, mrp: 35, img: "./assets/items/c-praline.jpg", vars: [{ label: "40g pouch", price: 30, mrp: 35 }, { label: "79g jar", price: 65, mrp: 75 }] },
+        { id: "ck-littlehearts", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Little Hearts Sugar Biscuits", detail: "75g · puff", price: 25, mrp: 30, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "75g pack", price: 25, mrp: 30 }, { label: "Pack of 3", price: 70, mrp: 90 }] },
+        { id: "ck-chococake", brand: "Sunfeast", cat: "Cookies & Sweet", sub: "Bakery", veg: true, name: "Bounce Choco Twist Cream", detail: "120g · bite", price: 28, mrp: 35, img: "./assets/items/c-cookie.jpg", vars: [{ label: "120g pack", price: 28, mrp: 35 }, { label: "Twin pack", price: 54, mrp: 70 }] },
+        { id: "ch-unclechipps", brand: "Uncle Chipps", cat: "Chips & Crisps", sub: "Spicy", veg: true, name: "Spicy Treat Potato Chips", detail: "50g · classic", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "50g bag", price: 20, mrp: 25 }, { label: "Pack of 3", price: 56, mrp: 75 }] },
+        { id: "ch-kettle", brand: "Kettle Studio", cat: "Chips & Crisps", sub: "Salted", veg: true, pop: true, name: "Mature Cheddar & Red Onion", detail: "113g · gourmet", price: 99, mrp: 120, img: "./assets/items/s-chips.jpg", vars: [{ label: "45g bag", price: 45, mrp: 55 }, { label: "113g share", price: 99, mrp: 120 }] },
+        { id: "ns-pistachio", brand: "Farmley", cat: "Nuts & Savory", sub: "Roasted", veg: true, name: "Roasted Salted Pistachios", detail: "100g · in-shell", price: 185, mrp: 229, img: "./assets/items/s-chilli.jpg", vars: [{ label: "100g pack", price: 185, mrp: 229 }, { label: "200g pack", price: 349, mrp: 440 }] },
+        { id: "ns-khatta", brand: "Haldiram's", cat: "Nuts & Savory", sub: "Spicy", veg: true, name: "Khatta Meetha Mix Namkeen", detail: "200g · sweet-tangy", price: 50, mrp: 60, img: "./assets/items/s-mix.jpg", vars: [{ label: "200g pack", price: 50, mrp: 60 }, { label: "400g pack", price: 95, mrp: 115 }] },
+        { id: "in-buldak", brand: "Samyang", cat: "Instant Food", sub: "Noodles", veg: true, pop: true, name: "Carbonara Buldak Cup Noodles", detail: "80g · creamy spicy", price: 165, mrp: 199, img: "./assets/items/t-ginger.jpg", vars: [{ label: "Carbonara cup", price: 165, mrp: 199 }, { label: "Cheese pouch", price: 145, mrp: 175 }] },
+        { id: "in-oatmeal", brand: "Quaker", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Homestyle Masala Oats Cup", detail: "40g · 3 mins", price: 35, mrp: 42, img: "./assets/items/t-cham.jpg", vars: [{ label: "40g cup", price: 35, mrp: 42 }, { label: "Pack of 3", price: 99, mrp: 126 }] },
+        { id: "p-panty", brand: "Carefree", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Breathe Aloe Panty Liners", detail: "20 pcs · daily fresh", price: 135, mrp: 160, img: "./assets/items/r-pads.jpg", vars: [{ label: "20 liners", price: 135, mrp: 160 }, { label: "40 liners", price: 255, mrp: 310 }] },
+        { id: "rl-vicks", brand: "Vicks", cat: "Relief", sub: "Balm & Oil", veg: false, name: "VapoRub Soothing Mini Jar", detail: "25ml · eucalyptus", price: 92, mrp: 110, img: "./assets/items/r-patch1.jpg", vars: [{ label: "25ml jar", price: 92, mrp: 110 }, { label: "50ml jar", price: 165, mrp: 199 }] },
+        { id: "rl-gelbag", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, name: "Microwave Warm Grain Compress", detail: "Reusable · lavender", price: 295, mrp: 379, img: "./assets/items/r-bottle.jpg", vars: [{ label: "Lavender fill", price: 295, mrp: 379 }, { label: "Unscented", price: 279, mrp: 359 }] },
+        { id: "td-hotchoco", brand: "Hershey's", cat: "Tea & Drinks", sub: "Hydration", cold: true, veg: true, name: "Chocolate Flavoured Milkshake", detail: "180ml · chilled", price: 35, mrp: 42, img: "./assets/items/c-dark.jpg", vars: [{ label: "180ml pack", price: 35, mrp: 42 }, { label: "Pack of 3", price: 98, mrp: 126 }] },
+        { id: "td-matcha", brand: "Vahdam", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Mint Matcha / Earl Grey Sachets", detail: "10 bags · calm lift", price: 145, mrp: 185, img: "./assets/items/t-cham.jpg", vars: [{ label: "Earl Grey (10)", price: 145, mrp: 185 }, { label: "Turmeric Latte", price: 165, mrp: 210 }] },
+        { id: "ic-magnum", brand: "Kwality Wall's", cat: "Ice Cream", sub: "Premium", cold: true, veg: true, pop: true, name: "Magnum Almond Ice Cream Bar", detail: "80ml · Belgian coat", price: 85, mrp: 99, img: "./assets/items/c-almond.jpg", vars: [{ label: "Almond 80ml", price: 85, mrp: 99 }, { label: "Truffle 80ml", price: 85, mrp: 99 }] },
+        { id: "z-clawclip", brand: "SoftHour Home", cat: "Cozy", sub: "Accessories", veg: false, name: "Matte Tortoiseshell Claw Clip", detail: "Large · no-snag", price: 115, mrp: 149, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "1 large clip", price: 115, mrp: 149 }, { label: "Duo set", price: 199, mrp: 280 }] },
+        { id: "sp-cleanser", brand: "Dot & Key", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Mini Cica Soothing Gel Mask", detail: "25g · cooling", price: 165, mrp: 199, img: "./assets/items/z-sprig.jpg", vars: [{ label: "25g mini", price: 165, mrp: 199 }, { label: "60g jar", price: 345, mrp: 420 }] },
+        { id: "bk-waffle", brand: "Belgian Waffle", cat: "Bakery & Cakes", sub: "Desserts", veg: true, name: "Triple Choco Crispy Waffle Pack", detail: "1 pc · eggless", price: 149, mrp: 180, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 waffle", price: 149, mrp: 180 }, { label: "2 waffles", price: 279, mrp: 360 }] }
       ];
 
       const SUB_FILTERS = {
@@ -4765,7 +4840,7 @@ const BLINKIT_CATS = [
         document.querySelectorAll("[data-qvibe]").forEach(b => b.classList.toggle("selected", b.dataset.qvibe === quizVibe));
         let recTier = "tier-499", recName = "Care Classic (₹499)", why = "Balanced chocolate, snacks & one heat patch.";
         if (quizDay === "mild") { recTier = "tier-399"; recName = "Sweet Pick-Me-Up (₹399)"; why = "Light, sweet & easy pick for early day."; }
-        else if (quizDay === "rough") { recTier = "tier-699"; recName = "Ultimate Hug (₹699)"; why = "2 heat patches, cozy socks, cookies & tea."; }
+        else if (quizDay === "rough") { recTier = "tier-899"; recName = "Period Survival Kit (₹899)"; why = "Pads, 2 heat patches, Silk, cookies, chips & cozy socks."; }
         document.getElementById("quizResult").innerHTML = `
           <div><strong>Best match: ${recName}</strong><br />${why} · Vibe: ${quizVibe}</div>
           <button type="button" class="btn-solid" id="applyQuizBtn" style="padding:8px 14px;font-size:12.5px;">Apply pick</button>
