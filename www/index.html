@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v22 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v23 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1715,6 +1715,10 @@
     .rv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .diet-pill { background: var(--paper); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--ink-mid); cursor: pointer; white-space: nowrap; }
     .diet-pill.active { background: var(--clay-wash); border-color: var(--ink); color: var(--ink); }
+    .card-mock.stock-ivory { background: #FCFAF5; border-color: #DFD8C8; }
+    .card-mock.stock-navy { background: #F5F7FA; border: 1.5px solid #1B2A4A; }
+    .card-mock.stock-gold { background: #FDFAF2; border: 1.5px solid #C9A96A; }
+    .card-mock.stock-white { background: #FFFFFF; border-color: #E2E2DE; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2429,6 +2433,10 @@
                   <div class="style-row" id="cardFontRow"></div>
                 </div>
               </div>
+              <div class="field" style="margin:10px 0 12px;">
+                <span class="field-heading">Paper stock <small>4 classic finishes</small></span>
+                <div class="style-row" id="cardStockRow"></div>
+              </div>
 
               <div class="card-mock" id="liveCardMock" aria-live="polite">
                 <div class="card-mock-head">
@@ -2456,6 +2464,13 @@
                 <span>
                   <strong>Use a plain outer bag</strong>
                   <span>Arrives in an unbranded brown kraft carry bag with no period-care text outside.</span>
+                </span>
+              </label>
+              <label class="discreet-opt" style="margin-top:12px;padding-top:12px;">
+                <input type="checkbox" id="hideSlipBox" />
+                <span>
+                  <strong>Hide product list on outer slip</strong>
+                  <span>Marks parcel as “SoftHour Gift Parcel” only — zero snack or care item names printed outside.</span>
                 </span>
               </label>
 
@@ -3154,6 +3169,12 @@ const BLINKIT_CATS = [
         { id: "charcoal", name: "Charcoal band" },
         { id: "twine", name: "Gold cord" }
       ];
+      const CARD_STOCKS = [
+        { id: "ivory", name: "Ivory cotton" },
+        { id: "navy", name: "Navy border" },
+        { id: "gold", name: "Gold foil rule" },
+        { id: "white", name: "Minimal white" }
+      ];
       const CARD_FONTS = [
         { id: "serif", name: "Serif" },
         { id: "sans", name: "Clean sans" },
@@ -3190,7 +3211,9 @@ const BLINKIT_CATS = [
         { id: "tough", label: "Tough week", notes: ["Zero plans tonight. Snacks & tea only.", "Take the evening off. Dinner is on me.", "Put your phone on silent and eat the cookies."] },
         { id: "just", label: "Just because", notes: ["Saw these and thought of you.", "Leaving this at the door, rest up.", "Open when you want snacks."] },
         { id: "distance", label: "Long distance", notes: ["Wish I could hand this to you myself.", "Sending tea & chocolate from afar.", "Open this and call me when you feel better."] },
-        { id: "sorry", label: "Peace offering", notes: ["Sorry about earlier. Snacks attached.", "My bad — please eat the chocolate first.", "Truce? Left something warm at your door."] }
+        { id: "sorry", label: "Peace offering", notes: ["Sorry about earlier. Snacks attached.", "My bad — please eat the chocolate first.", "Truce? Left something warm at your door."] },
+        { id: "bday", label: "Birthday / Special", notes: ["Happy day! Eat all the cake & chocolate first.", "Celebrating you — unwrap slowly.", "Save a bite for me when I see you!"] },
+        { id: "study", label: "Exam / Work push", notes: ["Take a 20-minute break. Tea & snacks on me.", "Power through tonight — proud of you.", "Zero cooking during deadlines. Eat well."] }
       ];
       const CHECKOUT_ADDONS = ["r-patch1", "c-dark", "z-sprig", "z-scrunchie", "s-chips"];
       const PROMOS = {
@@ -3295,6 +3318,8 @@ const BLINKIT_CATS = [
         occasionId: "period",
         ribbonId: "navy",
         cardFontId: "serif",
+        cardStockId: "ivory",
+        hideSlip: false,
         riderTip: 0,
         customDate: "",
         saveRecipient: true,
@@ -3889,7 +3914,10 @@ const BLINKIT_CATS = [
         const el = document.getElementById("quickNotes");
         el.innerHTML = list.map(n => `<button type="button" class="q-note ${state.note.trim() === n ? "active" : ""}" data-q="${esc(n)}">${esc(n)}</button>`).join("");
         el.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => {
-          state.note = b.dataset.q; document.getElementById("noteInput").value = state.note; saveDraft(); renderNotes(); updateCard();
+          const nm = (state.rName || "").trim().split(" ")[0];
+          const base = b.dataset.q;
+          state.note = (nm && base.length < 185 && !base.includes(nm)) ? `${nm} — ${base}` : base;
+          document.getElementById("noteInput").value = state.note; saveDraft(); renderNotes(); updateCard();
         }));
       }
 
@@ -3942,7 +3970,7 @@ const BLINKIT_CATS = [
         document.getElementById("charCount").textContent = `${state.note.length} / 220`;
         const mock = document.getElementById("liveCardMock");
         if (mock) {
-          mock.className = `card-mock ribbon-${state.ribbonId || "navy"} font-${state.cardFontId || "serif"}`;
+          mock.className = `card-mock ribbon-${state.ribbonId || "navy"} font-${state.cardFontId || "serif"} stock-${state.cardStockId || "ivory"}`;
         }
         const kp = document.getElementById("kraftBoxPreview");
         if (kp) {
@@ -4176,7 +4204,9 @@ const BLINKIT_CATS = [
           cardFontId: state.cardFontId || "serif",
           ribbonId: state.ribbonId || "navy",
           riderTip: p.tip || 0,
-          discreet: !!state.discreet
+          discreet: !!state.discreet,
+          hideSlip: !!state.hideSlip,
+          cardStockId: state.cardStockId || "ivory"
         };
 
         if (state.saveRecipient) {
@@ -4264,7 +4294,7 @@ const BLINKIT_CATS = [
             ${o.riderNote ? `<div class="rcp-row"><span>Rider note</span><span>${esc(o.riderNote)}</span></div>` : ""}
             <div class="rcp-row"><span>Delivery</span><span>${esc(o.timing)}</span></div>
             <div class="rcp-row"><span>Payment</span><span>${esc(o.payMethod)}</span></div>
-            <div class="rcp-row"><span>Outer bag</span><span>${o.discreet ? "Plain brown kraft" : "SoftHour bag"}</span></div>
+            <div class="rcp-row"><span>Outer bag</span><span>${o.discreet ? "Plain brown kraft" : "SoftHour bag"}${o.hideSlip ? " · No item names" : ""}</span></div>
             ${o.noCallHer ? `<div class="rcp-row"><span>Surprise call rule</span><span>Call sender${o.sPhone ? ` (+91 ${esc(o.sPhone)})` : ""}</span></div>` : ""}
             ${o.occasionLabel ? `<div class="rcp-row"><span>Occasion</span><span>${esc(o.occasionLabel)}</span></div>` : ""}
             ${o.ribbonName ? `<div class="rcp-row"><span>Wrap</span><span>${esc(o.ribbonName)}</span></div>` : ""}
@@ -4612,6 +4642,11 @@ const BLINKIT_CATS = [
           state.ribbonId = b.dataset.rib; saveDraft(); renderStyleChoices(); updateCard();
         }));
 
+        const sRow = document.getElementById("cardStockRow");
+        if (sRow) {
+          sRow.innerHTML = CARD_STOCKS.map(st => `<button type="button" class="style-chip ${(state.cardStockId || "ivory") === st.id ? "selected" : ""}" data-stock="${st.id}">${esc(st.name)}</button>`).join("");
+          sRow.querySelectorAll("[data-stock]").forEach(b => b.addEventListener("click", () => { state.cardStockId = b.dataset.stock; saveDraft(); renderStyleChoices(); updateCard(); }));
+        }
         const fRow = document.getElementById("cardFontRow");
         fRow.innerHTML = CARD_FONTS.map(f => `
           <button type="button" class="style-chip ${state.cardFontId === f.id ? "selected" : ""}" data-font="${f.id}">${esc(f.name)}</button>
@@ -5041,6 +5076,7 @@ const BLINKIT_CATS = [
         document.getElementById("riderNote").value = state.riderNote || "";
         document.getElementById("noteInput").value = state.note;
         document.getElementById("discreetBox").checked = !!state.discreet;
+        const hsEl = document.getElementById("hideSlipBox"); if (hsEl) hsEl.checked = !!state.hideSlip;
         document.getElementById("noCallHerBox").checked = !!state.noCallHer;
         document.getElementById("sPhone").value = state.sPhone || "";
         document.getElementById("saveRecipientBox").checked = !!state.saveRecipient;
@@ -5185,7 +5221,8 @@ const BLINKIT_CATS = [
           reader.readAsText(file);
         });
         document.getElementById("noteInput").addEventListener("input", e => { state.note = e.target.value; saveDraft(); renderNotes(); updateCard(); });
-        document.getElementById("discreetBox").addEventListener("change", e => { state.discreet = e.target.checked; saveDraft(); renderSummaries(); });
+        document.getElementById("discreetBox").addEventListener("change", e => { state.discreet = e.target.checked; saveDraft(); });
+        document.getElementById("hideSlipBox").addEventListener("change", e => { state.hideSlip = e.target.checked; saveDraft(); toast(e.target.checked ? "Outer slip hides item list" : "Standard packing slip"); });
 
         document.getElementById("btnAsap").addEventListener("click", () => { state.timing = "asap"; saveDraft(); renderSchedule(); renderSummaries(); });
         document.getElementById("btnSched").addEventListener("click", () => { state.timing = "schedule"; saveDraft(); renderSchedule(); renderSummaries(); });
