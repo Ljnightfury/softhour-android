@@ -1,4 +1,4 @@
-const CACHE_NAME = "softhour-v26";
+const CACHE_NAME = "softhour-v27";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
