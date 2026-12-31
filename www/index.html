@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v21 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v22 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1704,6 +1704,17 @@
     .nick-chip.active { background: var(--clay-wash); border-color: var(--ink); color: var(--ink); font-weight: 600; }
     .saved-partner-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
     .saved-partner-row span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .allergy-warn { display: none; background: #FDF3E7; border: 1px solid #E4C396; color: #6E4211; border-radius: var(--r-sm); padding: 9px 12px; font-size: 12px; margin: 10px 0 0; line-height: 1.4; }
+    .allergy-warn.visible { display: block; }
+    .qv-pair-box { margin-top: 12px; padding: 10px 12px; background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qv-pair-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .qv-pair-left img { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+    .qv-pair-left strong { display: block; font-size: 12px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .qv-pair-left span { font-size: 11px; color: var(--muted); }
+    .qv-share-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; }
+    .rv-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .diet-pill { background: var(--paper); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--ink-mid); cursor: pointer; white-space: nowrap; }
+    .diet-pill.active { background: var(--clay-wash); border-color: var(--ink); color: var(--ink); }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2207,6 +2218,8 @@
                   <span class="veg-mark" aria-hidden="true"></span>
                   Veg only
                 </button>
+                <button type="button" class="diet-pill" id="nutFreeBtn" aria-pressed="false">Nut-free</button>
+                <button type="button" class="diet-pill" id="coldOnlyBtn" aria-pressed="false">Cold pack</button>
               </div>
 
               <div class="fav-bar" id="favBar">
@@ -2244,7 +2257,7 @@
               </div>
 
               <div class="auto-combo-bar" id="autoComboBar"></div>
-              <div class="recent-viewed-wrap" id="recentViewedWrap"><div class="rv-title">Recently viewed</div><div class="rv-strip" id="recentViewedStrip"></div></div>
+              <div class="recent-viewed-wrap" id="recentViewedWrap"><div class="rv-head"><div class="rv-title" style="margin:0;">Recently viewed</div><button type="button" class="text-btn muted" id="clearRvBtn" style="font-size:11px;">Clear</button></div><div class="rv-strip" id="recentViewedStrip"></div></div>
               <div class="byo-stats-strip" id="byoStatsStrip"></div>
               <div class="box-meter">
                 <div class="box-meter-row">
@@ -2305,6 +2318,7 @@
             <p class="step-sub" id="step2Sub">Optional. We swap the snack inside to match.</p>
             <div class="vibes" id="vibesEl" role="radiogroup" aria-label="Preference"></div>
             <p class="vibe-detail" id="vibeDetail"></p>
+            <div class="allergy-warn" id="allergyWarn"></div>
           </section>
 
           <!-- Step 3 -->
@@ -3270,6 +3284,8 @@ const BLINKIT_CATS = [
         subCat: "All",
         inComboOnly: false,
         savedOnly: false,
+        nutFreeOnly: false,
+        coldOnly: false,
         selectedVars: {},
         showAllCatalog: false,
         priceFilter: "all",
@@ -3328,7 +3344,7 @@ const BLINKIT_CATS = [
         400: { "c-dark": 1, "r-patch1": 1, "t-cham": 1, "s-chips": 1 },
         500: { "c-dark": 1, "s-mix": 1, "r-patch2": 1, "t-ginger": 1 },
         700: { "c-dark": 1, "c-cookie": 1, "s-mix": 1, "r-patch2": 1, "z-socks": 1 },
-        999: { "c-lindt": 1, "c-ferrero": 1, "r-patch2": 1, "t-tin": 1, "z-socks": 1, "z-scrunchie": 1 }
+        999: { "c-dark": 1, "c-silk": 1, "c-cookie": 1, "s-chips": 1, "r-patch2": 1, "t-tin": 1, "z-socks": 1 }
       };
       let currentOrder = orders[0] || null;
       let stageIdx = 1;
@@ -3690,6 +3706,10 @@ const BLINKIT_CATS = [
           svBtn.classList.toggle("active", !!state.savedOnly);
           svBtn.setAttribute("aria-pressed", String(!!state.savedOnly));
         }
+        const nfBtn = document.getElementById("nutFreeBtn");
+        if (nfBtn) { nfBtn.classList.toggle("active", !!state.nutFreeOnly); nfBtn.setAttribute("aria-pressed", String(!!state.nutFreeOnly)); }
+        const coBtn = document.getElementById("coldOnlyBtn");
+        if (coBtn) { coBtn.classList.toggle("active", !!state.coldOnly); coBtn.setAttribute("aria-pressed", String(!!state.coldOnly)); }
         const vegBtn = document.getElementById("vegOnlyBtn");
         if (vegBtn) { vegBtn.classList.toggle("active", !!state.vegOnly); vegBtn.setAttribute("aria-pressed", String(!!state.vegOnly)); }
         const sortSel = document.getElementById("itemSort");
@@ -3706,9 +3726,12 @@ const BLINKIT_CATS = [
           const priceOk = state.priceFilter === "all" || (state.priceFilter === "u100" && pVal < 100) || (state.priceFilter === "100-200" && pVal >= 100 && pVal <= 200) || (state.priceFilter === "200+" && pVal > 200);
           const comboOk = !state.inComboOnly || skuCountForItem(i.id) > 0;
           const savedOk = !state.savedOnly || favItemIds.includes(i.id);
+          const hasNut = /almond|peanut|cashew|pistachio|hazelnut|walnut|nutella|ferrero|snickers|nut|toblerone/i.test(i.name + " " + (i.sub || "") + " " + (i.detail || ""));
+          const nutOk = !state.nutFreeOnly || !hasNut;
+          const coldOk = !state.coldOnly || !!i.cold;
           const varTxt = (i.vars || []).map(v => v.label).join(" ");
           const qOk = !q || i.name.toLowerCase().includes(q) || (i.brand || "").toLowerCase().includes(q) || (i.sub || "").toLowerCase().includes(q) || i.cat.toLowerCase().includes(q) || i.detail.toLowerCase().includes(q) || varTxt.toLowerCase().includes(q);
-          return catOk && subOk && vegOk && priceOk && comboOk && savedOk && qOk;
+          return catOk && subOk && vegOk && priceOk && comboOk && savedOk && nutOk && coldOk && qOk;
         });
 
         const getActiveVar = item => {
@@ -3727,7 +3750,7 @@ const BLINKIT_CATS = [
           metaEl.innerHTML = `<span>Showing <strong>${visible.length}</strong> product${visible.length === 1 ? "" : "s"} (${totalVariants} pack options)</span><span>${q || state.activeCat !== "All" || state.inComboOnly ? `<button type="button" class="text-btn muted" id="quickClearFilter">Clear filter</button>` : "Tap any item for details"}</span>`;
           const qcf = document.getElementById("quickClearFilter");
           if (qcf) qcf.addEventListener("click", () => {
-            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false;
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false; state.nutFreeOnly = false; state.coldOnly = false;
             document.getElementById("itemSearch").value = ""; renderCatalog();
           });
         }
@@ -3739,14 +3762,14 @@ const BLINKIT_CATS = [
           if (moreWrap) moreWrap.innerHTML = "";
           const rf = document.getElementById("resetFiltersBtn");
           if (rf) rf.addEventListener("click", () => {
-            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false;
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false; state.nutFreeOnly = false; state.coldOnly = false;
             document.getElementById("itemSearch").value = "";
             renderCatalog();
           });
           return;
         }
 
-        const shouldCap = state.activeCat === "All" && !q && !state.vegOnly && !state.inComboOnly && !state.savedOnly && !state.showAllCatalog && visible.length > 21;
+        const shouldCap = state.activeCat === "All" && !q && !state.vegOnly && !state.inComboOnly && !state.savedOnly && !state.nutFreeOnly && !state.coldOnly && !state.showAllCatalog && visible.length > 21;
         const shown = shouldCap ? visible.slice(0, 21) : visible;
 
         grid.innerHTML = shown.map(item => {
@@ -3843,6 +3866,17 @@ const BLINKIT_CATS = [
           </button>
         `).join("");
         document.getElementById("vibeDetail").textContent = (isCustom ? curPackPref() : curVibe()).detail;
+        const aw = document.getElementById("allergyWarn");
+        if (aw) {
+          if (isCustom && state.packPrefId === "nonuts") {
+            const pNow = getPricing();
+            const flagged = pNow.items.filter(it => /almond|peanut|cashew|pistachio|hazelnut|walnut|nutella|ferrero|snickers|nut|toblerone/i.test(it.name));
+            if (flagged.length) {
+              aw.classList.add("visible");
+              aw.textContent = "Allergy check: " + flagged.map(f => f.name).slice(0, 3).join(", ") + (flagged.length > 3 ? "…" : "") + " may contain nuts — our packing team will swap them or enable the Nut-free filter in Step 01.";
+            } else { aw.classList.remove("visible"); aw.textContent = ""; }
+          } else { aw.classList.remove("visible"); aw.textContent = ""; }
+        }
         el.querySelectorAll("[data-pref]").forEach(btn => btn.addEventListener("click", () => {
           if (isCustom) state.packPrefId = btn.dataset.pref; else state.vibeId = btn.dataset.pref;
           saveDraft(); renderVibes(); if (!isCustom) renderTiers(); renderSummaries();
@@ -4679,6 +4713,14 @@ const BLINKIT_CATS = [
                 </div>` : ""}
               <p class="qv-desc">${esc(meta.desc)}</p>
               <div class="qv-tip">${esc(meta.tip)}</div>
+              ${(() => {
+                const pairMap = { "Chocolate": "t-cham", "Cookies & Sweet": "in-cocoa", "Chips & Crisps": "td-coke", "Nuts & Savory": "t-ginger", "Instant Food": "td-coldbrew", "Pads & Care": "r-patch1", "Relief": "t-ginger", "Tea & Drinks": "s-biscuit", "Ice Cream": "ck-brownie", "Cozy": "t-cham", "Skincare & Spa": "z-candle", "Bakery & Cakes": "td-coldbrew" };
+                const pid = pairMap[item.cat];
+                const pit = pid && pid !== item.id ? CATALOG.find(x => x.id === pid) : null;
+                if (!pit) return "";
+                return `<div class="qv-pair-box"><div class="qv-pair-left"><img src="${pit.img}" alt="" /><div><strong>Pairs with: ${esc(pit.name)}</strong><span>₹${pit.price} · ${esc(pit.cat)}</span></div></div><button type="button" class="text-btn" data-qv-pair="${pit.id}">+ Pair</button></div>`;
+              })()}
+              <div class="qv-share-row"><span style="color:var(--muted);">SKU: ${esc(item.id)}</span><button type="button" class="text-btn muted" data-qv-share>Copy item details</button></div>
               <div id="qvAction">
                 ${qty === 0
                   ? `<button type="button" class="btn-solid" data-qv-inc="${sKey}" style="width:100%;">Add to combo · ₹${v.price}</button>`
@@ -4699,12 +4741,19 @@ const BLINKIT_CATS = [
         }));
         body.querySelectorAll("[data-qv-inc]").forEach(b => b.addEventListener("click", () => { changeQty(sKey, 1); openQuickView(id); }));
         body.querySelectorAll("[data-qv-dec]").forEach(b => b.addEventListener("click", () => { changeQty(sKey, -1); openQuickView(id); }));
+        body.querySelectorAll("[data-qv-pair]").forEach(b => b.addEventListener("click", () => { changeQty(b.dataset.qvPair, 1); toast("Paired item added"); openQuickView(id); }));
+        const shBtn = body.querySelector("[data-qv-share]");
+        if (shBtn) shBtn.addEventListener("click", () => {
+          const msg = `${item.brand ? item.brand + " " : ""}${item.name} (${v.label}) — ₹${v.price} on SoftHour`;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(()=>{});
+          toast("Item details copied");
+        });
         recentIds = [id, ...recentIds.filter(x => x !== id)].slice(0, 5);
         writeJSON("softhour_recent_v1", recentIds);
         renderRecentlyViewed();
+        closeAllSheets("qvBg");
         document.getElementById("qvBg").classList.add("open");
         document.getElementById("qvBg").setAttribute("aria-hidden", "false");
-        syncSheetLock();
         syncSheetLock();
       }
 
@@ -5279,6 +5328,9 @@ const BLINKIT_CATS = [
         document.getElementById("savedOnlyBtn").addEventListener("click", () => { state.savedOnly = !state.savedOnly; state.showAllCatalog = true; renderCatalog(); });
         document.getElementById("shareComboBtn").addEventListener("click", shareCurrentCombo);
         document.getElementById("vegOnlyBtn").addEventListener("click", () => { state.vegOnly = !state.vegOnly; renderCatalog(); });
+        document.getElementById("nutFreeBtn").addEventListener("click", () => { state.nutFreeOnly = !state.nutFreeOnly; renderCatalog(); });
+        document.getElementById("coldOnlyBtn").addEventListener("click", () => { state.coldOnly = !state.coldOnly; renderCatalog(); });
+        document.getElementById("clearRvBtn").addEventListener("click", () => { recentIds = []; writeJSON("softhour_recent_v1", recentIds); renderRecentlyViewed(); toast("Cleared recently viewed"); });
         document.getElementById("openSaveFavBtn").addEventListener("click", () => {
           if (getPricing().itemCount < 2) { toast("Pick at least 2 items to save a combo"); return; }
           const box = document.getElementById("saveFavInline");
