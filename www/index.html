@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SoftHour v28 — Period Care &amp; Comfort Gift Boxes</title>
+  <title>SoftHour v29 — Period Care &amp; Comfort Gift Boxes</title>
   <meta name="description" content="Period care boxes and custom comfort combos delivered in 40–55 minutes. Pick ₹299 to ₹999 (6 curated combos), or build your own with chocolates, snacks, tea, and heat patches." />
   <meta name="theme-color" content="#1B2A4A" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1741,6 +1741,10 @@
     .perk-upsell strong { display: block; font-size: 12px; color: #0B3A1F; }
     .perk-upsell button { background: #FFFFFF; border: 1px solid var(--sage-border); color: var(--sage); font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .box-wt-row { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin: 2px 0 8px; }
+    .split-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-sm); margin: 0 0 9px; font-size: 11.5px; color: var(--ink-mid); }
+    .split-btns { display: inline-flex; gap: 4px; }
+    .split-btns button { background: #FFFFFF; border: 1px solid var(--line-dark); border-radius: 5px; padding: 2px 7px; font-size: 10.5px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .split-btns button:hover { border-color: var(--ink); background: var(--clay-wash); }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2590,6 +2594,7 @@
         <button type="button" class="btn-outline" id="waOrderBtn">Send slip via WhatsApp</button>
         <button type="button" class="btn-outline" id="shareBtn">Share update</button>
         <button type="button" class="btn-outline" id="printBtn">Print / PDF</button>
+        <button type="button" class="btn-outline" id="dlCardBtn">Save note card</button>
         <button type="button" class="btn-outline" id="copyBtn">Copy receipt</button>
         <button type="button" class="btn-solid" id="againBtn">Send another box</button>
       </div>
@@ -2724,7 +2729,7 @@
       <div class="sum-heading"><h3>Settings &amp; privacy</h3><button type="button" class="text-btn" id="closeSetBtn">Close</button></div>
       <div class="sheet-scroll">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <span class="ver-pill">v28 Classic Edition</span>
+          <span class="ver-pill">v29 Classic Edition</span>
           <span style="font-size:11.5px;color:var(--muted);">Stored locally on device</span>
         </div>
         <label class="discreet-opt" style="margin-top:0;padding-top:10px;">
@@ -4312,6 +4317,7 @@ const BLINKIT_CATS = [
           <button type="button" class="btn-solid sum-cta" data-place ${canOrder ? "" : "disabled"}>
             ${canOrder ? `Place order · ₹${p.total}` : "Add at least 2 items"}
           </button>
+          <div class="split-row"><span>Split gift bill?</span><div class="split-btns"><button type="button" data-split="2">÷2 (₹${Math.ceil(p.total/2)})</button><button type="button" data-split="3">÷3 (₹${Math.ceil(p.total/3)})</button><button type="button" data-split="4">÷4 (₹${Math.ceil(p.total/4)})</button></div></div>
           <div class="sum-share-row"><button type="button" data-share-bag>Copy list</button><button type="button" data-wa-bag>Ask her on WhatsApp</button></div>
           <p class="sum-pay-hint">GPay · PhonePe · Paytm · Cards · COD</p>`;
         return isSheet
@@ -4360,6 +4366,13 @@ const BLINKIT_CATS = [
           }
         }));
         document.querySelectorAll("[data-open-loc-from-bag]").forEach(btn => btn.addEventListener("click", () => { closeSheet(); openLoc(); }));
+        document.querySelectorAll("[data-split]").forEach(btn => btn.addEventListener("click", () => {
+          const n = Number(btn.dataset.split);
+          const each = Math.ceil(p.total / n);
+          const msg = `SoftHour gift split (${p.title}): ₹${p.total} ÷ ${n} = ₹${each} each.`;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).catch(()=>{});
+          toast(`Copied: ₹${each} × ${n}`);
+        }));
         document.querySelectorAll("[data-share-bag]").forEach(btn => btn.addEventListener("click", shareCurrentCombo));
         document.querySelectorAll("[data-wa-bag]").forEach(btn => btn.addEventListener("click", () => {
           const txt = encodeURIComponent(buildShareText());
@@ -4786,7 +4799,7 @@ const BLINKIT_CATS = [
       }
       function openPlan() { closeAllSheets("planBg"); renderPlanner(); document.getElementById("planBg").classList.add("open"); document.getElementById("planBg").setAttribute("aria-hidden", "false"); syncSheetLock(); }
       function closePlan() { document.getElementById("planBg").classList.remove("open"); document.getElementById("planBg").setAttribute("aria-hidden", "true"); syncSheetLock(); }
-      const BASE_TITLE = "SoftHour v28 — Period Care & Comfort Gift Boxes";
+      const BASE_TITLE = "SoftHour v29 — Period Care & Comfort Gift Boxes";
       function applyStealthTitle() {
         document.title = state.stealthTitle ? "SH Express · Delivery" : BASE_TITLE;
       }
@@ -5764,6 +5777,22 @@ const BLINKIT_CATS = [
           toast("Form reset");
         });
 
+        document.getElementById("dlCardBtn").addEventListener("click", () => {
+          const o = currentOrder || orders[0];
+          if (!o) { toast("Place an order first"); return; }
+          const bg = o.cardStockId === "navy" ? "#F5F7FA" : o.cardStockId === "gold" ? "#FDFAF2" : o.cardStockId === "white" ? "#FFFFFF" : "#FCFAF5";
+          const border = o.cardStockId === "navy" ? "#1B2A4A" : o.cardStockId === "gold" ? "#C9A96A" : "#D8D2C8";
+          const rib = o.ribbonId === "charcoal" ? "#181A1F" : o.ribbonId === "twine" ? "#9A7432" : "#1B2A4A";
+          const xmlEsc = str => String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+          const msg = xmlEsc((o.note || "Got you chocolate & heat patches.").slice(0, 120));
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520"><rect width="800" height="520" rx="18" fill="${bg}" stroke="${border}" stroke-width="6"/><rect x="0" y="0" width="800" height="18" fill="${rib}"/><text x="56" y="76" font-family="Georgia,serif" font-size="18" fill="#6F747D">SOFTHOUR · COTTON 350GSM</text><text x="56" y="156" font-family="Georgia,serif" font-size="38" fill="#1B2A4A">For ${xmlEsc(o.rName || "her")},</text><foreignObject x="56" y="190" width="688" height="190"><div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Georgia,serif;font-size:28px;line-height:1.45;color:#181A1F;">${msg}</div></foreignObject><text x="744" y="456" text-anchor="end" font-family="Georgia,serif" font-size="24" fill="#1B2A4A">— ${xmlEsc(o.sName || "From me")}</text></svg>`;
+          const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = url; a.download = `softhour-card-${o.orderId || "note"}.svg`;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast("Note card SVG saved");
+        });
         document.getElementById("printBtn").addEventListener("click", () => { window.print(); });
 
         document.getElementById("footSetBtn").addEventListener("click", openSet);
