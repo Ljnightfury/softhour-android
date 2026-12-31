@@ -1628,6 +1628,23 @@
     .saved-filter-btn { background: var(--paper); border: 1px solid var(--line-dark); border-radius: var(--r-sm); padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--ink-mid); cursor: pointer; white-space: nowrap; }
     .saved-filter-btn.active { background: var(--gold-wash); border-color: var(--gold); color: #5B4318; }
     .auto-combo-tiers { grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)) !important; }
+    .quick-search-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: -4px 0 12px; }
+    .quick-search-row span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .qs-chip { background: var(--paper-tint); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px 10px; font-size: 11.5px; color: var(--ink-mid); cursor: pointer; }
+    .qs-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; }
+    @media (min-width: 640px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .mood-card {
+      text-align: left; background: var(--paper-tint); border: 1px solid var(--line);
+      border-radius: var(--r-sm); padding: 10px 11px; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px; transition: border-color 0.14s, background 0.14s;
+    }
+    .mood-card:hover { border-color: var(--ink); background: #FFFFFF; }
+    .mood-card strong { font-size: 12.5px; color: var(--ink); line-height: 1.2; }
+    .mood-card small { font-size: 11px; color: var(--muted); line-height: 1.25; }
+    .mood-card em { font-style: normal; font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; }
+    .item-top-tag { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); background: var(--gold-wash); border: 1px solid var(--gold-border); border-radius: 4px; padding: 1px 5px; display: inline-block; margin-top: 3px; width: fit-content; }
+    .item-save-amt { font-size: 10px; color: var(--sage); font-weight: 700; }
     @media (min-width: 640px) {
       .sheet-bg { align-items: center; padding: 20px; }
       .sheet { border-radius: 18px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); }
@@ -2012,6 +2029,10 @@
             <span class="story-img-box"><img src="./assets/items/z-scrunchie.jpg" alt="" /></span>
             <span class="story-label">Spa &amp; skin</span>
           </button>
+          <button type="button" class="story-tile" data-story-cat="Bakery & Cakes">
+            <span class="story-img-box"><img src="./assets/items/c-cookie.jpg" alt="" /></span>
+            <span class="story-label">Bakery</span>
+          </button>
           <button type="button" class="story-tile is-blinkit" data-story="blinkit">
             <span class="story-img-box"><span class="story-badge-txt">b↗</span></span>
             <span class="story-label">Blinkit picks</span>
@@ -2056,7 +2077,7 @@
               </button>
               <button type="button" class="mode-btn" id="modeCustomBtn" role="tab" aria-selected="false">
                 Build your own
-                <small>100 products · 205+ options</small>
+                <small>120 products · 245+ options</small>
               </button>
             </div>
 
@@ -2075,9 +2096,17 @@
                 <button type="button" class="offer-pill" data-offer-code="FREEBOX"><strong>FREEBOX</strong> Free rigid box</button>
               </div>
               <div class="tiers" id="tiersEl" role="radiogroup" aria-label="Ready box combos"></div>
+              <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-dark);">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                  <strong style="font-size:13px;color:var(--ink);">Shop by situation (1-tap combo + note)</strong>
+                  <span style="font-size:11px;color:var(--muted);">Auto-fills box &amp; card</span>
+                </div>
+                <div class="mood-grid" id="moodGrid"></div>
+              </div>
             </div>
 
             <div class="byo-wrap" id="byoSection">
+              <div class="quick-search-row" id="quickSearchRow"></div>
               <div class="byo-toolbar">
                 <div class="search-box">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -2343,7 +2372,7 @@
     <section class="how-sec">
       <div class="wrap">
         <div class="how-grid">
-          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹249 to ₹1,299 (8 curated combos) — or hand-pick from 100 products (205+ pack options) and Blinkit requests.</p></div>
+          <div class="how-card"><span class="how-num">01</span><strong>Pick a box or custom items</strong><p>Choose ₹249 to ₹1,299 (8 curated combos) — or hand-pick from 120 products (245+ pack options) and Blinkit requests.</p></div>
           <div class="how-card"><span class="how-num">02</span><strong>Add her note &amp; preference</strong><p>Write a quick line for the 350gsm cotton card and pick eggless or surprise-call rules.</p></div>
           <div class="how-card"><span class="how-num">03</span><strong>Discreet drop-off in ~45 mins</strong><p>Arrives sealed inside an unbranded brown kraft carry bag with live status tracking.</p></div>
         </div>
@@ -2840,7 +2869,28 @@
         { id: "sp-bathsalt", brand: "Kimirica", cat: "Skincare & Spa", sub: "Bath", veg: false, name: "Lavender Epsom Foot & Bath Salt", detail: "150g · muscle relax", price: 199, mrp: 245, img: "./assets/items/t-tin.jpg", vars: [{ label: "150g pouch", price: 199, mrp: 245 }, { label: "300g jar", price: 365, mrp: 450 }] },
         { id: "sp-mist", brand: "Forest Essentials", cat: "Skincare & Spa", sub: "Mist", veg: false, name: "Mini Rosewater Face Mist", detail: "50ml · refreshing", price: 245, mrp: 295, img: "./assets/items/z-sprig.jpg", vars: [{ label: "50ml spray", price: 245, mrp: 295 }] },
         { id: "sp-pillow", brand: "SoftHour Home", cat: "Skincare & Spa", sub: "Mist", veg: false, name: "Calm Lavender Pillow Spray", detail: "50ml · sleep aid", price: 185, mrp: 229, img: "./assets/items/t-cham.jpg", vars: [{ label: "50ml mist", price: 185, mrp: 229 }, { label: "100ml mist", price: 325, mrp: 399 }] },
-        { id: "sp-handcream", brand: "The Body Shop", cat: "Skincare & Spa", sub: "Body", veg: false, name: "Shea Butter Hand Cream", detail: "30ml · rich repair", price: 215, mrp: 260, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "30ml tube", price: 215, mrp: 260 }, { label: "Rose 30ml", price: 215, mrp: 260 }] }
+        { id: "sp-handcream", brand: "The Body Shop", cat: "Skincare & Spa", sub: "Body", veg: false, name: "Shea Butter Hand Cream", detail: "30ml · rich repair", price: 215, mrp: 260, img: "./assets/items/z-scrunchie.jpg", vars: [{ label: "30ml tube", price: 215, mrp: 260 }, { label: "Rose 30ml", price: 215, mrp: 260 }] },
+        // --- v17 Extra 20 Products (Total: 120 products across 12 aisles) ---
+        { id: "bk-croissant", brand: "Bauli", cat: "Bakery & Cakes", sub: "Pastries", veg: true, pop: true, name: "Moonfils Choco Cream Croissant", detail: "45g · soft puff", price: 30, mrp: 35, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 pc choco", price: 30, mrp: 35 }, { label: "Pack of 3", price: 84, mrp: 105 }] },
+        { id: "bk-muffin", brand: "Britannia", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Gobbles Choco Fudge Muffin", detail: "50g · eggless", price: 25, mrp: 30, img: "./assets/items/c-cookie.jpg", vars: [{ label: "1 muffin", price: 25, mrp: 30 }, { label: "Pack of 4", price: 92, mrp: 120 }] },
+        { id: "bk-barcake", brand: "Britannia", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Fudge It Chocolate Bar Cake", detail: "130g · sliced", price: 50, mrp: 60, img: "./assets/items/c-dark.jpg", vars: [{ label: "130g loaf", price: 50, mrp: 60 }, { label: "260g family", price: 95, mrp: 120 }] },
+        { id: "bk-cheesecake", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Desserts", cold: true, veg: true, pop: true, name: "Mini Blueberry Cheesecake Jar", detail: "110g · eggless", price: 165, mrp: 199, img: "./assets/items/c-praline.jpg", vars: [{ label: "Blueberry 110g", price: 165, mrp: 199 }, { label: "Biscoff 110g", price: 175, mrp: 210 }] },
+        { id: "bk-tiramisu", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Desserts", cold: true, veg: true, name: "Coffee Tiramisu Cup", detail: "100g · chilled", price: 155, mrp: 190, img: "./assets/items/c-dark.jpg", vars: [{ label: "1 cup", price: 155, mrp: 190 }, { label: "Twin cups", price: 295, mrp: 380 }] },
+        { id: "bk-rusk", brand: "Britannia", cat: "Bakery & Cakes", sub: "Tea-time", veg: true, name: "Toastea Elaichi Milk Rusk", detail: "200g · crisp", price: 42, mrp: 50, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "200g pack", price: 42, mrp: 50 }, { label: "400g pack", price: 78, mrp: 98 }] },
+        { id: "bk-donut", brand: "SoftHour Bakery", cat: "Bakery & Cakes", sub: "Pastries", veg: true, name: "Dark Glaze Mini Donuts", detail: "Box of 2", price: 110, mrp: 135, img: "./assets/items/c-cookie.jpg", vars: [{ label: "Box of 2", price: 110, mrp: 135 }, { label: "Box of 4", price: 205, mrp: 270 }] },
+        { id: "bk-walnutcake", brand: "Theobroma Style", cat: "Bakery & Cakes", sub: "Cakes", veg: true, name: "Dense Banana Walnut Tea Cake", detail: "180g · eggless", price: 145, mrp: 175, img: "./assets/items/c-almond.jpg", vars: [{ label: "180g slice", price: 145, mrp: 175 }, { label: "350g loaf", price: 265, mrp: 330 }] },
+        { id: "c-milkybar", brand: "Nestlé", cat: "Chocolate", sub: "Under ₹100", veg: true, name: "Milkybar Creamy White Chocolate", detail: "26g · smooth", price: 22, mrp: 25, img: "./assets/items/c-praline.jpg", vars: [{ label: "1 bar", price: 22, mrp: 25 }, { label: "Pack of 4", price: 82, mrp: 100 }] },
+        { id: "c-fuse", brand: "Cadbury", cat: "Chocolate", sub: "Nuts", veg: true, name: "Fuse Peanut & Caramel Bar", detail: "45g · chunky", price: 38, mrp: 45, img: "./assets/items/c-almond.jpg", vars: [{ label: "1 bar", price: 38, mrp: 45 }, { label: "Pack of 3", price: 108, mrp: 135 }] },
+        { id: "ck-jimjam", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Jim Jam Cream Biscuits", detail: "138g · jam top", price: 36, mrp: 42, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "138g pack", price: 36, mrp: 42 }, { label: "Pack of 2", price: 68, mrp: 84 }] },
+        { id: "ck-goodday", brand: "Britannia", cat: "Cookies & Sweet", sub: "Classic", veg: true, name: "Good Day Cashew Cookies", detail: "200g · butter", price: 42, mrp: 50, img: "./assets/items/s-biscuit.jpg", vars: [{ label: "Cashew 200g", price: 42, mrp: 50 }, { label: "Choco-chip 200g", price: 45, mrp: 55 }] },
+        { id: "ch-puffcorn", brand: "Kurkure", cat: "Chips & Crisps", sub: "Cheese", veg: true, name: "Yummy Cheese Puffcorn", detail: "52g · melts", price: 20, mrp: 25, img: "./assets/items/s-chips.jpg", vars: [{ label: "1 bag", price: 20, mrp: 25 }, { label: "Pack of 3", price: 56, mrp: 75 }] },
+        { id: "ns-trail", brand: "Happilo", cat: "Nuts & Savory", sub: "Trail mix", veg: true, name: "Healthy Berry & Nut Mix", detail: "200g · resealable", price: 189, mrp: 235, img: "./assets/items/s-mix.jpg", vars: [{ label: "100g pouch", price: 105, mrp: 130 }, { label: "200g pouch", price: 189, mrp: 235 }] },
+        { id: "in-pasta", brand: "Maggi", cat: "Instant Food", sub: "Warm cup", veg: true, name: "Pazzta Cheese Macaroni", detail: "75g · 5 mins", price: 32, mrp: 38, img: "./assets/items/t-ginger.jpg", vars: [{ label: "Cheese 75g", price: 32, mrp: 38 }, { label: "Masala Penne", price: 32, mrp: 38 }] },
+        { id: "p-azahr", brand: "Azah", cat: "Pads & Care", sub: "Cotton", veg: false, name: "Organic Cotton Ultra-Soft Pads", detail: "15 pcs · rash-free", price: 210, mrp: 249, img: "./assets/items/r-pads.jpg", vars: [{ label: "15 pcs L", price: 210, mrp: 249 }, { label: "15 pcs XL", price: 225, mrp: 265 }] },
+        { id: "rl-heatingpad", brand: "SoftHour Care", cat: "Relief", sub: "Warmth", veg: false, pop: true, name: "Velvet Electric Heating Pad", detail: "Rechargeable · pouch", price: 349, mrp: 449, img: "./assets/items/r-bottle.jpg", vars: [{ label: "Classic Navy", price: 349, mrp: 449 }, { label: "Plush Charcoal", price: 369, mrp: 469 }] },
+        { id: "td-greentea", brand: "Tetley", cat: "Tea & Drinks", sub: "Herbal tea", veg: true, name: "Lemon & Honey Green Tea", detail: "10 bags · light", price: 78, mrp: 95, img: "./assets/items/t-cham.jpg", vars: [{ label: "10 bags", price: 78, mrp: 95 }, { label: "25 bags", price: 165, mrp: 199 }] },
+        { id: "ic-baskin", brand: "Baskin Robbins", cat: "Ice Cream", sub: "Tubs", cold: true, veg: true, pop: true, name: "Cotton Candy / Chocoholic Tub", detail: "125ml · single cup", price: 105, mrp: 125, img: "./assets/items/c-praline.jpg", vars: [{ label: "Cotton Candy", price: 105, mrp: 125 }, { label: "Chocoholic", price: 115, mrp: 135 }] },
+        { id: "sp-lipscrub", brand: "mCaffeine", cat: "Skincare & Spa", sub: "Face", veg: false, name: "Choco Lip Scrub + Balm Duo", detail: "12g · smoothing", price: 185, mrp: 229, img: "./assets/items/c-dark.jpg", vars: [{ label: "Scrub only", price: 115, mrp: 145 }, { label: "Scrub + Balm", price: 185, mrp: 229 }] }
       ];
 
       const SUB_FILTERS = {
@@ -2854,7 +2904,8 @@
         "Tea & Drinks": ["All", "Herbal tea", "Hydration"],
         "Ice Cream": ["All", "Tubs", "Premium"],
         "Cozy": ["All", "Wear", "Accessories", "Gift finish", "Skincare"],
-        "Skincare & Spa": ["All", "Face", "Bath", "Mist", "Body"]
+        "Skincare & Spa": ["All", "Face", "Bath", "Mist", "Body"],
+        "Bakery & Cakes": ["All", "Pastries", "Cakes", "Desserts", "Tea-time"]
       };
 
 const BLINKIT_CATS = [
@@ -2868,7 +2919,8 @@ const BLINKIT_CATS = [
         { label: "Herbal Tea & Cocoa", q: "chamomile tea hot chocolate green tea" },
         { label: "Ice Cream & Desserts", q: "ice cream brownie dessert tub" },
         { label: "Cozy & Self-Care", q: "scrunchie fuzzy socks lip balm" },
-        { label: "Skincare & Spa", q: "sheet mask eye patch bath salt face mist" }
+        { label: "Skincare & Spa", q: "sheet mask eye patch bath salt face mist" },
+        { label: "Bakery & Cakes", q: "croissant muffin cheesecake brownie cake" }
       ];
       const RIBBONS = [
         { id: "navy", name: "Navy ribbon" },
@@ -2935,7 +2987,16 @@ const BLINKIT_CATS = [
         "Hauz Khas, New Delhi": { name: "Vikram P.", plate: "DL-03-SC-6619" },
         "Jubilee Hills, Hyderabad": { name: "Imran A.", plate: "TS-09-UB-5218" }
       };
-      const CATS = ["All", "Chocolate", "Cookies & Sweet", "Chips & Crisps", "Nuts & Savory", "Instant Food", "Pads & Care", "Relief", "Tea & Drinks", "Ice Cream", "Cozy", "Skincare & Spa"];
+      const CATS = ["All", "Chocolate", "Cookies & Sweet", "Chips & Crisps", "Nuts & Savory", "Instant Food", "Pads & Care", "Relief", "Tea & Drinks", "Ice Cream", "Cozy", "Skincare & Spa", "Bakery & Cakes"];
+      const MOOD_BUNDLES = [
+        { id: "cramps", tag: "Day 1–2", name: "Heavy Cramps Relief", sub: "Patches + bottle + tea", occ: "period", note: "Heating pad first, zero chores tonight.", mode: "custom", items: { "r-patch2": 1, "rl-heatingpad": 1, "t-ginger": 1, "c-dark": 1 } },
+        { id: "midnight", tag: "Cravings", name: "Late-Night Sweet Fix", sub: "Silk + brownie + croissant", occ: "period", note: "Midnight snack drop — eat first, sleep after.", mode: "custom", items: { "c-silk": 1, "bk-croissant": 1, "ck-lava": 1, "ch-lays-blue": 1 } },
+        { id: "surprise", tag: "Thoughtful", name: "Care Classic Box", sub: "₹499 · Ready combo", occ: "just", note: "Saw this and wanted to make today softer.", mode: "preset", tierId: "tier-499" },
+        { id: "distance", tag: "Miles apart", name: "Long-Distance Hug", sub: "₹699 · Socks + 2x heat", occ: "distance", note: "Wish I could hand this over myself. Rest up.", mode: "preset", tierId: "tier-699" },
+        { id: "truce", tag: "Sorry!", name: "Peace Offering Mix", sub: "Ferrero + chips + note", occ: "sorry", note: "My bad. Please eat the chocolate before replying.", mode: "custom", items: { "c-ferrero": 1, "ck-biscoff": 1, "ch-doritos": 1, "sp-sheetmask": 1 } },
+        { id: "stress", tag: "Work / Exams", name: "Desk De-Stress Pack", sub: "Cold brew + nuts + mask", occ: "tough", note: "Take a 20-minute break. You've got this.", mode: "custom", items: { "td-coldbrew": 1, "ns-trail": 1, "c-amul-55": 1, "sp-eyepatch": 1 } }
+      ];
+      const QUICK_SEARCHES = ["Silk", "Heat patch", "Whisper", "Cheesecake", "Croissant", "Maggi", "Ice cream", "Sheet mask", "Ferrero", "Tea"];
       const STARTERS = {
         classic: { "c-dark": 1, "s-mix": 1, "r-patch1": 1, "t-cham": 1 },
         cramps: { "r-patch2": 1, "t-ginger": 1, "c-dark": 1, "z-socks": 1 },
@@ -3438,7 +3499,7 @@ const BLINKIT_CATS = [
           metaEl.innerHTML = `<span>Showing <strong>${visible.length}</strong> product${visible.length === 1 ? "" : "s"} (${totalVariants} pack options)</span><span>${q || state.activeCat !== "All" || state.inComboOnly ? `<button type="button" class="text-btn muted" id="quickClearFilter">Clear filter</button>` : "Tap any item for details"}</span>`;
           const qcf = document.getElementById("quickClearFilter");
           if (qcf) qcf.addEventListener("click", () => {
-            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false; state.savedOnly = false;
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false;
             document.getElementById("itemSearch").value = ""; renderCatalog();
           });
         }
@@ -3450,7 +3511,7 @@ const BLINKIT_CATS = [
           if (moreWrap) moreWrap.innerHTML = "";
           const rf = document.getElementById("resetFiltersBtn");
           if (rf) rf.addEventListener("click", () => {
-            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false;
+            state.searchQuery = ""; state.activeCat = "All"; state.subCat = "All"; state.vegOnly = false; state.inComboOnly = false; state.savedOnly = false;
             document.getElementById("itemSearch").value = "";
             renderCatalog();
           });
@@ -3477,6 +3538,7 @@ const BLINKIT_CATS = [
               <div class="item-mid">
                 <span class="item-brand">${esc(item.brand || item.cat)}</span>
                 <div class="item-name item-click" data-qv="${item.id}">${esc(item.name)}</div>
+                ${item.pop ? `<span class="item-top-tag">Bestseller</span>` : ""}
                 <div class="var-row">
                   ${vars.length > 1
                     ? `<select class="var-select" data-var-sel="${item.id}" aria-label="Pack size for ${esc(item.name)}">
@@ -3488,7 +3550,7 @@ const BLINKIT_CATS = [
                 <div class="item-bottom">
                   <div class="price-stack">
                     <span class="item-price">₹${v.price}</span>
-                    ${v.mrp > v.price ? `<span class="item-mrp">₹${v.mrp}</span>` : ""}
+                    ${v.mrp > v.price ? `<span class="item-mrp">₹${v.mrp}</span><span class="item-save-amt">Save ₹${v.mrp - v.price}</span>` : ""}
                   </div>
                   ${qty === 0
                     ? `<button type="button" class="add-btn" data-inc="${sKey}" aria-label="Add ${esc(item.name)}">ADD</button>`
@@ -4073,6 +4135,42 @@ const BLINKIT_CATS = [
         if (shouldScroll) { showShop(); setTimeout(() => document.getElementById("step-1").scrollIntoView({ behavior: "smooth" }), 60); }
       }
 
+      function renderMoodGrid() {
+        const el = document.getElementById("moodGrid");
+        if (!el) return;
+        el.innerHTML = MOOD_BUNDLES.map(m => `
+          <button type="button" class="mood-card" data-mood="${m.id}">
+            <em>${esc(m.tag)}</em>
+            <strong>${esc(m.name)}</strong>
+            <small>${esc(m.sub)}</small>
+          </button>
+        `).join("");
+        el.querySelectorAll("[data-mood]").forEach(b => b.addEventListener("click", () => {
+          const m = MOOD_BUNDLES.find(x => x.id === b.dataset.mood);
+          if (!m) return;
+          state.mode = m.mode;
+          if (m.mode === "preset") state.tierId = m.tierId;
+          else state.customItems = { ...m.items };
+          state.occasionId = m.occ;
+          state.note = m.note;
+          saveDraft(); syncInputs(); renderMode(); renderTiers(); renderCatalog(); renderOccasions(); renderNotes(); updateCard(); renderSummaries();
+          document.getElementById("step-3").scrollIntoView({ behavior: "smooth" });
+          toast(`Loaded "${m.name}"`);
+        }));
+      }
+      function renderQuickSearches() {
+        const row = document.getElementById("quickSearchRow");
+        if (!row) return;
+        row.innerHTML = `<span>Popular:</span>` + QUICK_SEARCHES.map(q =>
+          `<button type="button" class="qs-chip" data-qs="${esc(q)}">${esc(q)}</button>`
+        ).join("");
+        row.querySelectorAll("[data-qs]").forEach(b => b.addEventListener("click", () => {
+          const q = b.dataset.qs;
+          state.searchQuery = q; state.activeCat = "All"; state.subCat = "All"; state.inComboOnly = false; state.savedOnly = false;
+          document.getElementById("itemSearch").value = q;
+          renderCatalog();
+        }));
+      }
       function renderBlinkitHub() {
         const linksEl = document.getElementById("blinkitLinks");
         linksEl.innerHTML = BLINKIT_CATS.map(c => `
@@ -4792,6 +4890,8 @@ const BLINKIT_CATS = [
       renderMode();
       renderTiers();
       renderCatalog();
+      renderMoodGrid();
+      renderQuickSearches();
       renderBlinkitHub();
       renderFavs();
       renderVibes();
